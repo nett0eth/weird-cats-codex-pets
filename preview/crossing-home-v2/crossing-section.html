@@ -19,7 +19,13 @@
                 <div class="cx-leaf r" style="--img:url(./assets/crossing/portal.webp)" aria-hidden="true"></div>
                 <div class="cx-spill" aria-hidden="true"></div>
                 <div class="cx-sparks" aria-hidden="true"></div>
-                <a class="cx-doorlink" href="https://opensea.io/collection/weirdcats-nft/overview" target="_blank" rel="noopener" aria-label="The Crossing door: open the official drop on OpenSea"></a>
+                <a class="cx-doorlink" href="https://opensea.io/collection/weirdcats-nft/overview" target="_blank" rel="noopener" aria-label="The Crossing door. Knock while it is closed. When it is open it leads to the official drop on OpenSea"></a>
+                <div class="cx-peep" aria-hidden="true"><i></i><i></i></div>
+                <button class="cx-lamp l" type="button" aria-label="Left lantern"></button>
+                <button class="cx-lamp r" type="button" aria-label="Right lantern"></button>
+                <div class="cx-eyes" aria-hidden="true"><i style="left:8%;top:78%"></i><i style="left:17%;top:86%"></i><i style="left:84%;top:80%"></i><i style="left:91%;top:88%"></i><i style="left:3%;top:40%"></i><i style="left:95%;top:34%"></i></div>
+                <div class="cx-say" role="status" aria-live="polite" hidden></div>
+                <div class="cx-ten" aria-hidden="true" hidden></div>
                 <div class="cx-sign"><i class="cx-dot"></i><span class="cx-sign-t">Closed · opens Thu 14:00 UTC</span></div>
                 <div class="cx-pet" data-pet="beanie" style="left:12%;bottom:6%"></div>
                 <div class="cx-pet" data-pet="lucky" style="left:24%;bottom:1%"></div>
@@ -44,7 +50,7 @@
                   <button type="button" data-k="fcfs" aria-pressed="false">FCFS</button>
                   <button type="button" data-k="public" aria-pressed="false">No ticket</button>
                 </div>
-                <p class="cx-pick-n">Pick one and the clock counts to your door. <a href="./weirdlist/room-v2/">Not sure? Check your ticket</a></p>
+                <p class="cx-pick-n"><span class="cx-pick-t">Pick one and the clock counts to your door.</span> <a href="./weirdlist/room-v2/">Not sure? Check your ticket</a></p>
                 <div class="cx-actions">
                   <a class="cx-btn cx-cta" href="https://opensea.io/collection/weirdcats-nft/overview" target="_blank" rel="noopener"><span class="cx-cta-t">See the drop on OpenSea</span><span aria-hidden="true">↗</span></a>
                   <a class="cx-btn ghost cx-calbtn" href="#departures">Add to calendar</a>
@@ -60,6 +66,26 @@
       <div class="cx-sec cx-dep" id="departures">
         <div class="cx-wrap">
           <div class="cx-head"><div><h2>Departures</h2><p class="cx-sub">Four doors, two days. UTC first, your own clock right under it.</p></div><p class="cx-tz"></p></div>
+          <div class="cx-pass" id="cx-pass" hidden>
+            <div class="cx-pass-main">
+              <p class="cx-pass-k"><span>Boarding pass</span><span>The Crossing · Genesis mint</span></p>
+              <div class="cx-pass-route"><div><b>WLT</b><span>The Weirdlist</span></div><i aria-hidden="true"></i><div><b>RHC</b><span>Robinhood Chain</span></div></div>
+              <dl class="cx-pass-f">
+                <div class="cx-pass-who"><dt><label for="cx-name">Passenger</label></dt><dd><span>@</span><input id="cx-name" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="15" placeholder="your_handle"></dd></div>
+                <div><dt>Gate</dt><dd class="cx-pass-gate">1</dd></div>
+                <div><dt>Stamp</dt><dd class="cx-pass-stamp">Free Mint</dd></div>
+                <div><dt>Boards</dt><dd class="cx-pass-utc">Thu 3 Dec · 14:00 UTC</dd></div>
+                <div><dt>Your clock</dt><dd class="cx-pass-loc">--</dd></div>
+                <div><dt>Fare</dt><dd class="cx-pass-fare">Free</dd></div>
+              </dl>
+            </div>
+            <div class="cx-pass-stub">
+              <div class="cx-pass-bar" aria-hidden="true"></div>
+              <p class="cx-pass-seat">Seat: any box</p>
+              <a class="cx-btn cx-pass-x" href="https://x.com/intent/post" target="_blank" rel="noopener">Post on X</a>
+              <button class="cx-btn ghost cx-pass-save" type="button">Save image</button>
+            </div>
+          </div>
           <div class="cx-track" aria-hidden="true"><i class="cx-track-fill"></i><span></span><span></span><span></span><span></span></div>
           <div class="cx-gates"></div>
         </div>
