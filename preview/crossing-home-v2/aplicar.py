@@ -65,12 +65,16 @@ r = rep(r, '<b>${fmt(t.left)}</b><span class="ps-of">of ${fmt(t.total)}</span></
 r = rep(r, "if (!member && by.free) moreBtn.textContent = `${fmt(by.free.left)} free mints left · how to join`;", "moreBtn.textContent = 'Weirdlist closed · how it worked';", what='more btn')
 r = rep(r, "moreBtn.textContent = 'Share your link · spots';", "moreBtn.textContent = 'Weirdlist closed · how it worked';", what='more btn member')
 r = rep(r, "import { openRules } from './rules.js';", f"import {{ openRules }} from './rules.js?v={VER}';", what='rules import')
+# v3 (Netto 02/12): the spots card is gone from the room: the tiles at the door and in the ticket block stay hidden
+r = rep(r, "  $('#door-spots').hidden = false;\n", "", what='door spots hidden')
+r = rep(r, "  $('#product-spots').hidden = false;\n", "", what='product spots hidden')
 wr('weirdlist/room-v2/room.js', r)
 
 u = rd('weirdlist/room-v2/rules.js')
 u = rep(u, "+ `<b>${live ? fmt(live.left) : '&nbsp;'}</b><span class=\"ds-of\">${live ? `of ${fmt(live.total)}` : '&nbsp;'}</span></div>`;", "+ '<b>Closed</b><span class=\"ds-of\">&nbsp;</span></div>';", what='rules tiles')
 u = rep(u, '<h3 class="wl-h3" id="rules-spots">Spots left</h3>', '<h3 class="wl-h3" id="rules-spots">Weirdlist closed</h3>', what='rules h3')
 u = rep(u, '<p class="wl-note">Free mints go to the top of the ranking. Then GTD. Then FCFS.</p>', '<p class="wl-note">The printer closed on 1 Dec, 00:00 UTC. Free mints went to the top of the ranking, then GTD, then FCFS. Your stamp is on your ticket.</p>', what='rules note')
+u = rep(u, '<div class="wl-spots" id="rules-tiers">', '<div class="wl-spots" id="rules-tiers" hidden style="display:none">', what='rules tiles hidden')
 wr('weirdlist/room-v2/rules.js', u)
 
 x = rd('weirdlist/room-v2/index.html')
@@ -80,6 +84,10 @@ x = rep(x, 'aria-label="Spots left"', 'aria-label="Weirdlist closed"', n=2, what
 x = rep(x, 'a cork board with the spots left, ', 'a cork board, ', what='room og')
 x = rep(x, 'Inside, a computer prints your ticket. Every friend you bring is <b>+2</b>, and every interaction counts.', 'The printer is off. Inside, your ticket shows the stamp that sets your gate at the Crossing, Dec 3 and 4.', what='door lead')
 x, k = re.subn(r'src="room\.js\?v=[0-9a-f]+"', f'src="room.js?v={VER}"', x); assert k == 1, 'room.js version'
+x = rep(x, '2,022 Weird Cats, next stop Robinhood Chain', 'The Crossing: Dec 3 and 4 on OpenSea, Robinhood Chain', n=3, what='room metas')
+x = rep(x, '2,022 cats. Next stop: Robinhood Chain.', 'The Crossing: Dec 3 and 4 on OpenSea.', what='product sub')
+x = rep(x, 'content="The Weirdlist is open. ', 'content="The Weirdlist is closed. ', what='room desc')
+assert '2,022' not in x, 'room 2,022'
 wr('weirdlist/room-v2/index.html', x)
 
 # ---------- 3. TERMINAL (the desk): the SPOTS LEFT sheet on the cork board says CLOSED ----------
@@ -90,6 +98,8 @@ wr('weirdlist/room-v2/terminal/terminal.js', t)
 y = rd('weirdlist/room-v2/terminal/index.html')
 y = rep(y, 'aria-label="Spots left: how to join"', 'aria-label="Weirdlist closed"', what='term aria')
 y, k = re.subn(r'src="terminal\.js\?v=[0-9a-f]+"', f'src="terminal.js?v={VER}"', y); assert k == 1, 'terminal.js version'
+y = rep(y, '2,022 Weird Cats are crossing to Robinhood Chain.', 'The Weird Cats are crossing to Robinhood Chain.', what='term desc')
+assert '2,022' not in y, 'terminal 2,022'
 wr('weirdlist/room-v2/terminal/index.html', y)
 
 # ---------- 4. new files ----------
