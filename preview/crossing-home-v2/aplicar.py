@@ -8,7 +8,7 @@
 import pathlib, re, shutil
 H = pathlib.Path(__file__).parent
 LIVE, OUT = H / 'live', H / 'stage' / 'public_html'
-VER = 'cx0212d'
+VER = 'cx0212e'
 OS = 'https://opensea.io/collection/weirdcats-nft/overview'
 
 def rd(p): return (LIVE / p).read_text(encoding='utf-8')

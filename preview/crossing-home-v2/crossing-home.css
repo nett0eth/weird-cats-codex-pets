@@ -404,3 +404,30 @@
 }
 @media (prefers-reduced-motion: reduce) { #cx *, #cx *::before, #cx *::after, .cx-key * { animation: none !important; transition: none !important; } }
 #cx :focus-visible { outline: 2px solid var(--cx-yellow); outline-offset: 2px; }
+
+/* ---------- boarding pass, "Night" (02/12): the Weirdlist ticket look. Dark card, rainbow pixel frame, real stamp, a Codex Pet on the stub ---------- */
+#cx .cx-pass { color: #f6f7f5; padding: 6px; filter: none; background: linear-gradient(90deg, #ff453a 0 16.66%, #ff9f0a 0 33.33%, #ffe900 0 50%, #64ff00 0 66.66%, #00eadb 0 83.33%, #2f7dff 0); box-shadow: -10px 0 26px -10px #ff453a, 10px 0 26px -10px #2f7dff, 0 -10px 26px -12px #ffe900, 0 10px 26px -12px #64ff00; }
+#cx .cx-pass-main, #cx .cx-pass-stub { background: #12151a; -webkit-mask: none; mask: none; }
+#cx .cx-pass-stub { border-left: 3px dashed #3a4048; align-items: stretch; }
+#cx .cx-pass-k { color: #ffe900; border-bottom: 0; background: linear-gradient(90deg, #ff453a 0 16.66%, #ff9f0a 0 33.33%, #ffe900 0 50%, #64ff00 0 66.66%, #00eadb 0 83.33%, #2f7dff 0) 0 100% / 100% 3px no-repeat; }
+#cx .cx-pass-k span:last-child, #cx .cx-pass-route span { color: #a1a6ad; }
+#cx .cx-pass-route b, #cx .cx-pass-f dd, #cx .cx-pass-who input { color: #f6f7f5; }
+#cx .cx-pass-route i { background: repeating-linear-gradient(90deg, #ff453a 0 8px, transparent 8px 14px, #ff9f0a 14px 22px, transparent 22px 28px, #ffe900 28px 36px, transparent 36px 42px, #64ff00 42px 50px, transparent 50px 56px, #00eadb 56px 64px, transparent 64px 70px, #2f7dff 70px 78px, transparent 78px 84px); }
+#cx .cx-pass-route i::after { background: #f6f7f5; }
+#cx .cx-pass-f dt, #cx .cx-pass-f label { color: #ffe900; }
+#cx .cx-pass-who dd { border-bottom-color: #53585f; }
+#cx .cx-pass-who input::placeholder { color: #626871; }
+#cx .cx-pass-stamp { display: inline-block; margin-top: 4px !important; padding: 4px 9px 3px; font: 700 14px/1.1 var(--cx-label) !important; letter-spacing: .06em; text-transform: uppercase; color: var(--ink, #ffe900) !important; border: 3px double var(--ink, #ffe900); transform: rotate(-5deg); transform-origin: 0 50%; }
+#cx .cx-pass-bar { background: repeating-linear-gradient(90deg, #f6f7f5 0 3px, transparent 3px 5px, #f6f7f5 5px 6px, transparent 6px 10px, #f6f7f5 10px 14px, transparent 14px 16px, #f6f7f5 16px 17px, transparent 17px 21px); height: 40px; }
+#cx .cx-pass-seat { color: #a1a6ad; text-align: center; }
+#cx .cx-pass-pet { position: relative; align-self: center; width: 112px; height: 112px; border-radius: 50%; background: conic-gradient(#ff453a, #ff9f0a, #ffe900, #64ff00, #00eadb, #2f7dff, #ff453a); display: grid; place-items: center; }
+#cx .cx-pass-pet::before { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: #12151a; }
+#cx .cx-pass-pet i { position: relative; width: 96px; height: 104px; margin-top: -8px; background-repeat: no-repeat; background-position: 0 0; image-rendering: pixelated; }
+#cx .cx-pass-stub .cx-btn { background: var(--cx-yellow); color: #0c0d0f; }
+#cx .cx-pass-stub .cx-btn.ghost { background: transparent; color: #f6f7f5; box-shadow: inset 0 0 0 2px #53585f; }
+#cx .cx-pass-stub .cx-btn:hover { background: #fff; color: #0c0d0f; }
+@media (max-width: 700px) {
+  #cx .cx-pass { padding: 5px; filter: none; }
+  #cx .cx-pass-main, #cx .cx-pass-stub { -webkit-mask: none; mask: none; }
+  #cx .cx-pass-stub { border-left: 0; border-top: 3px dashed #3a4048; }
+}

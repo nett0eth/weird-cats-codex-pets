@@ -225,6 +225,9 @@
 
   // ---- boarding pass ----
   const pass = $('.cx-pass'), nameIn = $('#cx-name'); let passFor = null;
+  const RB = ['#ff453a', '#ff9f0a', '#ffe900', '#64ff00', '#00eadb', '#2f7dff'], LOGO = root.dataset.logo || './assets/dark-preview/weird-cats-logo-2026-w400.webp';
+  const PASS = { free: { lines: ['FREE', 'MINT'], ink: '#ffd400', pet: 'lucky' }, gtd: { lines: ['GTD'], ink: '#00d9cc', pet: 'glitch' }, fcfs: { lines: ['FCFS'], ink: '#64e000', pet: 'beanie' }, public: { lines: ['PUBLIC'], ink: '#2f9bff', pet: 'smoke-idle' } };
+  const passPet = document.createElement('div'); passPet.className = 'cx-pass-pet'; passPet.setAttribute('aria-hidden', 'true'); passPet.appendChild(document.createElement('i')); $('.cx-pass-seat').after(passPet);
   try { nameIn.value = (localStorage.getItem('cx-name') || '').replace(/[^A-Za-z0-9_]/g, '').slice(0, 15); } catch (e) {}
   const tweet = (p) => { const n = nameIn.value; return 'https://x.com/intent/post?text=' + encodeURIComponent(`My boarding pass for The Crossing is ready.\n\n${p.g} · ${p.n}\n${utcD(p.o)}, ${utcH(p.o)}\n\n${n ? 'Passenger: @' + n + '\n' : ''}@weirdcats_nft`) + '&url=' + encodeURIComponent('https://weirdcats.xyz/'); };
   nameIn.addEventListener('input', () => { nameIn.value = nameIn.value.replace(/[^A-Za-z0-9_]/g, ''); try { localStorage.setItem('cx-name', nameIn.value); } catch (e) {} const p = PH.find((x) => x.k === mine); if (p) $('.cx-pass-x').href = tweet(p); });
@@ -232,22 +235,46 @@
     const p = PH.find((x) => x.k === mine); if (!p) return;
     try { await document.fonts.load("700 40px 'Pixelify Sans'"); await document.fonts.load("400 20px 'Silkscreen'"); } catch (e) {}
     const c = document.createElement('canvas'); c.width = 1200; c.height = 630; const g = c.getContext('2d');
-    const PX = "'Pixelify Sans', monospace", LB = "'Silkscreen', monospace";
-    g.fillStyle = '#0c0d0f'; g.fillRect(0, 0, 1200, 630);
-    g.fillStyle = '#008cff'; g.fillRect(68, 78, 1080, 490); g.fillStyle = '#f4f7ff'; g.fillRect(56, 66, 800, 490); g.fillStyle = '#ffe900'; g.fillRect(856, 66, 280, 490);
-    g.fillStyle = '#0c0d0f'; for (const [x, y] of [[856, 66], [856, 556]]) { g.beginPath(); g.arc(x, y, 16, 0, 7); g.fill(); }
-    g.fillStyle = '#0c0d0f'; for (let y = 96; y < 540; y += 22) g.fillRect(854, y, 4, 12);
-    g.font = `700 22px ${LB}`; g.fillText('BOARDING PASS', 88, 116); g.fillStyle = '#5a6068'; g.font = `400 20px ${LB}`; g.textAlign = 'right'; g.fillText('THE CROSSING · GENESIS MINT', 826, 116); g.textAlign = 'left';
-    g.fillStyle = '#0c0d0f'; g.fillRect(88, 134, 738, 4);
-    g.font = `700 104px ${PX}`; g.fillText('WLT', 88, 244); g.textAlign = 'right'; g.fillText('RHC', 826, 244); g.textAlign = 'left';
-    for (let x = 330; x < 560; x += 22) g.fillRect(x, 204, 12, 6); g.beginPath(); g.moveTo(566, 190); g.lineTo(592, 207); g.lineTo(566, 224); g.fill();
-    g.fillStyle = '#5a6068'; g.font = `400 18px ${LB}`; g.fillText('THE WEIRDLIST', 88, 276); g.textAlign = 'right'; g.fillText('ROBINHOOD CHAIN', 826, 276); g.textAlign = 'left';
-    const F = [['PASSENGER', nameIn.value ? '@' + nameIn.value : 'A WEIRDO', 88, 340], ['GATE', p.g.replace('Gate ', ''), 470, 340], ['STAMP', p.n, 610, 340], ['BOARDS', `${utcD(p.o)} · ${utcH(p.o)}`, 88, 440], ['FARE', p.p, 610, 440]];
-    for (const [k, v, x, y] of F) { g.fillStyle = '#5a6068'; g.font = `400 17px ${LB}`; g.fillText(k, x, y); g.fillStyle = '#0c0d0f'; g.font = `700 ${k === 'GATE' ? 64 : 40}px ${PX}`; g.fillText(v, x, y + (k === 'GATE' ? 58 : 46)); }
-    g.fillStyle = '#5a6068'; g.font = `400 17px ${LB}`; g.fillText('WEIRDCATS.XYZ · MINT ONLY ON THE OFFICIAL OPENSEA DROP', 88, 530);
-    g.fillStyle = '#0c0d0f'; let x = 886; for (const w of [6, 2, 4, 2, 8, 4, 2, 6, 2, 2, 8, 2, 4, 6, 2, 4, 2, 8, 2, 6, 4, 2, 6, 2, 8, 2, 4, 2, 6]) { g.fillRect(x, 100, w, 120); x += w + 4; if (x > 1100) break; }
-    g.font = `400 18px ${LB}`; g.fillText('SEAT: ANY BOX', 886, 256); g.font = `700 150px ${PX}`; g.fillText('G' + p.g.replace('Gate ', ''), 886, 420);
-    g.font = `700 27px ${PX}`; g.fillText('@weirdcats_nft', 886, 520);
+    const PX = "'Pixelify Sans', monospace", LB = "'Silkscreen', monospace", st = PASS[p.k], gate = p.g.replace('Gate ', '');
+    const pic = (s) => new Promise((r) => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = s; });
+    const [logo, pet] = await Promise.all([pic(LOGO), pic(PETS + st.pet + '.webp')]);
+    const rnd = (str) => { let h = 2166136261; for (const ch of str) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return () => { h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); return ((h ^= h >>> 16) >>> 0) / 4294967296; }; };
+    const frame = (x, y, w, h, t) => { const bw = Math.ceil(w / 6), bh = Math.ceil(h / 6); RB.forEach((col, i) => { g.fillStyle = col; g.fillRect(x + i * bw, y, Math.min(bw, w - i * bw), t); g.fillRect(x + w - (i + 1) * bw, y + h - t, Math.min(bw, w - i * bw), t); g.fillRect(x + w - t, y + i * bh, t, Math.min(bh, h - i * bh)); g.fillRect(x, y + h - (i + 1) * bh, t, Math.min(bh, h - i * bh)); }); };
+    const X = 56, Y = 66, W = 1080, H = 490, SX = 856, SW = 280, L = X + 32, R = SX - 30, cx = SX + SW / 2, rand = rnd('A' + p.k);
+    g.imageSmoothingEnabled = false; g.fillStyle = '#0c0d0f'; g.fillRect(0, 0, 1200, 630);
+    for (let i = 0; i < 70; i++) { g.fillStyle = rand() < .2 ? RB[(rand() * 6) | 0] : `rgba(246,247,245,${.1 + rand() * .25})`; const s = rand() < .2 ? 4 : 2; g.fillRect((rand() * 1200) | 0, (rand() * 630) | 0, s, s); }
+    g.save(); g.filter = 'blur(16px)'; g.globalAlpha = .85; frame(X - 10, Y - 10, W + 20, H + 20, 16); g.restore();
+    frame(X - 8, Y - 8, W + 16, H + 16, 8); g.fillStyle = '#12151a'; g.fillRect(X, Y, W, H);
+    for (let i = 0; i < 46; i++) { g.fillStyle = rand() < .2 ? RB[(rand() * 6) | 0] : `rgba(246,247,245,${.08 + rand() * .2})`; g.fillRect(X + ((rand() * W) | 0), Y + ((rand() * H) | 0), 2, 2); }
+    g.fillStyle = '#0c0d0f'; for (const y of [Y - 8, Y + H + 8]) { g.beginPath(); g.arc(SX, y, 18, 0, 7); g.fill(); }
+    g.fillStyle = '#3a4048'; for (let y = Y + 28; y < Y + H - 22; y += 22) g.fillRect(SX - 2, y, 4, 12);
+    if (logo) g.drawImage(logo, L, Y + 22, 194, 34); else { g.fillStyle = '#f6f7f5'; g.font = `700 30px ${PX}`; g.fillText('WEIRD CATS', L, Y + 50); }
+    g.textAlign = 'right'; g.fillStyle = '#ffe900'; g.font = `700 20px ${LB}`; g.fillText('BOARDING PASS', R, Y + 46); g.textAlign = 'left';
+    g.globalAlpha = .9; RB.forEach((col, i) => { g.fillStyle = col; g.fillRect(Math.round(L + i * (R - L) / 6), Y + 72, Math.ceil((R - L) / 6), 4); }); g.globalAlpha = 1;
+    g.fillStyle = '#f6f7f5'; g.font = `700 96px ${PX}`; g.fillText('WLT', L - 4, Y + 176); g.textAlign = 'right'; g.fillText('RHC', R, Y + 176); g.textAlign = 'left';
+    for (let x = 330, i = 0; x < 560; x += 22, i++) { g.fillStyle = RB[i % 6]; g.fillRect(x, Y + 138, 12, 6); }
+    g.fillStyle = '#f6f7f5'; g.beginPath(); g.moveTo(566, Y + 124); g.lineTo(592, Y + 141); g.lineTo(566, Y + 158); g.fill();
+    g.fillStyle = '#a1a6ad'; g.font = `400 16px ${LB}`; g.fillText('THE WEIRDLIST', L, Y + 204); g.textAlign = 'right'; g.fillText('ROBINHOOD CHAIN', R, Y + 204); g.textAlign = 'center'; g.fillText('THE CROSSING · GENESIS MINT', 461, Y + 118); g.textAlign = 'left';
+    const F = [['PASSENGER', nameIn.value ? '@' + nameIn.value : 'A WEIRDO', L, Y + 262, 40, 330], ['GATE', gate, 470, Y + 262, 64, 90], ['BOARDS', `${utcD(p.o)} · ${utcH(p.o)}`, L, Y + 362, 38, 480], ['FARE', p.p, 610, Y + 362, 38, 220]];
+    for (const [k, v, x, y, s, mw] of F) { g.fillStyle = '#ffe900'; g.font = `400 16px ${LB}`; g.fillText(k, x, y); g.fillStyle = '#f6f7f5'; let fs = s; g.font = `700 ${fs}px ${PX}`; while (g.measureText(v).width > mw && fs > 20) { fs -= 2; g.font = `700 ${fs}px ${PX}`; } g.fillText(v, x, y + (s > 50 ? 56 : 44)); }
+    g.fillStyle = '#ffe900'; g.font = `400 16px ${LB}`; g.fillText('STAMP', 610, Y + 262);
+    { // the rubber stamp, in pixel blocks with worn ink
+      const size = st.lines.length > 1 ? 22 : st.lines[0].length > 4 ? 28 : 34, o = document.createElement('canvas'), q = o.getContext('2d'); q.font = `700 ${size}px ${LB}`;
+      const tw = Math.max(...st.lines.map((l) => q.measureText(l).width)), lh = size * 1.02, u = Math.max(4, Math.round(size / 9));
+      const w = Math.ceil((tw + u * 12) / u) * u, h = Math.ceil((st.lines.length * lh + u * 8) / u) * u; o.width = w; o.height = h;
+      q.fillStyle = st.ink; q.fillRect(0, 0, w, h); q.clearRect(u * 2, u * 2, w - u * 4, h - u * 4); q.fillRect(u * 3, u * 3, w - u * 6, h - u * 6); q.clearRect(u * 4, u * 4, w - u * 8, h - u * 8);
+      for (let y = u * 2; y < h - u * 2; y += u * 3) { q.clearRect(0, y, u, u); q.clearRect(w - u, y, u, u); }
+      q.font = `700 ${size}px ${LB}`; q.textAlign = 'center'; q.textBaseline = 'middle'; st.lines.forEach((l, i) => q.fillText(l, w / 2, h / 2 + (i - (st.lines.length - 1) / 2) * lh + size * .04));
+      const r = rnd(st.lines.join('') + st.ink); q.globalCompositeOperation = 'destination-out';
+      for (let i = 0; i < (w * h) / 700; i++) { const s = r() < .25 ? u : u / 2; q.fillRect(Math.floor(r() * w / s) * s, Math.floor(r() * h / s) * s, s, s); }
+      g.save(); g.translate(718, Y + 300); g.rotate(-7 * Math.PI / 180); g.globalAlpha = .94; g.drawImage(o, -w / 2, -h / 2); g.restore();
+    }
+    g.fillStyle = '#a1a6ad'; g.font = `400 15px ${LB}`; g.fillText('WEIRDCATS.XYZ · MINT ONLY ON THE OFFICIAL OPENSEA DROP', L, Y + 462);
+    g.fillStyle = '#f6f7f5'; { let x = SX + 34; const r = rnd('bar' + p.k); while (x < SX + SW - 34) { const w = 2 + ((r() * 3) | 0) * 2; if (r() > .3) g.fillRect(x, Y + 26, w, 56); x += w + 3; } }
+    g.textAlign = 'center'; g.fillStyle = '#a1a6ad'; g.font = `400 15px ${LB}`; g.fillText('SEAT: ANY BOX', cx, Y + 108);
+    for (let k = 0, rr = 104; k < 3; k++, rr -= 12) { g.globalAlpha = .9 - k * .22; for (let a = 0; a < Math.PI * 2; a += .035) { g.fillStyle = RB[Math.floor(((a / (Math.PI * 2)) * 6 + k) % 6)]; g.fillRect(Math.round((cx + Math.cos(a) * rr) / 4) * 4, Math.round((Y + 222 + Math.sin(a) * rr) / 4) * 4, 4, 4); } } g.globalAlpha = 1;
+    if (pet) g.drawImage(pet, 0, 0, 192, 208, cx - 96, Y + 110, 192, 208);
+    g.fillStyle = '#f6f7f5'; g.font = `700 72px ${PX}`; g.fillText('GATE ' + gate, cx, Y + 404); g.font = `700 24px ${PX}`; g.fillStyle = '#00eadb'; g.fillText('@weirdcats_nft', cx, Y + 452); g.textAlign = 'left';
     c.toBlob((b) => { if (!b) return; const u = URL.createObjectURL(b), a = document.createElement('a'); a.href = u; a.download = `weird-cats-boarding-pass-${p.k}.png`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); }, 'image/png');
   });
 
@@ -255,7 +282,7 @@
   const ten = $('.cx-ten'); let tenV = -1;
   function after(t, live, me, opensAt) {
     if (me) {
-      if (passFor !== me.k) { passFor = me.k; pass.hidden = true; void pass.offsetWidth; }
+      if (passFor !== me.k) { passFor = me.k; pass.hidden = true; void pass.offsetWidth; pass.dataset.k = me.k; pass.style.setProperty('--ink', PASS[me.k].ink); const pi = passPet.firstChild; pi.style.backgroundImage = `url(${PETS}${PASS[me.k].pet}.webp)`; pi.style.backgroundSize = me.k === 'public' ? '800% 100%' : '800% 1100%'; }
       pass.hidden = false; set($('.cx-pass-gate'), me.g.replace('Gate ', '')); set($('.cx-pass-stamp'), me.k === 'public' ? 'None needed' : me.n);
       set($('.cx-pass-utc'), `${utcD(me.o)} · ${utcH(me.o)}`); set($('.cx-pass-loc'), local(me.o)); set($('.cx-pass-fare'), me.p);
       const u = tweet(me), x = $('.cx-pass-x'); if (x.getAttribute('href') !== u) x.href = u;
