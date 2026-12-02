@@ -173,7 +173,7 @@
       if (p.wave && t >= p.wave && !RM) { const k = Math.floor((t - p.wave) / STEP); if (k < 8) { fr(p, 3, k % 4); continue; } p.wave = 0; }
       let looked = false;
       if (ptr && t - ptr.t < 4000) { const b = p.el.getBoundingClientRect(), dx = ptr.x - (b.left + b.width / 2), dy = ptr.y - (b.top + b.height * .42), r = Math.hypot(dx, dy);
-        if (r > 24 && r < 560) { const d = Math.round(((Math.atan2(dx, -dy) + Math.PI * 2) % (Math.PI * 2)) / (Math.PI / 8)) % 16; fr(p, d < 8 ? 9 : 10, d % 8); looked = true; } }
+        if (r > 24 && r < 420) { const d = Math.round(((Math.atan2(dx, -dy) + Math.PI * 2) % (Math.PI * 2)) / (Math.PI / 8)) % 16; fr(p, d < 8 ? 9 : 10, d % 8); looked = true; } }
       if (!looked) fr(p, 0, RM ? 6 : Math.floor(t / STEP + p.i * 2) % 7);
     }
     requestAnimationFrame(loop);
