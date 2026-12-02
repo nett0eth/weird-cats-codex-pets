@@ -233,18 +233,18 @@
     try { await document.fonts.load("700 40px 'Pixelify Sans'"); await document.fonts.load("400 20px 'Silkscreen'"); } catch (e) {}
     const c = document.createElement('canvas'); c.width = 1200; c.height = 630; const g = c.getContext('2d');
     const PX = "'Pixelify Sans', monospace", LB = "'Silkscreen', monospace";
-    g.fillStyle = '#070b16'; g.fillRect(0, 0, 1200, 630);
+    g.fillStyle = '#0c0d0f'; g.fillRect(0, 0, 1200, 630);
     g.fillStyle = '#008cff'; g.fillRect(68, 78, 1080, 490); g.fillStyle = '#f4f7ff'; g.fillRect(56, 66, 800, 490); g.fillStyle = '#ffe900'; g.fillRect(856, 66, 280, 490);
-    g.fillStyle = '#070b16'; for (const [x, y] of [[856, 66], [856, 556]]) { g.beginPath(); g.arc(x, y, 16, 0, 7); g.fill(); }
+    g.fillStyle = '#0c0d0f'; for (const [x, y] of [[856, 66], [856, 556]]) { g.beginPath(); g.arc(x, y, 16, 0, 7); g.fill(); }
     g.fillStyle = '#0c0d0f'; for (let y = 96; y < 540; y += 22) g.fillRect(854, y, 4, 12);
-    g.font = `700 22px ${LB}`; g.fillText('BOARDING PASS', 88, 116); g.fillStyle = '#33508f'; g.font = `400 20px ${LB}`; g.textAlign = 'right'; g.fillText('THE CROSSING · GENESIS MINT', 826, 116); g.textAlign = 'left';
+    g.font = `700 22px ${LB}`; g.fillText('BOARDING PASS', 88, 116); g.fillStyle = '#5a6068'; g.font = `400 20px ${LB}`; g.textAlign = 'right'; g.fillText('THE CROSSING · GENESIS MINT', 826, 116); g.textAlign = 'left';
     g.fillStyle = '#0c0d0f'; g.fillRect(88, 134, 738, 4);
     g.font = `700 104px ${PX}`; g.fillText('WLT', 88, 244); g.textAlign = 'right'; g.fillText('RHC', 826, 244); g.textAlign = 'left';
     for (let x = 330; x < 560; x += 22) g.fillRect(x, 204, 12, 6); g.beginPath(); g.moveTo(566, 190); g.lineTo(592, 207); g.lineTo(566, 224); g.fill();
-    g.fillStyle = '#33508f'; g.font = `400 18px ${LB}`; g.fillText('THE WEIRDLIST', 88, 276); g.textAlign = 'right'; g.fillText('ROBINHOOD CHAIN', 826, 276); g.textAlign = 'left';
+    g.fillStyle = '#5a6068'; g.font = `400 18px ${LB}`; g.fillText('THE WEIRDLIST', 88, 276); g.textAlign = 'right'; g.fillText('ROBINHOOD CHAIN', 826, 276); g.textAlign = 'left';
     const F = [['PASSENGER', nameIn.value ? '@' + nameIn.value : 'A WEIRDO', 88, 340], ['GATE', p.g.replace('Gate ', ''), 470, 340], ['STAMP', p.n, 610, 340], ['BOARDS', `${utcD(p.o)} · ${utcH(p.o)}`, 88, 440], ['FARE', p.p, 610, 440]];
-    for (const [k, v, x, y] of F) { g.fillStyle = '#33508f'; g.font = `400 17px ${LB}`; g.fillText(k, x, y); g.fillStyle = '#0c0d0f'; g.font = `700 ${k === 'GATE' ? 64 : 40}px ${PX}`; g.fillText(v, x, y + (k === 'GATE' ? 58 : 46)); }
-    g.fillStyle = '#33508f'; g.font = `400 17px ${LB}`; g.fillText('WEIRDCATS.XYZ · MINT ONLY ON THE OFFICIAL OPENSEA DROP', 88, 530);
+    for (const [k, v, x, y] of F) { g.fillStyle = '#5a6068'; g.font = `400 17px ${LB}`; g.fillText(k, x, y); g.fillStyle = '#0c0d0f'; g.font = `700 ${k === 'GATE' ? 64 : 40}px ${PX}`; g.fillText(v, x, y + (k === 'GATE' ? 58 : 46)); }
+    g.fillStyle = '#5a6068'; g.font = `400 17px ${LB}`; g.fillText('WEIRDCATS.XYZ · MINT ONLY ON THE OFFICIAL OPENSEA DROP', 88, 530);
     g.fillStyle = '#0c0d0f'; let x = 886; for (const w of [6, 2, 4, 2, 8, 4, 2, 6, 2, 2, 8, 2, 4, 6, 2, 4, 2, 8, 2, 6, 4, 2, 6, 2, 8, 2, 4, 2, 6]) { g.fillRect(x, 100, w, 120); x += w + 4; if (x > 1100) break; }
     g.font = `400 18px ${LB}`; g.fillText('SEAT: ANY BOX', 886, 256); g.font = `700 150px ${PX}`; g.fillText('G' + p.g.replace('Gate ', ''), 886, 420);
     g.font = `700 27px ${PX}`; g.fillText('@weirdcats_nft', 886, 520);
