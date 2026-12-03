@@ -165,8 +165,8 @@ TEXTS = [  # (t0, t1, txt, y_h, y_v, size_h, size_v, colour)
  (4.0, 5.95, "THE CROSSING.", .14, .14, 120, 96, None),
  (6.0, 7.95, "MINT DAY. TODAY.", .14, .14, 110, 88, None),
  (16.05, 17.95, "IT LOOKS BACK.", .12, .1, 110, 88, None),
- (18.0, 19.95, "0.006 ETH.", .40, .40, 220, 160, YEL),
- (19.0, 19.95, "ROBINHOOD CHAIN.", .62, .56, 96, 72, None),
+ (18.0, 19.95, "ROBINHOOD CHAIN.", .40, .40, 150, 104, YEL),
+ (19.0, 19.95, "ONLY ON OPENSEA.", .60, .54, 96, 72, None),
  (22.6, 27.4, "THE DOOR IS OPEN.", .14, .15, 120, 92, None),
 ]
 KNOCKS = [0.58, 1.5, 2.96, 20.25]
@@ -235,21 +235,37 @@ def nft(n):
         _nft[n] = fr
     return _nft[n]
 
+import passes
+_pc = {}
+def pass_layers(i, pw):
+    k = (i, int(pw))
+    if k not in _pc:
+        c = passes.card(i); s = pw / c.shape[1]
+        cs = cv2.resize(c, (int(c.shape[1] * s), int(c.shape[0] * s)), interpolation=cv2.INTER_AREA)
+        st = passes.stamp(i); ss = cv2.resize(st, (max(1, int(st.shape[1] * s)), max(1, int(st.shape[0] * s))), interpolation=cv2.INTER_AREA)
+        _pc[k] = (cs, ss, passes.SLOT[0] * s, passes.SLOT[1] * s)
+    return _pc[k]
+
 def gates(img, t, W, H, V):
     i = min(3, int((t - 8.0) / 2)); u = t - 8.0 - i * 2
     bg, _ = cover(depurple(frame_at('approach', 1.0 + u * .5)), W, H, .5, .5, 1.25 + .03 * u)
-    bg = cv2.GaussianBlur(bg, (0, 0), 6) * .35
-    img[:] = bg
-    pw = W * (.62 if not V else .92); card = boarding(i, pw)
-    yy = H * (.56 if not V else .5)
-    k = 1 + .25 * max(0, 1 - u / .12) ** 2; sh = (0.5 - np.random.default_rng(int(t * 1000)).random(2)) * 18 * max(0, 1 - u / .2)
-    paste_rgba(img, card, W / 2 + sh[0], yy + sh[1], k)
-    g = GATES[i]
-    if u >= .5:                                                         # rubber stamp slams on the half bar
-        v = u - .5; st = stamp(g[4], g[3], int(pw * .085))
-        paste_rgba(img, st, W / 2 + pw * .17, yy - card.shape[0] * .08, 1 + .9 * max(0, 1 - v / .08) ** 2, min(1, v / .03))
-    # the through-line: 4 little doors, lit up to the current gate
-    n = 4; dw = W * (.035 if not V else .06); gap = dw * 1.8; x0 = W / 2 - gap * 1.5; y = H * (.15 if not V else .2)
+    img[:] = cv2.GaussianBlur(bg, (0, 0), 6) * .35
+    pw = W * (.66 if not V else 1.0); cs, ss, sx, sy = pass_layers(i, pw)
+    yy = H * (.57 if not V else .5)
+    hit = max(0, 1 - (u - .5) / .14) if u >= .5 else 0                 # the stamp hit shakes the card
+    k = 1 + .22 * max(0, 1 - u / .12) ** 2 + .015 * hit
+    sh = (0.5 - np.random.default_rng(int(t * 1000)).random(2)) * (18 * max(0, 1 - u / .2) + 12 * hit)
+    cx, cy = W / 2 + sh[0], yy + sh[1]
+    paste_rgba(img, cs, cx, cy, k)
+    if u >= .5:                                                         # rubber stamp lands in the STAMP slot on the half bar
+        v = u - .5; x = cx + (sx - cs.shape[1] / 2) * k; y = cy + (sy - cs.shape[0] / 2) * k
+        paste_rgba(img, ss, x, y, k * (1 + .9 * max(0, 1 - v / .08) ** 2), min(1, v / .03))
+    if V:                                                               # phone: the key facts again, big, under the pass
+        g = GATES[i]; v = u - .15
+        if v >= 0:
+            paste_rgba(img, text_layer(g[1] + '.', 104), W / 2, H * .68, 1 + .5 * max(0, 1 - v / .1) ** 2)
+            paste_rgba(img, text_layer(g[2].replace('TODAY', 'THU' if i < 2 else 'FRI').replace('FRI', 'FRI') if False else g[2], 68, INK[g[3]]), W / 2, H * .76, 1 + .4 * max(0, 1 - (v - .1) / .1) ** 2 if v > .1 else 1.4, min(1, max(0, (v - .05) / .05)))
+    n = 4; dw = W * (.035 if not V else .06); gap = dw * 1.8; x0 = W / 2 - gap * 1.5; y = H * (.15 if not V else .27)
     for j in range(n):
         col = INK[GATES[j][3]] if j <= i else (60, 60, 60)
         x = x0 + j * gap; cv2.rectangle(img, (int(x - dw / 2), int(y - dw * .7)), (int(x + dw / 2), int(y + dw * .7)), col, -1 if j <= i else max(2, int(dw / 10)))
