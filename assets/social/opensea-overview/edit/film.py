@@ -193,7 +193,7 @@ def door_card(img, cx, cy, w, h, phase, when, ink, pets, t, u):
         cv2.rectangle(img, (x0, y0 + k), (x0 + b, y0 + k + b), RB[(k // b) % 6], -1)
         cv2.rectangle(img, (x0 + int(w) - b, y0 + k), (x0 + int(w), y0 + k + b), RB[5 - (k // b) % 6], -1)
     paste_rgba(img, text_layer(phase, int(w * .16)), cx, y0 + h * .2)
-    paste_rgba(img, text_layer(when, int(w * .095), ink), cx, y0 + h * .37)
+    paste_rgba(img, text_layer(when, int(w * .075), ink), cx, y0 + h * .37)
     sc = w / 560
     for j, n in enumerate(pets):                                           # cats grounded on the card floor, heads following the cursor
         X = cx + (j - (len(pets) - 1) / 2) * w * .3
@@ -214,7 +214,7 @@ def doors(img, t, W, H, V):
     u = t - 20.0
     bg = depurple(vframe('banner-desktop-8x3.mp4', 4.0 + u * .4))
     img[:] = cv2.GaussianBlur(cover(bg, W, H, .5, .5, 1.3), (0, 0), 10) * .25
-    cards = [('FCFS', '14:00 UTC', GRN, [10, 7]), ('PUBLIC', '20:00 UTC', BLU, [1, 24])]
+    cards = [('FCFS', '14:00-17:00 UTC', GRN, [10, 7]), ('PUBLIC', 'FROM 17:00 UTC', BLU, [1, 24])]
     for i, (ph, wh, ink, ps) in enumerate(cards):
         v = u - .5 - i * .5
         if v < 0: continue
