@@ -12,7 +12,7 @@ def chroma(img,xy,s,size,anchor="la",D=2):
     return ImageDraw.Draw(img).textbbox((x,y),s,font=f,anchor=anchor)
 
 def giphy_row(img,x,y,num_size=30):
-    bb=chroma(img,(x,y),"28M+",num_size)
+    bb=chroma(img,(x,y),"30M+",num_size)
     x2=bb[2]/S+12
     bb2=text(img,(x2,y+num_size*0.32),"views on",int(num_size*0.62),outline=2)
     gh=int(num_size*1.0*S); G=GL.resize((int(GL.width*gh/GL.height),gh),Image.LANCZOS)
