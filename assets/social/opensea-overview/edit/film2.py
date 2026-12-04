@@ -72,9 +72,9 @@ TEXTS = [  # (t0, t1, txt, y_h, y_v, size_h, size_v, colour)
  (18.4, 19.9, 'TWO ALREADY OPEN.', .86, .8, 90, 70, (200, 200, 200)),
  (20.9, 21.95, 'TWO DOORS LEFT.', .5, .45, 150, 104, None),
  (22.0, 23.95, 'FCFS', .16, .2, 170, 140, GRN),
- (22.25, 23.95, '14:00-17:00 UTC', .3, .29, 90, 72, None),
+ (22.25, 23.95, '13:00-16:00 UTC', .3, .29, 90, 72, None),
  (24.0, 25.95, 'PUBLIC', .16, .2, 170, 140, BLU),
- (24.25, 25.95, 'FROM 17:00 UTC', .3, .29, 90, 72, None),
+ (24.25, 25.95, 'FROM 16:00 UTC', .3, .29, 90, 72, None),
  (26.0, 27.6, 'YOUR TICKET PICKS THE DOOR.', .86, .82, 90, 60, None),
 ]
 KNOCKS = [20.2, 20.45, 20.7]
@@ -142,8 +142,8 @@ def end_card(img, t, W, H, V):
     u = t - 28.0
     img[:] = BG; img += (255 - img) * max(0, 1 - u / .35) ** 2
     L = logo_w(W * (.5 if not V else .8)); paste_rgba(img, L, W / 2, H * (.24 if not V else .28), 1 + .4 * max(0, 1 - u / .12) ** 2)
-    if u > .5: paste_rgba(img, text_layer('FCFS TODAY. 14:00 UTC.', 84 if not V else 72, YEL), W / 2, H * (.44 if not V else .42), 1 + .45 * max(0, 1 - (u - .5) / .12) ** 2)
-    if u > 1.0: paste_rgba(img, text_layer('PUBLIC 17:00 UTC.', 64 if not V else 58), W / 2, H * (.54 if not V else .48), 1 + .35 * max(0, 1 - (u - 1.0) / .12) ** 2)
+    if u > .5: paste_rgba(img, text_layer('FCFS TODAY. 13:00 UTC.', 84 if not V else 72, YEL), W / 2, H * (.44 if not V else .42), 1 + .45 * max(0, 1 - (u - .5) / .12) ** 2)
+    if u > 1.0: paste_rgba(img, text_layer('PUBLIC 16:00 UTC.', 64 if not V else 58), W / 2, H * (.54 if not V else .48), 1 + .35 * max(0, 1 - (u - 1.0) / .12) ** 2)
     if u > 1.5: paste_rgba(img, text_layer('ONLY ON OPENSEA.', 56 if not V else 52, (200, 200, 200)), W / 2, H * (.63 if not V else .54), 1.0, min(1, (u - 1.5) / .2))
     sc = 1.15; gap = W * (.13 if not V else .16); y = H * (.93 if not V else .72)
     for j, n in enumerate(END_PETS):
