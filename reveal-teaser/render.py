@@ -9,7 +9,7 @@ W, H, FPS = 1920, 1080, 30
 DUR = 29.0
 CHAR = (12, 13, 15)
 BUILD = {b['id']: b for b in json.load(open(f'{R}/tools/build.json'))}
-FLAG = set(json.load(open(f'{R}/tools/flag.json')))
+FLAG = set(sum(json.load(open('/home/user/v7/reveal-1011-v7/flags.json')).values(), [])) | {754}
 
 def hexrgb(h):
     h = h.lstrip('#'); return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
@@ -18,7 +18,7 @@ def hexrgb(h):
 class Cat:
     def __init__(self, cid):
         self.id = cid
-        st = np.array(Image.open(f'{R}/strips/{cid}.png').convert('RGBA'))
+        st = np.array(Image.open(f'/home/user/v7/reveal-1011-v7/strips/{cid}.png').convert('RGBA'))
         w = st.shape[0]; self.w = w
         self.fr = [st[:, k * w:(k + 1) * w] for k in range(9)]
         a = np.zeros((w, w), bool)
@@ -32,7 +32,7 @@ class Cat:
         if f not in self._big:
             x0, y0, x1, y1 = self.bb
             c = self.fr[f][y0:y1, x0:x1]
-            self._big[f] = cv2.resize(c, (c.shape[1] * 2, c.shape[0] * 2), interpolation=cv2.INTER_NEAREST)
+            self._big[f] = c
         return self._big[f]
     def tile(self, f, res):  # full token tile, bg composited, RGB
         k = (f, res)
@@ -194,7 +194,7 @@ def single(t, t0, t1, cid, fx, fy, hgt, keys, light=None, push=0.06, key=None):
     shadow(cv, sfx, sfy - 4 * s / 2, (x1 - x0) * s * 0.9)
     spr = c.sprite2x(f)
     sw, sh = int((x1 - x0) * s), int((y1 - y0) * s * breath)
-    big = cv2.resize(spr, (sw, sh), interpolation=cv2.INTER_LINEAR)
+    big = cv2.resize(spr, (sw, sh), interpolation=cv2.INTER_NEAREST)
     if lt < 1: big = big.copy(); big[:, :, :3] = (big[:, :, :3] * lt).astype(np.uint8)
     blit_rgba(cv, big, int(sfx - sw / 2), int(sfy - sh))
     return cv, cur
@@ -215,7 +215,7 @@ def triptych(t, t0, t1, ids, keys):
         panel = panel * (0.72 + 0.35 * g)
         cv[:, pw * k:pw * (k + 1)] = panel
         sw, sh = int((x1 - x0) * s), int((y1 - y0) * s)
-        big = cv2.resize(c.sprite2x(f), (sw, sh), interpolation=cv2.INTER_LINEAR)
+        big = cv2.resize(c.sprite2x(f), (sw, sh), interpolation=cv2.INTER_NEAREST)
         shadow(cv, fx, fy - 2, sw * 0.9)
         blit_rgba(cv, big, int(fx - sw / 2), int(fy - sh))
     cv[:, pw - 3:pw + 3] = CHAR; cv[:, 2 * pw - 3:2 * pw + 3] = CHAR
@@ -226,7 +226,7 @@ random.seed(11)
 COLS, ROWS = 30, 17
 pool = [i for i in range(29, 1012) if i not in FLAG]
 random.shuffle(pool)
-HERO = [79, 674, 538, 471, 50, 893, 332, 730, 273, 739, 752, 925, 686, 520, 333, 401]
+HERO = [79, 674, 921, 126, 50, 893, 332, 730, 273, 108, 752, 235, 686, 650, 333, 497]
 WALL = []
 rest = [i for i in pool if i not in HERO]
 for r in range(ROWS):
@@ -243,7 +243,7 @@ def wall(t, cx, cy, z, cur, front=False, key='w'):
     cv = np.empty((H, W, 3), np.float32); cv[:] = CHAR
     S = int(round(z * (1 - GAP)))
     if S < 4: return cv
-    res = 160 if S <= 160 else (320 if S <= 320 else None)
+    res = None
     c0 = max(0, int(cx - W / 2 / z) - 1); c1 = min(COLS, int(cx + W / 2 / z) + 2)
     r0 = max(0, int(cy - H / 2 / z) - 1); r1 = min(ROWS, int(cy + H / 2 / z) + 2)
     for r in range(r0, r1):
@@ -255,7 +255,7 @@ def wall(t, cx, cy, z, cur, front=False, key='w'):
             f = 0 if front else look(STATE, (key, r, c_), head, cur, S)
             if front: STATE[(key, r, c_)] = 0
             src = ct.tile(f, res or ct.w)
-            tl = src if src.shape[0] == S else cv2.resize(src, (S, S), interpolation=cv2.INTER_AREA if S < src.shape[0] else cv2.INTER_LINEAR)
+            tl = src if src.shape[0] == S else cv2.resize(src, (S, S), interpolation=cv2.INTER_AREA if S < src.shape[0] else cv2.INTER_NEAREST)
             blit_rgb(cv, tl, int(round(x)), int(round(y)))
     return cv
 
@@ -280,14 +280,14 @@ def frame(t):
         hit(1.6, 0.18, 0.8)
         if t >= 1.6: slam(cv, 'THEY SEE', 92, 1380, 440, 1.6, t); slam(cv, 'YOU.', 150, 1380, 600, 1.6, t, 1)
     elif t < 4.0:
-        cv, cur = single(t, 3.2, 4.0, 471, 1320, 1080, 980, [(0, 300, 1000), (0.4, 1320, 1060), (0.8, 1900, 880)], push=0.07)
+        cv, cur = single(t, 3.2, 4.0, 126, 1320, 1080, 980, [(0, 300, 1000), (0.4, 1320, 1060), (0.8, 1900, 880)], push=0.07)
     elif t < 4.8:
-        cv, cur = single(t, 4.0, 4.8, 50, 960, 2050, 2200, [(0, 400, 1000), (0.3, 520, 120), (0.55, 960, 40), (0.8, 1600, 140)], push=0.05)
+        cv, cur = single(t, 4.0, 4.8, 50, 960, 1750, 1750, [(0, 400, 1000), (0.3, 520, 120), (0.55, 960, 40), (0.8, 1600, 140)], push=0.05)
     elif t < 5.6:
         cv = card(t, [('MOVE.', 190, W / 2, H / 2, 4.8)]); hit(4.8, 0.1, 0.5)
     elif t < 6.4:
         keys = [(k * 0.08, 960 + 430 * math.sin(k * 0.08 / 0.8 * 2 * math.pi), 560 - 380 * math.cos(k * 0.08 / 0.8 * 2 * math.pi)) for k in range(11)]
-        cv, cur = single(t, 5.6, 6.4, 538, 960, 1060, 820, keys, push=0.05)
+        cv, cur = single(t, 5.6, 6.4, 921, 960, 1060, 820, keys, push=0.05)
     elif t < 8.0:
         k = int((t - 6.4) / 0.4); t0 = 6.4 + k * 0.4
         spec = [(893, 640, 1060, 900, [(0, 1900, 300), (0.4, 1500, 200)]),
@@ -297,7 +297,7 @@ def frame(t):
         cv, cur = single(t, t0, t0 + 0.4, spec[0], spec[1], spec[2], spec[3], spec[4], push=0.08)
         hit(t0, 0.06, 0.25)
     elif t < 8.8:
-        cv, cur = triptych(t, 8.0, 8.8, [739, 752, 925], [(0, -60, 200), (0.8, 1980, 200)])
+        cv, cur = triptych(t, 8.0, 8.8, [108, 752, 235], [(0, -60, 200), (0.8, 1980, 200)])
     elif t < 9.6:
         items = [('EVERY CAT', 150, W / 2, H / 2, 8.8)] if t < 9.2 else [('LOOKS BACK.', 140, W / 2, H / 2, 9.2)]
         cv = card(t, items)
@@ -322,9 +322,9 @@ def frame(t):
     elif t < 19.2:
         k = int((t - 17.6) / 0.4); t0 = 17.6 + k * 0.4
         spec = [(686, 960, 1500, 1500, [(0, 200, 120), (0.4, 1800, 120)]),
-                (520, 1300, 1060, 960, [(0, 1900, 1000), (0.4, 200, 1000)]),
+                (650, 1300, 1060, 960, [(0, 1900, 1000), (0.4, 200, 1000)]),
                 (333, 620, 1060, 960, [(0, 1700, 60), (0.4, 1800, 1000)]),
-                (401, 960, 1450, 1500, [(0, 1800, 1000), (0.4, 120, 60)])][k]
+                (497, 960, 1450, 1500, [(0, 1800, 1000), (0.4, 120, 60)])][k]
         cv, cur = single(t, t0, t0 + 0.4, spec[0], spec[1], spec[2], spec[3], spec[4], push=0.1)
         hit(t0, 0.06, 0.3); shake = 8 * max(0, 1 - (t - t0) / 0.15)
     elif t < 20.0:
@@ -359,18 +359,16 @@ def frame(t):
     if flash: cv = cv + (255 - cv) * flash * 0.85
     if t > DUR - 0.9: cv = cv * max(0, (DUR - t) / 0.9)
     # grain
-    n = np.random.default_rng(int(t * FPS)).normal(0, 4.0, (H // 2, W // 2, 1)).astype(np.float32)
-    cv = cv + cv2.resize(n, (W, H), interpolation=cv2.INTER_NEAREST)[..., None]
     return np.clip(cv, 0, 255).astype(np.uint8)
 
-END = [674, 332, 79, 538, 893]
+END = [674, 332, 79, 921, 893]
 def endcard(t):
     cv = np.empty((H, W, 3), np.float32); cv[:] = CHAR
     g = np.exp(-(((XX - 960) / 900) ** 2 + ((YY - 900) / 300) ** 2))[..., None]
     cv = cv * (1 + 1.2 * g)
     tt = t - 26.4
     # cursor over the title, then leaves -> cats look at you
-    cur = path([(0, 1900, 120), (0.5, 1200, 300), (1.0, 700, 330), (1.4, 960, 300)], tt) if tt < 1.6 else None
+    cur = path([(0, 1900, 520), (0.5, 1250, 600), (1.0, 680, 600), (1.4, 960, 580)], tt) if tt < 1.6 else None
     for k, cid in enumerate(END):
         c = cat(cid); x0, y0, x1, y1 = c.bb
         hgt = 420; s = hgt / (y1 - y0)
@@ -380,7 +378,7 @@ def endcard(t):
         head = (fx + (c.hx - (x0 + x1) / 2) * s, fyy - (y1 - c.hy) * s)
         f = look(STATE, ('end', k), head, cur, c.w * s)
         sw, sh = int((x1 - x0) * s), int((y1 - y0) * s)
-        big = cv2.resize(c.sprite2x(f), (sw, sh), interpolation=cv2.INTER_LINEAR)
+        big = cv2.resize(c.sprite2x(f), (sw, sh), interpolation=cv2.INTER_NEAREST)
         shadow(cv, fx, fyy - 2, sw * 0.9, 0.5)
         blit_rgba(cv, big, int(fx - sw / 2), int(fyy - sh))
     slam(cv, 'THE REVEAL', 96, W / 2, 250, 26.4, t)
