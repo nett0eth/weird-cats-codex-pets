@@ -177,11 +177,11 @@ STATE = {}
 def single(t, t0, t1, cid, fx, fy, hgt, keys, light=None, push=0.06, key=None):
     """cat with feet centre at (fx,fy), cat height hgt px, cursor keys relative to shot time"""
     c = cat(cid); u = (t - t0) / (t1 - t0)
-    zoom = 1 + push * ease(u)
+    zoom = 1; breath = 1
     cur = path(keys, t - t0) if keys else None
     x0, y0, x1, y1 = c.bb
-    s = hgt / (y1 - y0) * zoom
-    breath = 1 + 0.012 * math.sin((t - t0) * 2 * math.pi / 1.3)
+    s = max(1, round(hgt / (y1 - y0)))
+    fx = fx + int(round(push * 300 * (ease(u) - 0.5)))   # slow camera drift, whole pixels only
     # head point on screen (feet anchor = bottom centre of bbox)
     def to_screen(px, py):
         return (W / 2 + (fx - W / 2) * zoom + (px - (x0 + x1) / 2) * s,
@@ -193,8 +193,7 @@ def single(t, t0, t1, cid, fx, fy, hgt, keys, light=None, push=0.06, key=None):
     cv = backdrop(c.bg, lt, spot=(sfx, sfy - hgt * 0.5))
     shadow(cv, sfx, sfy - 4 * s / 2, (x1 - x0) * s * 0.9)
     spr = c.sprite2x(f)
-    sw, sh = int((x1 - x0) * s), int((y1 - y0) * s * breath)
-    big = cv2.resize(spr, (sw, sh), interpolation=cv2.INTER_NEAREST)
+    big = np.repeat(np.repeat(spr, s, 0), s, 1); sh, sw = big.shape[:2]
     if lt < 1: big = big.copy(); big[:, :, :3] = (big[:, :, :3] * lt).astype(np.uint8)
     blit_rgba(cv, big, int(sfx - sw / 2), int(sfy - sh))
     return cv, cur
@@ -205,7 +204,7 @@ def triptych(t, t0, t1, ids, keys):
     pw = W // 3
     for k, cid in enumerate(ids):
         c = cat(cid); x0, y0, x1, y1 = c.bb
-        hgt = 760; s = hgt / (y1 - y0)
+        hgt = 760; s = max(1, round(hgt / (y1 - y0)))
         fx = pw * k + pw / 2; fy = 1000
         head = (fx + (c.hx - (x0 + x1) / 2) * s, fy - (y1 - c.hy) * s)
         f = look(STATE, ('tri', k, t0), head, cur, c.w * s)
@@ -215,7 +214,7 @@ def triptych(t, t0, t1, ids, keys):
         panel = panel * (0.72 + 0.35 * g)
         cv[:, pw * k:pw * (k + 1)] = panel
         sw, sh = int((x1 - x0) * s), int((y1 - y0) * s)
-        big = cv2.resize(c.sprite2x(f), (sw, sh), interpolation=cv2.INTER_NEAREST)
+        big = np.repeat(np.repeat(c.sprite2x(f), s, 0), s, 1)
         shadow(cv, fx, fy - 2, sw * 0.9)
         blit_rgba(cv, big, int(fx - sw / 2), int(fy - sh))
     cv[:, pw - 3:pw + 3] = CHAR; cv[:, 2 * pw - 3:2 * pw + 3] = CHAR
@@ -254,8 +253,13 @@ def wall(t, cx, cy, z, cur, front=False, key='w'):
             head = (x + ct.hx / ct.w * S, y + ct.hy / ct.w * S)
             f = 0 if front else look(STATE, (key, r, c_), head, cur, S)
             if front: STATE[(key, r, c_)] = 0
-            src = ct.tile(f, res or ct.w)
-            tl = src if src.shape[0] == S else cv2.resize(src, (S, S), interpolation=cv2.INTER_AREA if S < src.shape[0] else cv2.INTER_NEAREST)
+            kk = max(1, math.ceil(S / ct.w))
+            src = ct.tile(f, ct.w)
+            if kk > 1:
+                key2 = (f, 'k', kk)
+                if key2 not in ct._tile: ct._tile[key2] = np.repeat(np.repeat(src, kk, 0), kk, 1)
+                src = ct._tile[key2]
+            tl = src if src.shape[0] == S else cv2.resize(src, (S, S), interpolation=cv2.INTER_AREA)
             blit_rgb(cv, tl, int(round(x)), int(round(y)))
     return cv
 
@@ -275,7 +279,7 @@ def frame(t):
         nonlocal flash
         if th <= t < th + dur: flash = max(flash, amp * (1 - (t - th) / dur))
     if t < 3.2:
-        light = lambda dt: 0.35 if dt < 1.6 else 1.0
+        light = lambda dt: 0.55 if dt < 1.6 else 1.0
         cv, cur = single(t, 0, 3.2, 79, 600, 1050, 920, [(0, 1950, 200), (0.5, 1400, 260), (1.1, 980, 120), (1.6, 300, 180), (2.3, 260, 640), (2.8, 420, 980), (3.2, 900, 1000)], light=light, push=0.05)
         hit(1.6, 0.18, 0.8)
         if t >= 1.6: slam(cv, 'THEY SEE', 92, 1380, 440, 1.6, t); slam(cv, 'YOU.', 150, 1380, 600, 1.6, t, 1)
@@ -371,14 +375,14 @@ def endcard(t):
     cur = path([(0, 1900, 520), (0.5, 1250, 600), (1.0, 680, 600), (1.4, 960, 580)], tt) if tt < 1.6 else None
     for k, cid in enumerate(END):
         c = cat(cid); x0, y0, x1, y1 = c.bb
-        hgt = 420; s = hgt / (y1 - y0)
+        hgt = 420; s = max(1, round(hgt / (y1 - y0)))
         fx = 960 + (k - 2) * 360; fy = 1030
         rise = ease((tt - 0.05 * k) / 0.35)
         fyy = fy + (1 - rise) * 420
         head = (fx + (c.hx - (x0 + x1) / 2) * s, fyy - (y1 - c.hy) * s)
         f = look(STATE, ('end', k), head, cur, c.w * s)
         sw, sh = int((x1 - x0) * s), int((y1 - y0) * s)
-        big = cv2.resize(c.sprite2x(f), (sw, sh), interpolation=cv2.INTER_NEAREST)
+        big = np.repeat(np.repeat(c.sprite2x(f), s, 0), s, 1)
         shadow(cv, fx, fyy - 2, sw * 0.9, 0.5)
         blit_rgba(cv, big, int(fx - sw / 2), int(fyy - sh))
     slam(cv, 'THE REVEAL', 96, W / 2, 250, 26.4, t)
