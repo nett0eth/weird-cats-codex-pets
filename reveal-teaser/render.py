@@ -282,13 +282,13 @@ def frame(t):
         light = lambda dt: 0.55 if dt < 1.6 else 1.0
         cv, cur = single(t, 0, 3.2, 79, 600, 1050, 920, [(0, 1950, 200), (0.5, 1400, 260), (1.1, 980, 120), (1.6, 300, 180), (2.3, 260, 640), (2.8, 420, 980), (3.2, 900, 1000)], light=light, push=0.05)
         hit(1.6, 0.18, 0.8)
-        if t >= 1.6: slam(cv, 'THEY SEE', 92, 1380, 440, 1.6, t); slam(cv, 'YOU.', 150, 1380, 600, 1.6, t, 1)
+        if t >= 1.6: slam(cv, 'THEY SEE', 92, 1380, 440, 1.6, t); slam(cv, 'YOU', 150, 1380, 600, 1.6, t, 1)
     elif t < 4.0:
         cv, cur = single(t, 3.2, 4.0, 126, 1320, 1080, 980, [(0, 300, 1000), (0.4, 1320, 1060), (0.8, 1900, 880)], push=0.07)
     elif t < 4.8:
         cv, cur = single(t, 4.0, 4.8, 50, 960, 1750, 1750, [(0, 400, 1000), (0.3, 520, 120), (0.55, 960, 40), (0.8, 1600, 140)], push=0.05)
     elif t < 5.6:
-        cv = card(t, [('MOVE.', 190, W / 2, H / 2, 4.8)]); hit(4.8, 0.1, 0.5)
+        cv = card(t, [('MOVE', 190, W / 2, H / 2, 4.8)]); hit(4.8, 0.1, 0.5)
     elif t < 6.4:
         keys = [(k * 0.08, 960 + 430 * math.sin(k * 0.08 / 0.8 * 2 * math.pi), 560 - 380 * math.cos(k * 0.08 / 0.8 * 2 * math.pi)) for k in range(11)]
         cv, cur = single(t, 5.6, 6.4, 921, 960, 1060, 820, keys, push=0.05)
@@ -303,7 +303,7 @@ def frame(t):
     elif t < 8.8:
         cv, cur = triptych(t, 8.0, 8.8, [108, 752, 235], [(0, -60, 200), (0.8, 1980, 200)])
     elif t < 9.6:
-        items = [('EVERY CAT', 150, W / 2, H / 2, 8.8)] if t < 9.2 else [('LOOKS BACK.', 140, W / 2, H / 2, 9.2)]
+        items = [('EVERY CAT', 150, W / 2, H / 2, 8.8)] if t < 9.2 else [('LOOKS BACK', 140, W / 2, H / 2, 9.2)]
         cv = card(t, items)
     elif t < 13.6:
         u = ease((t - 9.6) / 3.6)
@@ -314,7 +314,7 @@ def frame(t):
         cv = wall(t, cx, cy, z, cur); hit(9.6, 0.22, 0.9)
         shake = 14 * max(0, 1 - (t - 9.6) / 0.4)
     elif t < 14.4:
-        cv = card(t, [('YOU MOVE.', 150, W / 2, H / 2, 13.6)] if t < 14.0 else [('THEY MOVE.', 150, W / 2, H / 2, 14.0)])
+        cv = card(t, [('YOU MOVE', 150, W / 2, H / 2, 13.6)] if t < 14.0 else [('THEY MOVE', 150, W / 2, H / 2, 14.0)])
     elif t < 17.6:
         u = (t - 14.4) / 3.2
         cx = 4 + 20 * u; cy = 3.5 + 8 * u; z = 200
@@ -351,7 +351,7 @@ def frame(t):
         cv = wall(t, WC[0], WC[1], z, None, front=True); hit(23.6, 0.25, 1.0)
         shake = 16 * max(0, 1 - (t - 23.6) / 0.35)
     elif t < 26.4:
-        cv = card(t, [('THE REVEAL.', 140, W / 2, H / 2, 24.8)] if t < 25.6 else [('MONDAY.', 190, W / 2, H / 2, 25.6)])
+        cv = card(t, [('THE REVEAL', 140, W / 2, H / 2, 24.8)] if t < 25.6 else [('MONDAY', 190, W / 2, H / 2, 25.6)])
     else:
         cv = endcard(t)
     if shake:
