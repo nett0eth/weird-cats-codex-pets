@@ -18,7 +18,9 @@ def hexrgb(h):
 class Cat:
     def __init__(self, cid):
         self.id = cid
-        st = np.array(Image.open(f'/home/user/v7/reveal-1011-v7/strips/{cid}.png').convert('RGBA'))
+        self.soft = cid <= 28   # canon 1/1: v6 strip (soft original art), scaled smoothly
+        src = f'{R}/strips/{cid}.png' if self.soft else f'/home/user/v7/reveal-1011-v7/strips/{cid}.png'
+        st = np.array(Image.open(src).convert('RGBA'))
         w = st.shape[0]; self.w = w
         self.fr = [st[:, k * w:(k + 1) * w] for k in range(9)]
         a = np.zeros((w, w), bool)
@@ -180,7 +182,7 @@ def single(t, t0, t1, cid, fx, fy, hgt, keys, light=None, push=0.06, key=None):
     zoom = 1; breath = 1
     cur = path(keys, t - t0) if keys else None
     x0, y0, x1, y1 = c.bb
-    s = max(1, round(hgt / (y1 - y0)))
+    s = hgt / (y1 - y0) if c.soft else max(1, round(hgt / (y1 - y0)))
     fx = fx + int(round(push * 300 * (ease(u) - 0.5)))   # slow camera drift, whole pixels only
     # head point on screen (feet anchor = bottom centre of bbox)
     def to_screen(px, py):
@@ -193,18 +195,30 @@ def single(t, t0, t1, cid, fx, fy, hgt, keys, light=None, push=0.06, key=None):
     cv = backdrop(c.bg, lt, spot=(sfx, sfy - hgt * 0.5))
     shadow(cv, sfx, sfy - 4 * s / 2, (x1 - x0) * s * 0.9)
     spr = c.sprite2x(f)
-    big = np.repeat(np.repeat(spr, s, 0), s, 1); sh, sw = big.shape[:2]
+    big = upsoft(spr, s) if c.soft else np.repeat(np.repeat(spr, s, 0), s, 1)
+    sh, sw = big.shape[:2]
     if lt < 1: big = big.copy(); big[:, :, :3] = (big[:, :, :3] * lt).astype(np.uint8)
     blit_rgba(cv, big, int(sfx - sw / 2), int(sfy - sh))
     return cv, cur
 
+def upsoft(spr, s):
+    f = spr.astype(np.float32); a = f[..., 3:] / 255
+    pm = np.concatenate([f[..., :3] * a, f[..., 3:]], -1)
+    big = cv2.resize(pm, (int(spr.shape[1] * s), int(spr.shape[0] * s)), interpolation=cv2.INTER_CUBIC)
+    al = np.clip(big[..., 3:], 0, 255); rgb = np.clip(big[..., :3] / np.maximum(al / 255, 1e-3), 0, 255)
+    return np.concatenate([rgb, al], -1).astype(np.uint8)
+
+def common_s(ids, hgt):
+    return max(1, min(round(hgt / (cat(i).bb[3] - cat(i).bb[1])) for i in ids))
+
 def triptych(t, t0, t1, ids, keys):
     cur = path(keys, t - t0)
+    S_ = common_s(ids, 760)
     cv = np.zeros((H, W, 3), np.float32)
     pw = W // 3
     for k, cid in enumerate(ids):
         c = cat(cid); x0, y0, x1, y1 = c.bb
-        hgt = 760; s = max(1, round(hgt / (y1 - y0)))
+        s = S_
         fx = pw * k + pw / 2; fy = 1000
         head = (fx + (c.hx - (x0 + x1) / 2) * s, fy - (y1 - c.hy) * s)
         f = look(STATE, ('tri', k, t0), head, cur, c.w * s)
@@ -280,7 +294,7 @@ def frame(t):
         if th <= t < th + dur: flash = max(flash, amp * (1 - (t - th) / dur))
     if t < 3.2:
         light = lambda dt: 0.55 if dt < 1.6 else 1.0
-        cv, cur = single(t, 0, 3.2, 79, 600, 1050, 920, [(0, 1950, 200), (0.5, 1400, 260), (1.1, 980, 120), (1.6, 300, 180), (2.3, 260, 640), (2.8, 420, 980), (3.2, 900, 1000)], light=light, push=0.05)
+        cv, cur = single(t, 0, 3.2, 6, 600, 1050, 860, [(0, 1950, 200), (0.5, 1400, 260), (1.1, 980, 120), (1.6, 300, 180), (2.3, 260, 640), (2.8, 420, 980), (3.2, 900, 1000)], light=light, push=0.05)
         hit(1.6, 0.18, 0.8)
         if t >= 1.6: slam(cv, 'THEY SEE', 92, 1380, 440, 1.6, t); slam(cv, 'YOU', 150, 1380, 600, 1.6, t, 1)
     elif t < 4.0:
@@ -375,7 +389,7 @@ def endcard(t):
     cur = path([(0, 1900, 520), (0.5, 1250, 600), (1.0, 680, 600), (1.4, 960, 580)], tt) if tt < 1.6 else None
     for k, cid in enumerate(END):
         c = cat(cid); x0, y0, x1, y1 = c.bb
-        hgt = 420; s = max(1, round(hgt / (y1 - y0)))
+        s = common_s(END, 420)
         fx = 960 + (k - 2) * 360; fy = 1030
         rise = ease((tt - 0.05 * k) / 0.35)
         fyy = fy + (1 - rise) * 420
