@@ -166,22 +166,29 @@ def vote(lab, npal, box, ph):
     return L, pur
 
 
-def clean(L, pal, acols, rimok=None):
-    """rim cells must be outline: fringe-coloured rim cells are peeled, other light rim cells become outline;
-    lone specks dropped, pinholes filled"""
+SQ2 = np.ones((2, 2), bool)
+
+
+def iso_mask(L):
+    same = np.zeros(L.shape, bool)
+    for dy in (-1, 0, 1):
+        for dx in (-1, 0, 1):
+            if dy or dx: same |= (np.roll(np.roll(L, dy, 0), dx, 1) == L)
+    return (L >= 0) & ~same
+
+
+def clean(L, pal, acols, rimok=None, isok=None):
+    """silhouette: one-cell bumps cut, one-cell notches and pinholes closed as outline, lone parts dropped;
+    inside: lone cells take the colour around them (unless the token itself has lone cells of that colour);
+    rim cells become outline"""
     dark = int(np.abs(pal.astype(int)).sum(-1).argmin())
     isdark = pal.max(-1) < 70
-    fr = np.array([np.abs(pal.astype(int) - a[None].astype(int)).sum(-1).min() if False else 0 for a in acols])
-    fringe_like = np.array([len(acols) > 0 and min(np.abs(p.astype(int) - a.astype(int)).sum() for a in acols) < 150 for p in pal])
-    L = L.copy(); peeled = 0
-    for _ in range(3):
-        s = L >= 0
-        rim = s & ~ndi.binary_erosion(s, CROSS)
-        kill = rim & fringe_like[np.clip(L, 0, None)] & ~isdark[np.clip(L, 0, None)]
-        if rimok is not None: kill &= ~rimok[np.clip(L, 0, None)]
-        if not kill.any(): break
-        peeled += int(kill.sum()); L[kill] = -1
+    L = L.copy()
     s = L >= 0
+    so = ndi.binary_opening(s, SQ2)
+    L[s & ~so] = -1; s = so
+    sc = ndi.binary_closing(np.pad(s, 2), SQ2)[2:-2, 2:-2]
+    L[sc & ~s] = dark; s = sc
     lab, n = ndi.label(s)
     if n > 1:
         sz = ndi.sum(s, lab, range(1, n + 1)); keep = np.isin(lab, np.where(np.asarray(sz) >= 0.012 * np.max(sz))[0] + 1)
@@ -190,13 +197,33 @@ def clean(L, pal, acols, rimok=None):
     hl, hn = ndi.label(holes)
     if hn:
         hs = ndi.sum(holes, hl, range(1, hn + 1))
-        tiny = np.isin(hl, np.where(np.asarray(hs) <= 2)[0] + 1)
+        tiny = np.isin(hl, np.where(np.asarray(hs) <= 3)[0] + 1)
         L[tiny] = dark; s = L >= 0
+    for _ in range(2):
+        iso = iso_mask(L)
+        if isok is not None: iso &= ~isok[np.clip(L, 0, None)]
+        ys, xs = np.where(iso)
+        for y, x in zip(ys, xs):
+            nb = L[max(y - 1, 0):y + 2, max(x - 1, 0):x + 2].ravel(); nb = nb[nb >= 0]
+            v, c = np.unique(nb, return_counts=True)
+            c[v == L[y, x]] = 0
+            if c.max() > 0: L[y, x] = v[c.argmax()]
+    # pockets of aura colour stuck right under the outline (what is left of GPT's fringe when the cat wears that colour)
+    if acols is not None and len(acols) == len(pal) and acols.any():
+        dist = ndi.distance_transform_cdt(np.pad(s, 1), 'chessboard')[1:-1, 1:-1]
+        for a in np.where(acols)[0]:
+            cl, cn = ndi.label(L == a, SQ3)
+            if not cn: continue
+            sz = np.asarray(ndi.sum(L == a, cl, range(1, cn + 1))); md = np.asarray(ndi.minimum(dist, cl, range(1, cn + 1)))
+            for j in np.where((sz <= 14) & (md <= 3) & (sz < 0.5 * sz.max()))[0]:
+                comp = cl == j + 1
+                ring = ndi.binary_dilation(comp, SQ3) & ~comp
+                if isdark[np.clip(L[ring], 0, None)][L[ring] >= 0].mean() >= (0.6 if sz[j] <= 4 else 1): L[comp] = dark     # walled in by outline only: not an eye, not a mark
     rim = s & ~ndi.binary_erosion(s, CROSS)
     okc = isdark if rimok is None else (isdark | rimok)
     fix = rim & ~okc[np.clip(L, 0, None)]
     L[fix] = dark
-    return L, peeled, int(fix.sum())
+    return L, 0, int(fix.sum())
 
 
 def neck_row(s):
@@ -310,6 +337,7 @@ def build(i, G=100):
             for dx in (-1, 0, 1):
                 if dy or dx: same |= (np.roll(np.roll(L, dy, 0), dx, 1) == L)
         return int((m & ~same).sum())
+    isok = np.bincount(TL[iso_mask(TL)], minlength=npal) >= 2
     tspeck = specks(TL); tparts = int(ndi.label(ts100, SQ3)[1])
     tys = np.where(ts100.any(1))[0]; txs = np.where(ts100.any(0))[0]
     cells, cellrgb = read_cells(i, pal, acols)
@@ -366,12 +394,12 @@ def build(i, G=100):
         black = left & (dist <= 3) & (tcount[np.clip(L, 0, None)] < 8)
         L[black] = dark
         leak = int((left & ~black & (tcount[np.clip(L, 0, None)] < 8)).sum())
-        L, _, rimfix = clean(L, pal, acols[:0], rimok)
+        L, _, rimfix = clean(L, pal, tfl & (tcount < 150), rimok, isok)
         cost = (L != TL).astype(float)
         path, sc = seam(cost, max(neck - 1, 0), min(98, neck + 7))
         above = yy < path[None, :]
         Lm = np.where(above, L, TL)
-        Lm, _, r2 = clean(Lm, pal, acols[:0], rimok)
+        Lm, _, r2 = clean(Lm, pal, tfl & (tcount < 150), rimok, isok)
         px = np.zeros((100, 100, 4), np.uint8)
         px[Lm >= 0, :3] = pal[Lm[Lm >= 0]]; px[Lm >= 0, 3] = 255
         px200 = np.kron(px, np.ones((2, 2, 1), np.uint8))
