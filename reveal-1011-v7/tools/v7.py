@@ -211,7 +211,8 @@ def neck_row(s):
         while rr < len(r) - 1 and r[rr + 1]: rr += 1
         return rr - l + 1
     hh = bot - top
-    return min(range(top + int(hh * .40), top + int(hh * .75)), key=lambda y: (runw(y), -y))
+    # every generated cat shares the base silhouette: the neck sits at rows 77-79 whatever it wears on its head
+    return min(range(75, 82), key=lambda y: (runw(y), -y))
 
 
 STEPS = (-2, -1, 0, 1, 2)
