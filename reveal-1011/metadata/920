@@ -1,0 +1,52 @@
+{
+ "name": "Weird Cat #920",
+ "description": "Weird Cats. Pixel cats that look back: move your cursor (or finger) and the cat turns its head to follow you.",
+ "image": "ipfs://IMAGES_CID/images/920.png",
+ "animation_url": "ipfs://IMAGES_CID/html/920.html",
+ "attributes": [
+  {
+   "trait_type": "Fur",
+   "value": "Blue Gray"
+  },
+  {
+   "trait_type": "Aura",
+   "value": "Inverted CMY"
+  },
+  {
+   "trait_type": "Background",
+   "value": "Black"
+  },
+  {
+   "trait_type": "Left Eye",
+   "value": "Wide"
+  },
+  {
+   "trait_type": "Right Eye",
+   "value": "Closed Line"
+  },
+  {
+   "trait_type": "Mouth",
+   "value": "Fangs"
+  },
+  {
+   "trait_type": "Spill",
+   "value": "Acid Vomit"
+  },
+  {
+   "trait_type": "Mouth Item",
+   "value": "None"
+  },
+  {
+   "trait_type": "Neck",
+   "value": "None"
+  },
+  {
+   "trait_type": "Head",
+   "value": "Robin Hood Cap"
+  },
+  {
+   "trait_type": "Face",
+   "value": "None"
+  }
+ ]
+}
