@@ -6,7 +6,7 @@ from PIL import Image, ImageDraw, ImageFont
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import pet
 S = '/home/user/fear6/'
-FPS = 30; DUR = 36.0
+FPS = 30; DUR = 37.0
 FONT = S + 'src/PixelifyWC6-Bold.ttf'
 RED = (60, 50, 255); YEL = (0, 212, 255); WHITE = (255, 255, 255)
 
@@ -29,7 +29,7 @@ def frame_at(name, st):
 
 def depurple(f):
     hsv = cv2.cvtColor(np.clip(f, 0, 255).astype(np.uint8), cv2.COLOR_BGR2HSV)
-    m = (hsv[..., 0] >= 128) & (hsv[..., 0] <= 165) & (hsv[..., 1] > 60)
+    m = (hsv[..., 0] >= 125) & (hsv[..., 0] <= 168) & (hsv[..., 1] > 45)
     hsv[..., 0][m] = 112
     return cv2.cvtColor(hsv, cv2.COLOR_HSV2BGR).astype(np.float32)
 
@@ -84,39 +84,44 @@ def slam(img, t, t0, t1, txt, cy, size, col=WHITE, fade=.07, shake=22):
 # ---------------- timeline ----------------
 # (start, end, plate, plate offset s, zoom from, zoom to, focus x)
 SHOTS = [
-    (0.0, 3.0, 'lock', 0.4, 1.00, 1.12, .5),
-    (3.0, 6.0, 'quantum', 0.6, 1.10, 1.00, .5),
+    (0.0, 2.0, 'lock', 1.2, 1.00, 1.10, .5),
+    (2.0, 6.0, 'quantum', 0.4, 1.10, 1.00, .5),
     (6.0, 8.0, 'city', 0.3, 1.00, 1.10, .5),
     (8.0, 10.0, 'desks', 3.0, 1.05, 1.15, .45),
     (10.0, 10.5, 'city', 3.0, 1.25, 1.30, .3),
     (10.5, 11.0, 'quantum', 3.5, 1.30, 1.35, .5),
     (11.0, 11.5, 'desks', 3.6, 1.25, 1.30, .6),
     (11.5, 12.0, 'lock', 4.0, 1.30, 1.40, .5),
-    (12.0, 16.0, 'gallery', 1.6, 1.00, 1.08, .5),
-    (16.0, 16.8, None, 0, 1, 1, .5),
-    (16.8, 24.0, 'rooftop', 0.0, 1.00, 1.06, .5),
-    (24.0, 28.0, 'windows', 0.5, 1.10, 1.00, .5),
-    (28.0, 31.5, 'rooftop', 3.0, 1.06, 1.06, .5),
-    (31.5, 36.0, 'end', 0, 1, 1, .5),
+    (12.0, 16.0, 'museum', 1.0, 1.00, 1.06, .5),
+    (16.0, 17.0, None, 0, 1, 1, .5),
+    (17.0, 20.0, 'pedestal', 2.0, 1.00, 1.04, .5),
+    (20.0, 24.0, 'rooftop', 0.0, 1.00, 1.05, .5),
+    (24.0, 27.0, 'windows', 1.2, 1.10, 1.00, .5),
+    (27.0, 31.0, 'rooftop', 3.0, 1.06, 1.06, .5),
+    (31.0, 37.0, 'end', 0, 1, 1, .5),
 ]
 # (t0, t1, text, y horiz, y vert, size h, size v, colour)
 TEXTS = [
-    (1.0, 2.95, 'UNBREAKABLE.', .50, .50, 150, 110, WHITE),
-    (3.15, 4.55, 'THEN THE MACHINES', .78, .70, 104, 80, WHITE),
-    (4.55, 5.95, 'WOKE UP.', .78, .70, 150, 120, YEL),
-    (6.15, 7.95, '-55%', .50, .50, 300, 260, RED),
-    (8.15, 9.95, 'FEAR: 6', .50, .50, 230, 190, RED),
+    (0.15, 0.95, 'THEY SAID', .50, .50, 110, 90, WHITE),
+    (0.95, 1.98, 'UNBREAKABLE.', .50, .50, 150, 110, WHITE),
+    (2.15, 3.9, 'THEN THE MACHINES', .78, .70, 104, 80, WHITE),
+    (3.9, 5.95, 'WOKE UP.', .78, .70, 150, 120, YEL),
+    (6.1, 7.95, '-65%', .50, .50, 300, 260, RED),
+    (8.1, 9.95, 'FEAR: 6', .50, .50, 230, 190, RED),
     (10.0, 11.95, 'EVERYONE SOLD.', .50, .50, 150, 104, WHITE),
-    (12.4, 13.6, 'THE JPEGS', .80, .72, 120, 96, WHITE),
-    (13.6, 15.9, 'WENT QUIET.', .80, .72, 150, 110, WHITE),
-    (19.0, 20.9, 'WE WERE NEVER HERE', .22, .22, 104, 76, WHITE),
-    (20.9, 23.9, 'FOR THE CHART.', .22, .22, 150, 104, YEL),
-    (25.2, 27.95, 'WE STAYED.', .80, .74, 150, 120, WHITE),
-    (29.0, 31.45, 'STILL WEIRD.', .22, .22, 190, 140, YEL),
+    (12.3, 13.9, 'EVEN THE GRAILS', .80, .72, 120, 92, WHITE),
+    (13.9, 15.95, 'WENT DARK.', .80, .72, 150, 116, WHITE),
+    (17.6, 18.7, 'NOBODY TOLD', .80, .30, 120, 96, WHITE),
+    (18.7, 19.95, 'THE CATS.', .80, .30, 160, 124, YEL),
+    (20.6, 22.0, 'NEVER HERE', .22, .22, 120, 96, WHITE),
+    (22.0, 23.95, 'FOR THE CHART.', .22, .22, 150, 104, YEL),
+    (24.9, 26.6, 'WE STAYED.', .80, .74, 150, 120, WHITE),
+    (27.0, 30.95, 'STILL WEIRD.', .22, .22, 190, 140, YEL),
 ]
-HITS = [3.0, 6.0, 8.0, 10.0, 10.5, 11.0, 11.5, 12.0, 24.0, 28.0, 29.0]
+HITS = [2.0, 6.0, 8.0, 10.0, 10.5, 11.0, 11.5, 12.0, 17.0, 24.0, 27.0]
 ROOF1 = [(10, 0.0, 1.0)]                                     # Beanie alone on the ledge
-ROOF2 = [(1, -.24, .72), (7, -.12, .72), (10, 0.0, .72), (4, .12, .72), (2, .24, .72)]
+ROOF2 = [(1, -.26, .70), (7, -.13, .70), (10, 0.0, .70), (4, .13, .70), (2, .26, .70)]
+PED = [(10, 0.0, 1.1)]
 
 def shot_at(t):
     for s in SHOTS:
@@ -145,13 +150,14 @@ def cat_cell(n, t, ph):
     return idle_cell(t, ph) if rc == pet.FRONT else rc
 
 LEDGE = 0.84   # ledge line in rooftop plate (fraction of plate height), tuned after H3
-def draw_cats(img, t, geo, fshape, lst):
+LEDGES = {'rooftop': (0.84, .82), 'pedestal': (0.80, .805)}   # (horizontal plate frac, vertical screen frac)
+def draw_cats(img, t, geo, fshape, lst, plate='rooftop'):
     s, x0, y0 = geo; fh, fw = fshape[:2]; kx = fw / 1344.0; V = img.shape[0] > img.shape[1]
     for j, (n, dx, k) in enumerate(lst):
         if not V:
-            X = (fw / 2 + dx * fw) * s - x0; Y = LEDGE * fh * s - y0; sc = 1.7 * kx * s * k
+            X = (fw / 2 + dx * fw) * s - x0; Y = LEDGES[plate][0] * fh * s - y0; sc = 1.7 * kx * s * k
         else:
-            X = img.shape[1] * (.5 + dx * 1.6); Y = img.shape[0] * .82; sc = 1.7 * k * (1 if len(lst) == 1 else .95)
+            X = img.shape[1] * (.5 + dx * 1.6); Y = img.shape[0] * LEDGES[plate][1]; sc = 1.7 * k * (1 if len(lst) == 1 else .95)
         ph = j * .37; rc = cat_cell(n, t, ph)
         tint = pet.scene_tint(img, X, Y, sc, .18)
         pet.draw(img, n, rc, X, Y, sc, tint=tint, glow=0.0, shadow=.75)
@@ -164,11 +170,11 @@ def snow(img, t, seed=5, n=260):
         img[yy:yy + q, xx:xx + q] = img[yy:yy + q, xx:xx + q] * .3 + 235 * .7
 
 def end_card(img, t, W, H, V):
-    u = t - 31.5
+    u = t - 31.0
     img[:] = np.array([15, 13, 12], np.float32)                  # site charcoal #0c0d0f
     L = logo_w(W * (.55 if not V else .82)); paste_rgba(img, L, W / 2, H * (.45 if not V else .45), 1 + .4 * max(0, 1 - u / .12) ** 2)
-    if u > .9: paste_rgba(img, text_layer('WEIRDCATS.XYZ', 56 if not V else 52, (200, 200, 200)), W / 2, H * (.68 if not V else .60), 1.0, min(1, (u - .9) / .3))
-    if t > 34.4: img *= max(0, (35.9 - t) / 1.5) ** 1.3
+    if u > .6: paste_rgba(img, text_layer('WEIRDCATS.XYZ', 72 if not V else 64, (235, 235, 235)), W / 2, H * (.68 if not V else .60), 1.0, min(1, (u - .6) / .25))
+    if t > 35.4: img *= max(0, (36.9 - t) / 1.5) ** 1.3
 
 def render(t, V):
     W, H = (1080, 1920) if V else (1920, 1080)
@@ -177,19 +183,28 @@ def render(t, V):
     elif s[2] == 'end': end_card(img, t, W, H, V)
     else:
         img, geo, fs = plate(s, t, W, H)
-        if s[2] in ('city', 'desks') or (s[2] == 'lock' and t > 2.0):       # red grade + chromatic jitter in the panic
+        if s[2] in ('city', 'desks') or (s[2] == 'lock' and t > 10):       # red grade + chromatic jitter in the panic
             img[..., 2] = np.minimum(255, img[..., 2] * 1.12); img[..., 0] *= .9
         if s[2] == 'rooftop':
             draw_cats(img, t, geo, fs, ROOF1 if t < 24 else ROOF2); snow(img, t)
+        if s[2] == 'pedestal': draw_cats(img, t, geo, fs, PED, 'pedestal')
         if s[2] in ('windows',): snow(img, t, 9, 160)
-        if s[2] == 'gallery' and t > 15.2: img *= max(0, (16.0 - t) / .8)
+        if s[2] == 'museum':                                   # spotlights shut off on the clicks, darkness creeps from the far end
+            CL = (12.7, 13.5, 14.2, 14.8, 15.25, 15.6, 15.85); k = sum(1 for c in CL if t >= c)
+            Hh, Ww = img.shape[:2]; yy, xx = np.mgrid[0:Hh, 0:Ww].astype(np.float32)
+            r = np.sqrt(((xx - Ww / 2) / Ww) ** 2 + ((yy - Hh * .45) / Hh) ** 2)
+            reach = k / len(CL) * .9
+            m = np.clip((reach - r) / .08, 0, 1) if k else np.zeros_like(r)
+            img *= (1 - .92 * m)[..., None] * (1 - .08 * k)
+            if t >= 15.85: img *= max(0, (16.0 - t) / .15)
+        if s[2] == 'pedestal' and t < 17.25: img *= (t - 17.0) / .25
     if t < .3: img *= t / .3
     for (a, b, txt, yh, yv, sh_, sv, col) in TEXTS:
         slam(img, t, a, b, txt, yv if V else yh, sv if V else sh_, col)
     for h0 in HITS:                                                         # white flash on the hits
-        k = .5 if h0 in (3.0, 16.8, 29.0) else .22
+        k = .5 if h0 in (2.0, 27.0) else (.12 if h0 == 17.0 else .22)
         if 0 <= t - h0 < .1: img += (255 - img) * k * (1 - (t - h0) / .1)
-    if s[2] not in (None, 'end') and t >= 3.0:
+    if s[2] not in (None, 'end') and t >= 2.0:
         L = logo_w(W * (.13 if not V else .24)); m = int(W * .022)
         paste_rgba(img, L, m + L.shape[1] / 2, m + L.shape[0] / 2, 1.0, .85)
     return img
