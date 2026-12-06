@@ -12,7 +12,7 @@ RED = (60, 50, 255); YEL = (0, 212, 255); WHITE = (255, 255, 255)
 
 _vid = {}
 def frame_at(name, st):
-    p = S + 'h3/' + name + '.mp4'
+    p = S + 'h3/pick/' + name + '.mp4'
     if not os.path.exists(p): return None
     if name not in _vid:
         cap = cv2.VideoCapture(p); n = int(cap.get(cv2.CAP_PROP_FRAME_COUNT)); fps = cap.get(cv2.CAP_PROP_FPS) or 24
@@ -87,12 +87,12 @@ SHOTS = [
     (0.0, 3.0, 'lock', 0.4, 1.00, 1.12, .5),
     (3.0, 6.0, 'quantum', 0.6, 1.10, 1.00, .5),
     (6.0, 8.0, 'city', 0.3, 1.00, 1.10, .5),
-    (8.0, 10.0, 'desks', 0.5, 1.05, 1.15, .45),
+    (8.0, 10.0, 'desks', 3.0, 1.05, 1.15, .45),
     (10.0, 10.5, 'city', 3.0, 1.25, 1.30, .3),
     (10.5, 11.0, 'quantum', 3.5, 1.30, 1.35, .5),
     (11.0, 11.5, 'desks', 3.6, 1.25, 1.30, .6),
     (11.5, 12.0, 'lock', 4.0, 1.30, 1.40, .5),
-    (12.0, 16.0, 'gallery', 0.5, 1.00, 1.08, .5),
+    (12.0, 16.0, 'gallery', 1.6, 1.00, 1.08, .5),
     (16.0, 16.8, None, 0, 1, 1, .5),
     (16.8, 24.0, 'rooftop', 0.0, 1.00, 1.06, .5),
     (24.0, 28.0, 'windows', 0.5, 1.10, 1.00, .5),
@@ -116,7 +116,7 @@ TEXTS = [
 ]
 HITS = [3.0, 6.0, 8.0, 10.0, 10.5, 11.0, 11.5, 12.0, 24.0, 28.0, 29.0]
 ROOF1 = [(10, 0.0, 1.0)]                                     # Beanie alone on the ledge
-ROOF2 = [(1, -.30, .85), (7, -.15, .85), (10, 0.0, .85), (4, .15, .85), (2, .30, .85)]
+ROOF2 = [(1, -.24, .72), (7, -.12, .72), (10, 0.0, .72), (4, .12, .72), (2, .24, .72)]
 
 def shot_at(t):
     for s in SHOTS:
@@ -144,14 +144,14 @@ def cat_cell(n, t, ph):
     rc = pet.look_cell(_looks[n], t + ph)
     return idle_cell(t, ph) if rc == pet.FRONT else rc
 
-LEDGE = 0.86   # ledge line in rooftop plate (fraction of plate height), tuned after H3
+LEDGE = 0.84   # ledge line in rooftop plate (fraction of plate height), tuned after H3
 def draw_cats(img, t, geo, fshape, lst):
     s, x0, y0 = geo; fh, fw = fshape[:2]; kx = fw / 1344.0; V = img.shape[0] > img.shape[1]
     for j, (n, dx, k) in enumerate(lst):
         if not V:
             X = (fw / 2 + dx * fw) * s - x0; Y = LEDGE * fh * s - y0; sc = 1.7 * kx * s * k
         else:
-            X = img.shape[1] * (.5 + dx * 1.45); Y = img.shape[0] * .80; sc = 1.5 * k * (1 if len(lst) == 1 else .62)
+            X = img.shape[1] * (.5 + dx * 1.6); Y = img.shape[0] * .82; sc = 1.7 * k * (1 if len(lst) == 1 else .95)
         ph = j * .37; rc = cat_cell(n, t, ph)
         tint = pet.scene_tint(img, X, Y, sc, .18)
         pet.draw(img, n, rc, X, Y, sc, tint=tint, glow=0.0, shadow=.75)
