@@ -1,6 +1,6 @@
 # sfx.py : code sound design (48 kHz stereo float) -> ../audio/sfx.wav
 import numpy as np, wave
-SR = 48000; DUR = 36.5
+SR = 48000; DUR = 37.5
 out = np.zeros((int(SR * DUR), 2), np.float32)
 rng = np.random.default_rng(1)
 def add(t, x, g=1.0, pan=0.0):
@@ -62,6 +62,8 @@ add(15.95, boom(1.0, 38), .7)
 add(17.0, click(), 1.0); add(17.0, thud(), .4)
 add(20.0, rumble(4.0), .2)
 add(25.6, riser(1.0), .4); add(27.0, boom(1.6, 40), 1.0); add(27.0, thud(), .6)
-add(31.0, boom(1.8, 38), .8)
+add(31.0, boom(2.2, 36), 1.0); add(31.0, thud(), .7); add(32.0, boom(1.4, 48), .55)
+add(25.4, riser(1.6), .35)
+add(9.05, boom(1.0, 40), .9); add(9.05, thud(), .8)
 w = wave.open('../audio/sfx.wav', 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
 w.writeframes((np.clip(out / np.abs(out).max() * .9, -1, 1) * 32767).astype(np.int16).tobytes()); w.close(); print('ok', np.abs(out).max())

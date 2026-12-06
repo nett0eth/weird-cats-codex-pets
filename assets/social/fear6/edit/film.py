@@ -107,7 +107,6 @@ TEXTS = [
     (2.15, 3.9, 'THEN THE MACHINES', .78, .70, 104, 80, WHITE),
     (3.9, 5.95, 'WOKE UP.', .78, .70, 150, 120, YEL),
     (6.1, 7.95, '-65%', .50, .50, 300, 260, RED),
-    (8.1, 9.95, 'FEAR: 6', .50, .50, 230, 190, RED),
     (10.0, 11.95, 'EVERYONE SOLD.', .50, .50, 150, 104, WHITE),
     (12.3, 13.9, 'EVEN THE GRAILS', .80, .72, 120, 92, WHITE),
     (13.9, 15.95, 'WENT DARK.', .80, .72, 150, 116, WHITE),
@@ -118,7 +117,7 @@ TEXTS = [
     (24.9, 26.6, 'WE STAYED.', .80, .74, 150, 120, WHITE),
     (27.0, 30.95, 'STILL WEIRD.', .22, .22, 190, 140, YEL),
 ]
-HITS = [2.0, 6.0, 8.0, 10.0, 10.5, 11.0, 11.5, 12.0, 17.0, 24.0, 27.0]
+HITS = [2.0, 6.0, 8.0, 9.05, 10.0, 10.5, 11.0, 11.5, 12.0, 17.0, 24.0, 27.0]
 ROOF1 = [(10, 0.0, 1.0)]                                     # Beanie alone on the ledge
 ROOF2 = [(1, -.26, .70), (7, -.13, .70), (10, 0.0, .70), (4, .13, .70), (2, .26, .70)]
 PED = [(10, 0.0, 1.1)]
@@ -169,11 +168,46 @@ def snow(img, t, seed=5, n=260):
         yy = int((y0[i] + sp[i] * t) % H); xx = int((x[i] + 30 * math.sin(t * .7 + i)) % W); q = int(sz[i])
         img[yy:yy + q, xx:xx + q] = img[yy:yy + q, xx:xx + q] * .3 + 235 * .7
 
+
+# ---------------- fear & greed gauge (code, pixel style) ----------------
+SEGC = [(60, 50, 235), (40, 130, 255), (40, 210, 255), (90, 210, 150), (70, 190, 60)]   # BGR: extreme fear .. extreme greed
+def gauge_val(t):
+    u = t - 8.0
+    if u < .25: return 74 + 2 * math.sin(u * 60)                      # jittering in greed
+    if u < 1.05:
+        k = (u - .25) / .8; k = k * k * (3 - 2 * k) ** 1                 # accelerating fall
+        return 74 + (7 - 74) * min(1, k * k * 1.0 + k * 0.0)
+    w = u - 1.05; return 7 + 4 * math.exp(-w * 7) * math.sin(w * 26) * (1 if w < .6 else 0)  # bounce on the floor
+def draw_gauge(img, t, V):
+    H, W = img.shape[:2]; P = 4                                        # draw at 1/P res, upscale nearest = chunky pixels
+    w, h = W // P, H // P; c = np.zeros((h, w, 3), np.uint8); a = np.zeros((h, w), np.uint8)
+    cx, cy = w // 2, int(h * (.60 if not V else .46)); R = int((h * .34) if not V else (w * .40)); th = max(6, R // 5)
+    for i, col in enumerate(SEGC):
+        a0, a1 = 180 + i * 36 + 1.5, 180 + (i + 1) * 36 - 1.5
+        cv2.ellipse(c, (cx, cy), (R, R), 0, a0, a1, col, th); cv2.ellipse(a, (cx, cy), (R, R), 0, a0, a1, 255, th)
+    for k in range(0, 101, 5):                                          # ticks
+        ang = math.radians(180 + k * 1.8); r0 = R - th // 2 - 3; r1 = r0 - (5 if k % 25 == 0 else 2)
+        p0 = (int(cx + r0 * math.cos(ang)), int(cy + r0 * math.sin(ang))); p1 = (int(cx + r1 * math.cos(ang)), int(cy + r1 * math.sin(ang)))
+        cv2.line(c, p0, p1, (200, 200, 200), 1); cv2.line(a, p0, p1, 255, 1)
+    v = gauge_val(t); ang = math.radians(180 + v * 1.8); L = R - th - 4
+    tip = (int(cx + L * math.cos(ang)), int(cy + L * math.sin(ang)))
+    cv2.line(c, (cx, cy), tip, (0, 0, 0), 5); cv2.line(a, (cx, cy), tip, 255, 5)
+    cv2.line(c, (cx, cy), tip, (255, 255, 255), 2)
+    cv2.circle(c, (cx, cy), 6, (0, 0, 0), -1); cv2.circle(c, (cx, cy), 4, (255, 255, 255), -1); cv2.circle(a, (cx, cy), 6, 255, -1)
+    C = cv2.resize(c, (W, H), interpolation=cv2.INTER_NEAREST).astype(np.float32); A = cv2.resize(a, (W, H), interpolation=cv2.INTER_NEAREST).astype(np.float32)[..., None] / 255
+    img[:] = img * (1 - A) + C * A
+    n = int(round(v)); col = SEGC[min(4, max(0, int(v // 20)))]
+    paste_rgba(img, text_layer(str(n), 170 if not V else 150, col), W / 2, cy * P + (95 if not V else 110), 1.0)
+    paste_rgba(img, text_layer('FEAR & GREED INDEX', 54 if not V else 48, (230, 230, 230)), W / 2, (cy - R - th) * P - 40, 1.0)
+    if t >= 9.05:
+        u = t - 9.05; paste_rgba(img, text_layer('EXTREME FEAR.', 120 if not V else 96, RED), W / 2, cy * P + (215 if not V else 250), 1 + .6 * max(0, 1 - u / .1) ** 2)
+
 def end_card(img, t, W, H, V):
     u = t - 31.0
     img[:] = np.array([15, 13, 12], np.float32)                  # site charcoal #0c0d0f
     L = logo_w(W * (.55 if not V else .82)); paste_rgba(img, L, W / 2, H * (.45 if not V else .45), 1 + .4 * max(0, 1 - u / .12) ** 2)
-    if u > .6: paste_rgba(img, text_layer('WEIRDCATS.XYZ', 72 if not V else 64, (235, 235, 235)), W / 2, H * (.68 if not V else .60), 1.0, min(1, (u - .6) / .25))
+    if u > 1.0: paste_rgba(img, text_layer('STAY WEIRD.', 120 if not V else 104, YEL), W / 2, H * (.66 if not V else .58), 1 + .6 * max(0, 1 - (u - 1.0) / .12) ** 2)
+    if u > 1.8: paste_rgba(img, text_layer('WEIRDCATS.XYZ', 64 if not V else 58, (235, 235, 235)), W / 2, H * (.80 if not V else .66), 1.0, min(1, (u - 1.8) / .3))
     if t > 35.4: img *= max(0, (36.9 - t) / 1.5) ** 1.3
 
 def render(t, V):
@@ -185,6 +219,9 @@ def render(t, V):
         img, geo, fs = plate(s, t, W, H)
         if s[2] in ('city', 'desks') or (s[2] == 'lock' and t > 10):       # red grade + chromatic jitter in the panic
             img[..., 2] = np.minimum(255, img[..., 2] * 1.12); img[..., 0] *= .9
+        if s[2] == 'desks' and s[0] == 8.0:
+            img = cv2.GaussianBlur(img, (0, 0), 3) * .38; draw_gauge(img, t, V)
+            if 9.0 <= t < 9.2: sh = int(18 * (1 - (t - 9.0) / .2)); img = np.roll(img, sh, axis=0)
         if s[2] == 'rooftop':
             draw_cats(img, t, geo, fs, ROOF1 if t < 24 else ROOF2); snow(img, t)
         if s[2] == 'pedestal': draw_cats(img, t, geo, fs, PED, 'pedestal')
