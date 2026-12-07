@@ -125,6 +125,11 @@ def plate(name, st, z0=1.0, z1=1.0, u=0, fx=.5, fy=.5, raw=False):
     if raw: return f.copy()
     return cover(f, W, H, fx, fy, lerp(z0, z1, ease(u)))[0]
 
+def lift(img, k=1.5, gm=.8, floor=6):
+    """audit v2: the human plates were too dark to read on a phone (mean luma 20-30). lift shadows, keep blacks navy."""
+    x = np.clip(img / 255.0, 0, 1) ** gm * k
+    return np.minimum(255, x * 255 + np.array([floor * 1.6, floor * .9, floor * .6], np.float32))
+
 def punch(img, z, fx=.5, fy=.5):
     return cover(img, W, H, fx, fy, z)[0]
 
@@ -177,7 +182,8 @@ TEXTS = [
     (19.4, 20.3, 'YOU THOUGHT', .20, 120, WHITE),
     (20.3, 21.55, 'YOU PICKED A CAT', .20, 140, WHITE),
     (22.8, 23.95, 'THEY PICKED YOU', .50, 200, YEL),
-    (26.4, 29.95, 'WHO OWNS WHO?', .20, 190, YEL),
+    (24.5, 26.3, 'NOW LOOK AGAIN', .90, 110, WHITE),
+    (26.4, 29.95, 'WHO OWNS WHO?', .935, 130, YEL),
     (30.4, 32.3, 'THE REVEAL IS WAITING', .20, 130, WHITE),
     (32.4, 34.7, 'THE CATS ARE STILL CHOOSING', .20, 116, YEL),
 ]
@@ -185,7 +191,7 @@ HITS = [2.4, 9.6, 12.0, 14.4, 16.8, 19.2, 21.6, 22.8, 26.4, 30.0, 34.8]
 g = lambda k, d: G.get(k, d)
 
 def sh_hand(t):
-    u = t / 2.4; return plate(g('hand_take', 'hand'), g('hand_off', 1.0) + t * .9, 1.0, 1.10, u)
+    u = t / 2.4; return lift(plate(g('hand_take', 'hand'), g('hand_off', 1.0) + t * .9, 1.0, 1.10, u), 1.7, .72)
 
 def sh_shoulder(t):
     a = T['shoulder']; u = (t - a) / 2.4
@@ -239,15 +245,16 @@ def sh_wait(t):
     pet.draw(L, 10, rc, px, py, sc, glow=0.0, shadow=.5)
     c = cp(t); cursor(L, c[0], c[1], 8); screen_fx(L, t, .7)
     R = plate(g('hand_take', 'hand'), g('hand_off', 1.0) + max(0, (t - b - .55)) * .45 + .2, 1.25, 1.3, u)
-    img[:, :W // 2] = L[:, W // 4:W // 4 + W // 2]; img[:, W // 2:] = np.minimum(255, R[:, W // 4:W // 4 + W // 2] * 1.7 + 6)
+    img[:, :W // 2] = L[:, W // 4:W // 4 + W // 2]; img[:, W // 2:] = lift(R[:, W // 4:W // 4 + W // 2], 1.9, .7)
     img[:, W // 2 - 4:W // 2 + 4] = 255
-    for (x, lab, t1) in ((W * .25, '1', b + .2), (W * .75, '2', b + .75)):
-        if t >= t1: paste_rgba(img, text_layer(lab, 190, YEL), x, H * .2, 1 + .6 * max(0, 1 - (t - t1) / .1) ** 2)
+    for (x, top, lab, t1, col) in ((W * .25, 'THE CAT', 'FIRST', b + .2, YEL), (W * .75, 'YOU', 'SECOND', b + .75, WHITE)):
+        paste_rgba(img, text_layer(top, 90, WHITE), x, H * .10)
+        if t >= t1: paste_rgba(img, text_layer(lab, 170, col), x, H * .86, 1 + .6 * max(0, 1 - (t - t1) / .1) ** 2)
     return img
 
 def sh_handup(t):
     a = T['handup']; u = (t - a) / 2.4
-    if t < a + 1.3: return plate(g('handup_take', 'handup'), g('handup_off', 1.6) + (t - a), 1.0, 1.08, u)
+    if t < a + 1.3: return lift(plate(g('handup_take', 'handup'), g('handup_off', 1.6) + (t - a), 1.0, 1.08, u), 1.5, .78)
     b = a + 1.3                                                  # nobody holds the mouse: the cursor goes where the cat looks
     cp = path_pts([(b, 1400, 300), (b + .9, 480, 760)])
     hp = lambda tt: (300, 900)
@@ -299,35 +306,50 @@ def sh_doorway(t):
     if t < a + 1.1: return cover(fr, W, H, .5, .5, 1.0 + .03 * (t - a))[0]
     return cover(fr, W, H, px / fw, (py - 90 * sc) / fh, 1.9 + .12 * (t - a - 1.1))[0]      # snap in on the cat who was waiting
 
-MONT = [('b', 0.0, .4), ('c', 6, 'clean_jungle', .25), ('b', 1.2, .2), ('c', 5, 'clean_gold', .2), ('c', 2, 'clean_gamer', .15), ('b', 2.6, 99)]
+MONT = [('b', 0.0, .7), ('c', 6, 'clean_jungle', .25), ('c', 5, 'clean_gold', .25), ('b', 2.6, 99)]
 def sh_build(t):
     a = T['build']; x = a
     for i, m in enumerate(MONT):
         d = m[-1]
         if t < x + d or i == len(MONT) - 1:
             if m[0] == 'b':
-                return plate(g('building_take', 'building'), g('building_off', .3) + m[1] + (t - x), 1.25 if i < 5 else 1.0, 1.15 if i < 5 else 1.08, (t - x) / max(.3, min(d, 1.2)))
+                last = i == len(MONT) - 1          # audit v2: open close on the windows so the people read, lifted; wide only for the slam
+                return lift(plate(g('building_take', 'building'), g('building_off', .3) + m[1] + (t - x), 1.0 if last else 1.9, 1.08 if last else 1.6, (t - x) / max(.3, min(d, 1.2)), .42, .45), 1.25, .85, 0)
             n, name = m[1], m[2]
             cp = lambda tt: (300, 300)
             img = room_view(name, n, t, HEADS, 'm%d' % i, cp, feet=(.5, .9), sc=4.0, fy=.62, z=1.2, lag=0, show_cursor=False, t0=x - .05, start=5)
             screen_fx(img, t, .7); return img
         x += d
 
+YAW = [(0, 0), (14, 0), (28, -.6), (42, -1), (56, -1), (66, -.3), (74, 0), (84, .4), (98, .9), (108, 1), (118, .7), (128, 0), (140, 0)]   # humanbox_a head turn, keyed by eye from the take
+def yaw(ct):
+    f = ct * 24
+    for (p, q) in zip(YAW, YAW[1:]):
+        if p[0] <= f <= q[0]: return lerp(p[1], q[1], (f - p[0]) / (q[0] - p[0]))
+    return 0.0
+def human_clip_t(t):
+    a, w0 = T['desk'], T['who']
+    return (t - a) * .375 if t < w0 else .9 + (t - w0) * 1.39
+def human_view(t):
+    """audit v2: the human inside the monitor is real H3 footage (hoodie, lit, face in shadow) whose head follows the cursor the cat moves."""
+    ct = human_clip_t(t)
+    f = frame_at('humanbox', ct)
+    img = lift(f[150:1000, 520:1340].copy(), 1.25, .9, 0)
+    cx = 410 + yaw(ct + .32) * 290; cy = 200 - abs(yaw(ct + .32)) * 20      # the cursor leads, the head follows
+    cursor(img, cx, cy, 9)
+    return img, yaw(ct + .32)
+
 def desk_scene(t, a):
     fr = plate(g('desk_take', 'desk'), g('desk_off', 1.0) + (t - a) * .5, raw=True)
     fh, fw = fr.shape[:2]; k = 1.0
     q = [[p[0] * k, p[1] * k] for p in g('desk_quad', [[760, 180], [1240, 200], [1240, 480], [760, 470]])]
-    w0 = T['who']
-    cp = path_pts([(a, 400, 300), (w0, 400, 300), (w0 + .8, 110, 330), (w0 + 1.6, 690, 300), (w0 + 2.4, 150, 360), (w0 + 3.2, 620, 300), (w0 + 3.6, 400, 300)])
-    c = human_room(t, cp)
+    c, yw = human_view(t)
     fr = into_monitor(fr, c, q, screen_mask(g('desk_lo', 120)))
-    px, py = g('desk_feet', [520, 560]); px *= k; py *= k; sc = g('desk_sc', 1.5) * k
-    cx0 = (q[0][0] + q[1][0]) / 2; cy0 = (q[0][1] + q[3][1]) / 2
-    mdx = (cp(t)[0] - 400) / 400 * 60 * k                           # the mouse under the paw slides with the cursor
-    mx, my = px + g('desk_mouse_dx', 150) * k + mdx, py - 6 * k
+    px, py = g('desk_feet', [520, 560]); sc = g('desk_sc', 1.5)
+    cx0 = (q[0][0] + q[1][0]) / 2 + yw * 200; cy0 = (q[0][1] + q[3][1]) / 2 - 80
+    mx, my = px + g('desk_mouse_dx', 150) + yw * 60, py - 6            # the mouse under the paw slides with the cursor
     if 'dk' not in HEADS: HEADS['dk'] = Head(10, lambda tt: (cx0, cy0), a - 2, lag=0, start=4)
-    rc = HEADS['dk'].cell(t, px, py - 120 * sc)
-    if t >= T['reveal'] - 1.1: rc = idle(t)                         # looks at us
+    rc = pet.LOOK[4] if yw > .35 else (pet.LOOK[3] if yw > -.35 else pet.LOOK[2])   # the cat watches its cursor
     mouse_prop(fr, mx, my, 11)
     pet.draw(fr, 10, rc, px, py, sc, tint=pet.scene_tint(fr, px, py, sc, .2), glow=0.0, shadow=.75)
     return fr, (px / fw, (py - 60 * sc) / fh)
@@ -339,7 +361,7 @@ def sh_desk(t):
 def sh_who(t):
     a = T['who']; fr, f = desk_scene(t, T['desk'])
     u = (t - a) / 3.6
-    return cover(fr, W, H, g('who_fx', .62), g('who_fy', .45), 1.35 + .12 * u)[0]
+    return cover(fr, W, H, g('who_fx', .62), g('who_fy', .45), 1.2 + .1 * u)[0]
 
 def sh_reveal(t):
     a = T['reveal']; u = (t - a) / 4.8
