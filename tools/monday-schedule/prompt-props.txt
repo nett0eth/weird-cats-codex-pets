@@ -1,0 +1,10 @@
+$imagegen Skip reading skill files, do not save files, just generate ONE image.
+
+WIDE LANDSCAPE retro PIXEL ART SPRITE SHEET (3:2), on a FLAT SOLID PURE GREEN background (#00FF00, chroma key, one single flat colour everywhere around the sprites). Same pixel size, thick black outlines and flat-colour style as the attached images (style only, do not copy their scene). Every sprite seen perfectly straight from the front (flat front view), well separated by empty green space, nothing touching.
+TOP ROW, left: ONE single blank SPLIT-FLAP DISPLAY TILE (like one character cell of an airport departure board), seen straight from the front: a tall rectangle (portrait, about 3 wide by 4 tall, about 12 percent of the sheet width), dark charcoal grey (#2a2e36) with a slightly lighter top edge, a thin black horizontal SPLIT LINE exactly across its middle with two tiny grey hinge dots at the line ends, thin black outline. BLANK, nothing printed on it.
+TOP ROW, centre: ONE COFFEE MUG seen straight from the front, handle on the right side, white mug with a teal stripe, filled with dark brown coffee visible at the top, about 14 percent of the sheet width.
+TOP ROW, right: three small soft white STEAM PUFF wisps (separate small sprites).
+BOTTOM ROW: a scattered set of about 16 small pixel CONFETTI pieces (little rectangles, squares and short curly ribbons) in yellow, gold, orange, red, teal, white and blue (NO green confetti), each well separated; plus four small white-gold SPARKLE stars of different sizes.
+Crisp chunky pixels, FLAT colours, no smooth gradients, no dithering noise, no blur, no shadows.
+
+STRICT: absolutely NO purple, NO violet, NO lavender, NO magenta, NO pink anywhere. NO text, NO letters, NO numbers, NO digits, NO logos, NO brands, NO symbols, NO characters, NO animals, NO people.

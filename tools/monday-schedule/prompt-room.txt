@@ -1,0 +1,12 @@
+$imagegen Skip reading skill files, do not save files, just generate ONE image.
+
+SQUARE retro PIXEL ART background (1:1): a cozy small ROOM early on a MONDAY MORNING, seen perfectly straight from the front (flat front view, no perspective, like a side-view game scene). Same pixel size, thick black outlines and flat-colour style as the attached images (style only, do not copy their scene).
+WALL (0 to 86 percent height): dark charcoal wall (#0c0d0f to #1a1f28) with subtle dark NAVY BLUE panel lines, flat colours, calm. The TOP-LEFT corner (0 to 30 percent width, 0 to 12 percent height) must be plain empty wall.
+CENTRE OF THE WALL: ONE big wide SPLIT-FLAP DEPARTURE BOARD mounted on the wall, seen perfectly straight from the front, from 6 to 94 percent of the width and from 13 to 62 percent of the height. Thick black metal frame with small bolts in the corners. At its top, a HEADER STRIP (from 13 to 22 percent height) that is plain dark navy, completely EMPTY. Below it, the main PANEL (from 23 to 60 percent height) is ONE single plain flat very dark charcoal-black rectangle (#101216), completely EMPTY and UNIFORM, no tiles, no rows, no lines, no text (tiles and text will be pasted there). Two short black hanging rods from the ceiling holding the board.
+LEFT corner of the floor: a small potted green plant on the floor (from 1 to 10 percent width, from 70 to 86 percent height).
+RIGHT side of the wall, low: one small square WINDOW (from 86 to 97 percent of the width, from 65 to 80 percent height) with a navy frame cross and a warm early morning sky inside (soft golden yellow and orange sunrise, a tiny white cloud).
+A soft warm golden band of morning sunlight falls diagonally on the floor.
+FLOOR (86 to 100 percent height): warm dark brown wooden floor boards, with one wide flat teal-and-navy striped RUG in the middle (from 15 to 85 percent width), completely EMPTY otherwise (characters will stand there).
+Crisp chunky pixels, FLAT colours, no smooth gradients, no dithering noise, no blur.
+
+STRICT: absolutely NO purple, NO violet, NO lavender, NO magenta, NO pink anywhere. NO text at all, NO letters, NO numbers, NO digits, NO clock, NO logos, NO brands, NO symbols, NO characters, NO animals, NO people. Colours = charcoal #0c0d0f, deep navy, slate, warm brown wood, teal, golden yellow and orange sunlight, a little white, black metal.
