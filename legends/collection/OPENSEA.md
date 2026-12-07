@@ -3,7 +3,7 @@
 - Name: Weird Legends
 - Symbol: WLEGEND
 - Chain: Robinhood Chain (same as Weird Cats)
-- Supply: 7 (1/1 each), no public mint: airdrop to the 7 snapshot holders
+- Supply: open collection (Netto 12-07): first wave of 7, max supply pending his choice; airdrop stage for the owner wallet only
 - Logo: weird-legends-logo-1000.png
 - Banner: weird-legends-banner-2800x800.png
 - Pre-reveal media: ../final/weird-legends-pre-reveal.gif

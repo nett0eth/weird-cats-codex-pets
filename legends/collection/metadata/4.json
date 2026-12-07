@@ -1,6 +1,6 @@
 {
  "name": "Weird Legend 4/7: The Rooftop",
- "description": "Above the neon, under the rain, watching a city that never looks up. Weird Legends is a 1/1 special edition of seven scenes, awarded to the top Weird Cats holders at the snapshot of December 6, 2026. This one stars Weird Cat #194.",
+ "description": "Above the neon, under the rain, watching a city that never looks up. Weird Legends is a 1/1 special edition for Weird Cats holders. This is one of the first seven, awarded to the top holders at the snapshot of December 6, 2026. This one stars Weird Cat #194.",
  "image": "ipfs://LEGENDS_CID/weird-legend-4-rooftop.gif",
  "animation_url": "ipfs://LEGENDS_CID/weird-legend-4-rooftop.mp4",
  "external_url": "https://weirdcats.xyz",
@@ -10,7 +10,7 @@
    "value": "The Rooftop"
   },
   {
-   "trait_type": "Edition",
+   "trait_type": "First Seven",
    "value": "4 of 7"
   },
   {

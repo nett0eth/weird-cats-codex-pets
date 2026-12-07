@@ -1,6 +1,6 @@
 {
  "name": "Weird Legend 5/7: The Peak",
- "description": "Climbed the whole mountain to find out the view was mostly snow. Stayed anyway. Weird Legends is a 1/1 special edition of seven scenes, awarded to the top Weird Cats holders at the snapshot of December 6, 2026. This one stars Weird Cat #212.",
+ "description": "Climbed the whole mountain to find out the view was mostly snow. Stayed anyway. Weird Legends is a 1/1 special edition for Weird Cats holders. This is one of the first seven, awarded to the top holders at the snapshot of December 6, 2026. This one stars Weird Cat #212.",
  "image": "ipfs://LEGENDS_CID/weird-legend-5-peak.gif",
  "animation_url": "ipfs://LEGENDS_CID/weird-legend-5-peak.mp4",
  "external_url": "https://weirdcats.xyz",
@@ -10,7 +10,7 @@
    "value": "The Peak"
   },
   {
-   "trait_type": "Edition",
+   "trait_type": "First Seven",
    "value": "5 of 7"
   },
   {

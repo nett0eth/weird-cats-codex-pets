@@ -1,6 +1,6 @@
 {
  "name": "Weird Legend 3/7: The Launch",
- "description": "Sat on the nose of the rocket and called it a window seat. Weird Legends is a 1/1 special edition of seven scenes, awarded to the top Weird Cats holders at the snapshot of December 6, 2026. This one stars Weird Cat #301.",
+ "description": "Sat on the nose of the rocket and called it a window seat. Weird Legends is a 1/1 special edition for Weird Cats holders. This is one of the first seven, awarded to the top holders at the snapshot of December 6, 2026. This one stars Weird Cat #301.",
  "image": "ipfs://LEGENDS_CID/weird-legend-3-launch.gif",
  "animation_url": "ipfs://LEGENDS_CID/weird-legend-3-launch.mp4",
  "external_url": "https://weirdcats.xyz",
@@ -10,7 +10,7 @@
    "value": "The Launch"
   },
   {
-   "trait_type": "Edition",
+   "trait_type": "First Seven",
    "value": "3 of 7"
   },
   {
