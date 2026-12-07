@@ -105,7 +105,7 @@ SPARK = [fit(s, 46 / max(s.size)) for s in SPARK]
 
 
 # ---------------- the board: same 4 rows as the MONDAY post, row 2 flips TODAY -> DELAYED ----------------
-N = 150
+N = 172
 COLS = 28; X0 = BX - (COLS * PITCH) // 2 + 1
 ROW_Y = [PANEL[1] + 18 + i * 80 for i in range(4)]
 DRED = (255, 72, 52)
@@ -130,7 +130,7 @@ STRIKE0 = 7; FLIP = 17
 FC = list(range(COLS - 7, COLS))                       # status tiles that change
 SETTLE = {c: FLIP + 3 + round((c - FC[0]) * .9) + random.Random(200 + c).randint(0, 2) for c in FC}
 DONE2 = max(SETTLE.values()) + 1
-GLOW0 = 98; RESET = 128
+GLOW0 = 124; RESET = 152
 RSETTLE = {c: RESET + 4 + round((c - FC[0]) * .7) + random.Random(700 + c).randint(0, 2) for c in FC}
 RDONE = max(RSETTLE.values()) + 1
 
@@ -173,7 +173,8 @@ OLD = printed('0.006', SUB_U, (150, 156, 160)); NEW = printed('0.003 ETH', SUB_U
 SUB4 = printed('MINTED OR SWEPT EARLY', 2, (150, 205, 200))
 WAIT = printed('WAITING FOR MINT GOAL', 2, ORG)
 S1_Y = ROW_Y[0] + TH + 7; S2_Y = ROW_Y[1] + TH + 9; S4_Y = ROW_Y[3] + TH + 8
-TYPE0 = DONE2 + 3
+STAMP0 = DONE2 + 1; STAMP_MOVE = STAMP0 + 26; STAMP_DOCK = STAMP_MOVE + 6
+TYPE0 = STAMP_MOVE + 2
 BAR_X0 = X0 + WAIT.width + 22; BAR_X1 = X0 + COLS * PITCH - 4; BAR_H = 16
 SEG_W, SEG_G = 11, 3
 NSEG = (BAR_X1 - BAR_X0 - 6 + SEG_G) // (SEG_W + SEG_G)
@@ -202,6 +203,44 @@ def draw_subs(fr, t):
         if len(lit) == FILL_TO and (t // 3) % 2 == 0:       # next empty segment blinks: waiting on you
             sx = BAR_X0 + 4 + FILL_TO * (SEG_W + SEG_G)
             d.rectangle((sx, y0 + 4, sx + SEG_W - 1, y0 + BAR_H - 4), fill=(255, 233, 0, 255))
+
+def ease(x): x = min(1, max(0, x)); return 1 - (1 - x) ** 3
+def stamp_img():
+    m1 = P.grid_mask('REVEAL', 6); m2 = P.grid_mask('DELAYED', 11)
+    w = max(m1.shape[1], m2.shape[1]); gap = 18; pad = 30; bw = 9
+    H = m1.shape[0] + gap + m2.shape[0]; Wd = w
+    b = np.zeros((H + 2 * pad, Wd + 2 * pad), bool)
+    b[pad:pad + m1.shape[0], pad + (w - m1.shape[1]) // 2: pad + (w - m1.shape[1]) // 2 + m1.shape[1]] = m1
+    b[pad + m1.shape[0] + gap: pad + H, pad + (w - m2.shape[1]) // 2: pad + (w - m2.shape[1]) // 2 + m2.shape[1]] = m2
+    box = np.zeros_like(b); box[:bw, :] = box[-bw:, :] = box[:, :bw] = box[:, -bw:] = True
+    ink = b | box
+    rr = np.random.RandomState(7); wear = (rr.rand(*ink.shape) < .06)            # worn rubber-stamp speckle
+    wear = ndi.binary_dilation(wear, np.ones((3, 3), bool)) & ~ndi.binary_erosion(np.ones_like(ink), np.ones((1, 1), bool))
+    ink = ink & ~wear
+    out = ndi.binary_dilation(ink, np.ones((7, 7), bool))
+    a = np.zeros(ink.shape + (4,), np.uint8); a[out] = (8, 6, 8, 255); a[ink] = (236, 34, 30, 255)
+    im = Image.fromarray(a)
+    full = Image.new('RGBA', (im.width + 40, im.height + 40), (0, 0, 0, 0)); sh = Image.new('RGBA', im.size, (0, 0, 0, 0)); sh.putalpha(im.getchannel('A').point(lambda v: 150 if v else 0))
+    full.alpha_composite(sh.filter(ImageFilter.GaussianBlur(6)), (20, 28)); full.alpha_composite(im, (20, 20))
+    return full.rotate(-7, resample=Image.NEAREST, expand=True)
+STAMP = stamp_img(); STAMP = STAMP.crop(STAMP.getbbox())
+STAMP = fit(STAMP, 1000 / STAMP.width)
+STAMP_CY = (FRAME[1] + FRAME[3]) // 2 + 10
+def draw_stamp(fr, t):
+    k = t - STAMP0
+    if k < 0 or t >= GLOW0 + 3: return
+    if k < 4: sc = (1.9, 1.35, .94, 1.03)[k]; cx, cy = BX, STAMP_CY
+    elif t < STAMP_MOVE: sc = 1.0; cx, cy = BX, STAMP_CY
+    else:
+        e = ease((t - STAMP_MOVE) / (STAMP_DOCK - STAMP_MOVE)); sc = 1 - .56 * e; cx, cy = BX, STAMP_CY + (TAG_Y - 14 - STAMP_CY) * e
+    if t >= GLOW0: sc = .44 * (1 - (t - GLOW0 + 1) / 4)
+    if sc <= .05: return
+    if t < STAMP_DOCK:
+        dk = min(1, (k + 1) / 2) * (1 if t < STAMP_MOVE else 1 - (t - STAMP_MOVE) / (STAMP_DOCK - STAMP_MOVE))
+        fr.alpha_composite(Image.new('RGBA', (FRAME[2] - FRAME[0], FRAME[3] - FRAME[1]), (6, 6, 10, int(205 * dk))), FRAME[:2])
+    im = STAMP if sc == 1 else fit(STAMP, sc)
+    if k < 2: im = im.copy(); im.putalpha(im.getchannel('A').point(lambda v: int(v * (.55, .85)[k])))
+    paste(fr, im, cx, cy)
 
 HEAD = title('MONDAY', 7, 3); HEAD = HEAD.crop(HEAD.getbbox())
 TAG = title('MINT TO REVEAL', 5, 3); TAG = TAG.crop(TAG.getbbox())
@@ -248,7 +287,7 @@ def mug_pos(t, feet):
     return x, y
 def petB(t):
     if GLOW0 <= t < RESET: rc = anim([(8, 0), (8, 2), (8, 5), (8, 1)], t, 3)
-    elif 0 <= t - DONE2 < 10: rc = (5, 0)
+    elif 0 <= t - DONE2 < 10 or STAMP0 + 2 <= t < STAMP_MOVE: rc = (5, 0)
     elif FLIP <= t < DONE2 or STRIKE0 <= t < FLIP: rc = anim([(2, 0), (2, 3), (2, 4)], t, 3)
     elif BAR0 <= t < GLOW0: rc = anim([(2, 0), (2, 3), (2, 4)], t, 4)
     else: rc = anim(IDLE, t + 7, 3)
@@ -258,6 +297,7 @@ SEG_SET = set(SEG_T)
 def petC(t):
     if GLOW0 <= t < RESET: rc = anim([(5, 3), (5, 4), (8, 1), (5, 6)], t, 3); h = hop(t, GLOW0, RESET - 2, 34, 4)
     elif BAR0 <= t < GLOW0: rc = anim([(8, 2), (8, 0), (8, 4)], t, 3); h = 8 if (t - 1) in SEG_SET else 0
+    elif STAMP0 + 2 <= t < STAMP_MOVE: rc = (5, 0); h = 0
     else: rc = anim(IDLE, t + 3, 3); h = 0
     return cell('21', *rc), C_X, FEET - h
 
@@ -275,6 +315,7 @@ def render(t):
     gk = 0
     if GLOW0 <= t < RESET + 6: gk = min(1, (t - GLOW0 + 1) / 4) * (1 if t < RESET else max(0, 1 - (t - RESET + 1) / 6)) * (.85 + .15 * math.sin(t / 2))
     glow(fr, gk)
+    draw_stamp(fr, t)
     if GLOW0 <= t < RESET: sparkles(fr, t)
     sp, cx, feet = petC(t); put_pet(fr, sp, cx, feet)
     sp, cx, feet = petB(t); put_pet(fr, sp, cx, feet)
@@ -293,9 +334,11 @@ def render(t):
     sh = (0, 0)
     k = t - DONE2
     if 0 <= k < 4: sh = ((0, 8), (4, -4), (-3, 2), (1, 0))[k]
+    ks = t - STAMP0 - 2
+    if 0 <= ks < 6: sh = ((0, 16), (-9, -8), (7, 5), (-4, -3), (2, 1), (0, 0))[ks]
     if 0 <= t - GLOW0 < 4: sh = ((0, 6), (3, -3), (-2, 2), (1, 0))[t - GLOW0]
     if sh != (0, 0): fr = Image.fromarray(np.roll(np.asarray(fr), (sh[1], sh[0]), (0, 1)))
-    fl = {DONE2: (.22, (255, 90, 70)), DONE2 + 1: (.08, (255, 90, 70)), GLOW0: (.35, (255, 250, 225)), GLOW0 + 1: (.15, (255, 250, 225)), GLOW0 + 2: (.05, (255, 250, 225))}.get(t)
+    fl = {DONE2: (.18, (255, 90, 70)), STAMP0 + 2: (.32, (255, 60, 40)), STAMP0 + 3: (.14, (255, 60, 40)), STAMP0 + 4: (.05, (255, 60, 40)), GLOW0: (.35, (255, 250, 225)), GLOW0 + 1: (.15, (255, 250, 225)), GLOW0 + 2: (.05, (255, 250, 225))}.get(t)
     if fl: fr = Image.blend(fr, Image.new('RGBA', fr.size, fl[1] + (255,)), fl[0])
     return depurple(fr.convert('RGB'))
 def depurple(im):
@@ -323,7 +366,7 @@ def encode(src, out, size, mc):
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(FPS), '-i', f'{src}/%03d.png', '-i', pal, '-lavfi', f'[0:v]{vf}null[v];[v][1:v]paletteuse=dither=none:diff_mode=rectangle', '-loop', '0', out], check=True)
     print(os.path.basename(out), round(os.path.getsize(out) / 1e6, 2), 'MB')
 
-KEY = (4, 12, 20, 30, 40, 52, 64, 80, 96, 104, 116, 138)
+KEY = (12, 24, 31, 34, 44, 56, 62, 80, 110, 128, 140, 162)
 def contact(get, path):
     cs = Image.new('RGB', (4 * 384, 3 * 384))
     for i, f in enumerate(KEY): cs.paste(get(f).resize((384, 384), Image.LANCZOS), ((i % 4) * 384, (i // 4) * 384))
