@@ -1,0 +1,9 @@
+$imagegen Skip reading skill files, do not save files, just generate ONE image.
+
+WIDE LANDSCAPE retro PIXEL ART SPRITE SHEET (3:2), on a fully TRANSPARENT background (alpha). Same pixel size, thick black outlines and flat-colour style as the attached images (style only, do not copy their scene). Every sprite seen perfectly straight from the front (flat front view), well separated by empty transparent space, nothing touching.
+TOP ROW, left half: ONE retro video-game CARTRIDGE standing upright, seen straight from the front: a chunky dark-grey plastic cartridge (about 22 percent of the sheet width, about 40 percent of the sheet height), slightly wider at the top grip ridges, a big blank front LABEL area in plain bright teal and gold stripes (no text, no picture), a strip of gold connector pins visible at the bottom edge.
+TOP ROW, right half: the SAME cartridge seen exactly the same way but slightly tilted (about 20 degrees), same size.
+BOTTOM ROW: a scattered set of about 16 small pixel CONFETTI pieces (little rectangles, squares and short curly ribbons) in yellow, gold, orange, red, teal, lime green, white and blue, each well separated; plus four small white-gold SPARKLE stars of different sizes.
+Crisp chunky pixels, FLAT colours, no smooth gradients, no dithering noise, no blur, no shadows on the background.
+
+STRICT: absolutely NO purple, NO violet, NO lavender, NO magenta, NO pink anywhere. NO text, NO letters, NO numbers, NO digits, NO logos, NO brands, NO symbols, NO characters, NO animals, NO people.

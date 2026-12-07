@@ -1,0 +1,13 @@
+$imagegen Skip reading skill files, do not save files, just generate ONE image.
+
+SQUARE retro PIXEL ART background (1:1): a quiet small ROOM at NIGHT, seen perfectly straight from the front (flat front view, no perspective, like a side-view game scene). Same pixel size, thick black outlines and flat-colour style as the attached images (style only, do not copy their scene).
+WALL (0 to 84 percent height): very dark charcoal wall (#0c0d0f to #161a22) with subtle dark NAVY BLUE panel lines, flat colours, CALM and mostly EMPTY, especially the whole top 35 percent of the image must be plain empty wall.
+CENTRE: ONE low wide WOODEN TV CABINET standing on the floor, seen perfectly straight from the front, from 18 to 82 percent of the width, its flat top surface at 68 percent height, its bottom on the floor at 84 percent height, warm brown wood, two small cabinet doors with tiny round knobs, short stubby legs.
+ON TOP of the cabinet, centred: ONE big chunky RETRO CRT TELEVISION, seen straight from the front, from 34 to 66 percent of the width, from 38 to 68 percent of the height (its base sits on the cabinet top). Thick light-grey / beige plastic case with rounded corners, a big slightly rounded SCREEN filling most of the front (from 37 to 58 percent of the width, from 42 to 64 percent of the height), and a narrow control strip on the right side of the case with two small round knobs and a few speaker slits. Two thin antenna rods on top in a V shape. The SCREEN is COMPLETELY BLANK, plain very dark grey-black glass with only one tiny white glare dot in its top-left corner - nothing displayed on it (an image will be pasted there).
+ON TOP of the cabinet, LEFT of the TV (from 21 to 31 percent of the width): ONE small flat grey retro GAME CONSOLE box with a dark CARTRIDGE SLOT opening on its top, a small red power light, and one short cable going to the TV.
+RIGHT side of the cabinet top (from 68 to 80 percent of the width) stays EMPTY (a character will stand there).
+RIGHT side of the wall, high-ish: one small square night WINDOW (from 80 to 93 percent of the width, from 40 to 54 percent of the height) with a navy frame cross and a few tiny white stars in a dark navy sky.
+FLOOR (84 to 100 percent height): plain dark navy floor boards with a thin navy skirting line, completely EMPTY and calm.
+Crisp chunky pixels, FLAT colours, no smooth gradients, no dithering noise, no blur.
+
+STRICT: absolutely NO purple, NO violet, NO lavender, NO magenta, NO pink anywhere. NO text at all, NO letters, NO numbers, NO digits, NO logos, NO brands, NO symbols, NO characters, NO animals, NO people. Colours = charcoal #0c0d0f, deep navy, slate, warm brown wood, light grey / beige plastic, black screen glass, a little white and one tiny red light.
