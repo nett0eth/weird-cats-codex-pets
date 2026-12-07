@@ -1,0 +1,11 @@
+{
+ "name": "Weird Legends",
+ "description": "A special edition for the top Weird Cats holders. Their cat, redrawn into its own epic scene. Pre-reveal: the throne is taken, the art is not out yet.",
+ "image": "ipfs://LEGENDS_CID/weird-legends-pre-reveal.gif",
+ "attributes": [
+  {
+   "trait_type": "Status",
+   "value": "Unrevealed"
+  }
+ ]
+}

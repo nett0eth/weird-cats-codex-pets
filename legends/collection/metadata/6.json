@@ -1,0 +1,29 @@
+{
+ "name": "Weird Legend 6/7: The Volcano",
+ "description": "The lava is rising. The cat has decided this is not its problem. Weird Legends is a 1/1 special edition of seven scenes, awarded to the top Weird Cats holders at the snapshot of December 6, 2026. This one stars Weird Cat #146.",
+ "image": "ipfs://LEGENDS_CID/weird-legend-6-volcano.gif",
+ "animation_url": "ipfs://LEGENDS_CID/weird-legend-6-volcano.mp4",
+ "external_url": "https://weirdcats.xyz",
+ "attributes": [
+  {
+   "trait_type": "Scene",
+   "value": "The Volcano"
+  },
+  {
+   "trait_type": "Edition",
+   "value": "6 of 7"
+  },
+  {
+   "trait_type": "Weird Cat",
+   "value": "#146"
+  },
+  {
+   "trait_type": "Snapshot Rank",
+   "value": "Top 5 (tie)"
+  },
+  {
+   "trait_type": "Type",
+   "value": "1/1"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "name": "Weird Legend 2/7: The Wave",
+ "description": "It did not learn to surf. The wave learned to carry it. Weird Legends is a 1/1 special edition of seven scenes, awarded to the top Weird Cats holders at the snapshot of December 6, 2026. This one stars Weird Cat #280.",
+ "image": "ipfs://LEGENDS_CID/weird-legend-2-wave.gif",
+ "animation_url": "ipfs://LEGENDS_CID/weird-legend-2-wave.mp4",
+ "external_url": "https://weirdcats.xyz",
+ "attributes": [
+  {
+   "trait_type": "Scene",
+   "value": "The Wave"
+  },
+  {
+   "trait_type": "Edition",
+   "value": "2 of 7"
+  },
+  {
+   "trait_type": "Weird Cat",
+   "value": "#280"
+  },
+  {
+   "trait_type": "Snapshot Rank",
+   "value": "#2"
+  },
+  {
+   "trait_type": "Type",
+   "value": "1/1"
+  }
+ ]
+}

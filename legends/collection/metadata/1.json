@@ -1,0 +1,29 @@
+{
+ "name": "Weird Legend 1/7: The Throne",
+ "description": "The first to climb the gold stairs and sit down. Nobody has asked it to move since. Weird Legends is a 1/1 special edition of seven scenes, awarded to the top Weird Cats holders at the snapshot of December 6, 2026. This one stars Weird Cat #276.",
+ "image": "ipfs://LEGENDS_CID/weird-legend-1-throne.gif",
+ "animation_url": "ipfs://LEGENDS_CID/weird-legend-1-throne.mp4",
+ "external_url": "https://weirdcats.xyz",
+ "attributes": [
+  {
+   "trait_type": "Scene",
+   "value": "The Throne"
+  },
+  {
+   "trait_type": "Edition",
+   "value": "1 of 7"
+  },
+  {
+   "trait_type": "Weird Cat",
+   "value": "#276"
+  },
+  {
+   "trait_type": "Snapshot Rank",
+   "value": "#1"
+  },
+  {
+   "trait_type": "Type",
+   "value": "1/1"
+  }
+ ]
+}
