@@ -21,17 +21,11 @@ recipient,tokenId,from_team_wallet,reason,notes
 0xbd081f1b95d62c9a30efab2bb862eea6dcd7450a,48,0xa1292f83e6df0c6442f356319f383366250acff6,paid_mint_0.006,Public 2026-12-05T00:20:38Z; holds now 1
 0xaccf339e9985ee2984aef6ba0b4605bea3d3fd88,49,0xa1292f83e6df0c6442f356319f383366250acff6,paid_mint_0.006,Public 2026-12-05T03:49:29Z; holds now 1
 0x418a87b7c37bdf8fb603651242013e6b0347031c,50,0xa1292f83e6df0c6442f356319f383366250acff6,paid_mint_0.006,Public 2026-12-07T12:26:57Z; holds now 1
-0x8d8bea3962ee60b35c138e62e656126bab9c8128,51,0xa1292f83e6df0c6442f356319f383366250acff6,sweep_promo,bought 12 listed in window, sold 0
-0x8d8bea3962ee60b35c138e62e656126bab9c8128,52,0xa1292f83e6df0c6442f356319f383366250acff6,sweep_promo,bought 12 listed in window, sold 0
-0x8d8bea3962ee60b35c138e62e656126bab9c8128,53,0xa1292f83e6df0c6442f356319f383366250acff6,sweep_promo,bought 12 listed in window, sold 0
-0x8d8bea3962ee60b35c138e62e656126bab9c8128,54,0xbc12ed3e68744fb93f1c2769c1a814357f104bd2,sweep_promo,bought 12 listed in window, sold 0
-0x8d8bea3962ee60b35c138e62e656126bab9c8128,55,0xbc12ed3e68744fb93f1c2769c1a814357f104bd2,sweep_promo,bought 12 listed in window, sold 0
-0x8d8bea3962ee60b35c138e62e656126bab9c8128,56,0xbc12ed3e68744fb93f1c2769c1a814357f104bd2,sweep_promo,bought 12 listed in window, sold 0
-0x01ac6ad10a2e9c95e777eaf5fe79907661021592,57,0xbc12ed3e68744fb93f1c2769c1a814357f104bd2,sweep_promo,bought 7 listed in window, sold 0
-0x01ac6ad10a2e9c95e777eaf5fe79907661021592,58,0xbc12ed3e68744fb93f1c2769c1a814357f104bd2,sweep_promo,bought 7 listed in window, sold 0
-0x01ac6ad10a2e9c95e777eaf5fe79907661021592,59,0xbc12ed3e68744fb93f1c2769c1a814357f104bd2,sweep_promo,bought 7 listed in window, sold 0
-0xc12e3657ce2ede7fae1d6f5a83b386f6a630fd18,60,0xbc12ed3e68744fb93f1c2769c1a814357f104bd2,sweep_promo,bought 5 listed in window, sold 0
-0xc12e3657ce2ede7fae1d6f5a83b386f6a630fd18,61,0xbc12ed3e68744fb93f1c2769c1a814357f104bd2,sweep_promo,bought 5 listed in window, sold 0
-0x0b4f1b4904eaddce402a4ef6c4f3059d4650e4b2,62,0xbc12ed3e68744fb93f1c2769c1a814357f104bd2,sweep_promo,bought 3 listed in window, sold 0
-0x85c521e8adb7fac53115b8a5c7d83dc10bda6d6b,63,0xbc12ed3e68744fb93f1c2769c1a814357f104bd2,sweep_promo,bought 2 listed in window, sold 0
-0x70d50867373331acda3513fd353ec4d394f2331c,64,0xbc12ed3e68744fb93f1c2769c1a814357f104bd2,sweep_promo,bought 2 listed in window, sold 0
+0x01ac6ad10a2e9c95e777eaf5fe79907661021592,51,0xa1292f83e6df0c6442f356319f383366250acff6,sweep_promo,bought 7 listed in window, sold 0
+0x01ac6ad10a2e9c95e777eaf5fe79907661021592,52,0xa1292f83e6df0c6442f356319f383366250acff6,sweep_promo,bought 7 listed in window, sold 0
+0x01ac6ad10a2e9c95e777eaf5fe79907661021592,53,0xa1292f83e6df0c6442f356319f383366250acff6,sweep_promo,bought 7 listed in window, sold 0
+0xc12e3657ce2ede7fae1d6f5a83b386f6a630fd18,54,0xbc12ed3e68744fb93f1c2769c1a814357f104bd2,sweep_promo,bought 5 listed in window, sold 0
+0xc12e3657ce2ede7fae1d6f5a83b386f6a630fd18,55,0xbc12ed3e68744fb93f1c2769c1a814357f104bd2,sweep_promo,bought 5 listed in window, sold 0
+0x0b4f1b4904eaddce402a4ef6c4f3059d4650e4b2,56,0xbc12ed3e68744fb93f1c2769c1a814357f104bd2,sweep_promo,bought 3 listed in window, sold 0
+0x85c521e8adb7fac53115b8a5c7d83dc10bda6d6b,57,0xbc12ed3e68744fb93f1c2769c1a814357f104bd2,sweep_promo,bought 2 listed in window, sold 0
+0x70d50867373331acda3513fd353ec4d394f2331c,58,0xbc12ed3e68744fb93f1c2769c1a814357f104bd2,sweep_promo,bought 2 listed in window, sold 0
