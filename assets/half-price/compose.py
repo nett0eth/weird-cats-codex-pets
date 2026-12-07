@@ -7,7 +7,9 @@ from PIL import Image, ImageDraw, ImageFilter
 from scipy import ndimage as ndi
 import font
 
-W, L, FPS, N = 1024, 256, 12, 90
+W, L, FPS = 1024, 256, 12
+VAR = os.environ.get('VAR', '1')
+N = 90 if VAR == '1' else 114
 REPO = '/home/user/repo/packages'
 OUT = sys.argv[1] if len(sys.argv) > 1 else 'out'
 os.makedirs(OUT, exist_ok=True)
@@ -91,6 +93,8 @@ TITLE0 = caption('TOO EXPENSIVE?', 8)
 TITLE = caption('HALF PRICE', 13, col=YEL)
 SUB = caption('MINT PRICE CUT IN HALF', 5, col=WHITE, shadow=6)
 SUB2 = caption('PUBLIC MINT ON OPENSEA', 4, col=CYAN, shadow=6)
+AIR1 = caption('MINTED AT 0.006?', 5, col=WHITE, shadow=6)
+AIR2 = caption('AIRDROP INCOMING', 5, col=YEL, shadow=6)
 
 def rot(im, ang):
     return im.rotate(ang, resample=Image.NEAREST, expand=True)
@@ -185,8 +189,16 @@ def frame(t):
         im.alpha_composite(ti, ((W - ti.width) // 2 + shake[0], 170 - ti.height // 2 + shake[1]))
     if t >= CUT + 8:
         im.alpha_composite(SUB, ((W - SUB.width) // 2, 232))
-    if t >= CUT + 14:
+    if VAR == '1' and t >= CUT + 14:
         im.alpha_composite(SUB2, ((W - SUB2.width) // 2, 950))
+    if VAR == '2' and CUT + 14 <= t < 60:
+        im.alpha_composite(SUB2, ((W - SUB2.width) // 2, 950))
+    if VAR == '2' and t >= 60:
+        k = t - 60; sc = 1.0 + 0.3 * math.exp(-k * 0.8)
+        for i, A in enumerate((AIR1, AIR2)):
+            if k < i * 6: continue
+            a = A if k > 10 + i * 6 else A.resize((int(A.width * sc), int(A.height * sc)), Image.NEAREST)
+            im.alpha_composite(a, ((W - a.width) // 2, 902 + i * 52 - (a.height - A.height) // 2))
     im.alpha_composite(LOGOM, (28, 28))
     # loop fade
     if t >= N - 5:
@@ -195,6 +207,7 @@ def frame(t):
         im = Image.blend(Image.new('RGBA', (W, W), (12, 13, 15, 255)), im, (t + 1) / 3)
     return im.convert('RGB')
 
-for t in range(N):
+if __name__ == '__main__':
+  for t in range(N):
     frame(t).save(f'{OUT}/f{t:03d}.png')
 print('done')
