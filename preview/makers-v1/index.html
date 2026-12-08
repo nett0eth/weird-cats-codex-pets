@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GIF Maker &#183; PFP Maker &#183; Weird Cats</title>
+<meta name="claude:search" content="Weird Cats GIF Maker and PFP Maker preview: a holders-only page where you connect a wallet, then loop a pixel Codex Pet into a captioned GIF or build a profile picture from a canon pixel cat with a background and pixel ring frame. Dark charcoal page with pixel titles and rainbow accents.">
+<meta name="description" content="Holders only. Make a Weird Cats GIF or a new PFP in the browser.">
+<link rel="canonical" href="https://weirdcats.xyz/make/">
+<link rel="icon" href="assets/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://weirdcats.xyz/make/">
+<meta property="og:title" content="Weird Cats &#183; Make it move. Make it yours.">
+<meta property="og:description" content="GIF Maker and PFP Maker for Weird Cats holders.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@weirdcats_nft">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Pixelify+Sans:wght@400;600;700&family=Silkscreen:wght@400;700&display=swap">
+<link rel="stylesheet" href="makers.css">
+</head>
+<body class="locked">
+
+<header class="top">
+  <a class="brand" href="https://weirdcats.xyz/" aria-label="weirdcats.xyz"><img src="assets/logo-top.webp" alt="Weird Cats" width="600" height="146"></a>
+  <nav class="top-nav" aria-label="Makers">
+    <a href="#gif" data-tab="gif">GIF Maker</a>
+    <a href="#pfp" data-tab="pfp">PFP Maker</a>
+  </nav>
+  <button type="button" class="wallet" id="walletChip" hidden></button>
+</header>
+
+<section class="hero">
+  <div class="hero-in">
+    <p class="eyebrow"><span class="dot"></span>Holders only</p>
+    <h1>Make it move.<br>Make it yours.</h1>
+    <p class="lead">Two tools for people who hold a Weird Cat. Loop a Codex Pet into a GIF with your own caption, or build a new PFP with a canon cat. Everything runs in your browser.</p>
+  </div>
+  <div class="parade" aria-hidden="true">
+    <span style="--s:url('assets/pets/glitch-think.png')"></span>
+    <span style="--s:url('assets/pets/smoke-think.png');animation-delay:-.3s"></span>
+    <span style="--s:url('assets/pets/beanie-think.png');animation-delay:-.6s"></span>
+    <span style="--s:url('assets/pets/lucky-think.png');animation-delay:-.9s"></span>
+  </div>
+</section>
+
+<main>
+  <!-- gate -->
+  <section class="gate" id="gate" aria-labelledby="gateTitle">
+    <div class="gate-card">
+      <div class="gate-lock" aria-hidden="true"><img src="assets/pets/glitch.png" alt="" width="192" height="208"></div>
+      <div class="gate-body">
+        <p class="eyebrow">Step 1</p>
+        <h2 id="gateTitle">Show us your cat.</h2>
+        <p>Connect the wallet that holds your Weird Cat. We only read your balance on Robinhood Chain. No signature, no transaction, nothing leaves your wallet.</p>
+        <div class="gate-acts">
+          <button type="button" class="btn" id="connect"><span>Connect wallet</span></button>
+          <a class="btn ghost" href="https://opensea.io/collection/weirdcats-nft/overview" target="_blank" rel="noopener">Get a Weird Cat</a>
+        </div>
+        <p class="gate-msg" id="gateMsg" role="status" aria-live="polite"></p>
+        <button type="button" class="demo" id="demo" hidden>Preview without a wallet</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- makers -->
+  <section class="makers" id="makers" aria-label="Makers">
+    <div class="tabs" role="tablist" aria-label="Pick a maker">
+      <button type="button" role="tab" data-tab="gif" aria-selected="true"><b>GIF Maker</b><small>Codex Pet + caption</small></button>
+      <button type="button" role="tab" data-tab="pfp" aria-selected="false"><b>PFP Maker</b><small>Canon cat + background</small></button>
+    </div>
+
+    <!-- GIF -->
+    <div class="studio" id="gif" data-panel="gif">
+      <div class="stage">
+        <div class="cv-wrap"><canvas id="gcv" width="1024" height="1024" aria-label="GIF preview"></canvas><div class="drag" id="gdrag" aria-hidden="true"></div></div>
+        <div class="tools">
+          <label class="range">Size <input id="gsize" type="range" min="30" max="100" value="64"></label>
+          <button type="button" class="tool" id="greset">Reset</button>
+          <button type="button" class="tool" id="gshuffle">Surprise me</button>
+        </div>
+        <p class="hint">Drag the cat to move it</p>
+      </div>
+      <div class="panel">
+        <div class="field">
+          <div class="label"><span><i>1</i>Pick a Codex Pet</span><span class="val" id="gpetName"></span></div>
+          <div class="strip pets" id="gpets" role="listbox" aria-label="Codex Pet"></div>
+          <div class="chips" id="gmoves" role="group" aria-label="Move">
+            <button type="button" data-move="hop" aria-pressed="true">Hop</button>
+            <button type="button" data-move="think" aria-pressed="false">Think</button>
+            <button type="button" data-move="busy" aria-pressed="false">Busy</button>
+          </div>
+        </div>
+        <div class="field">
+          <div class="label"><span><i>2</i>Pick a background</span><span class="val" id="gbgName"></span></div>
+          <div class="strip bgs" id="gbgs" role="listbox" aria-label="Background"></div>
+          <input id="gup" type="file" accept="image/*" hidden>
+        </div>
+        <div class="field">
+          <div class="label"><span><i>3</i>Write the caption</span></div>
+          <input id="gt1" type="text" maxlength="48" placeholder="Top line" autocomplete="off">
+          <input id="gt2" type="text" maxlength="48" placeholder="Bottom line (optional)" autocomplete="off">
+          <label class="check"><input id="gmark" type="checkbox" checked> Logo watermark</label>
+        </div>
+        <div class="field">
+          <div class="label"><span><i>4</i>Download</span></div>
+          <button class="btn" id="gdl" type="button"><span id="gdlText">Download GIF</span> <small>1024 &#215; 1024</small></button>
+          <p class="note" id="gnote"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PFP -->
+    <div class="studio" id="pfp" data-panel="pfp" hidden>
+      <div class="stage">
+        <div class="cv-wrap" id="pwrap"><canvas id="pcv" width="1024" height="1024" aria-label="PFP preview"></canvas><div class="drag" id="pdrag" aria-hidden="true"></div></div>
+        <div class="tools">
+          <label class="range">Zoom <input id="pzoom" type="range" min="80" max="150" value="100"></label>
+          <button type="button" class="tool" id="preset">Reset</button>
+          <button type="button" class="tool" id="pshape" aria-pressed="true">Circle preview</button>
+        </div>
+        <p class="hint">Drag to move &#183; the circle shows how X and Discord will crop it</p>
+      </div>
+      <div class="panel">
+        <div class="field">
+          <div class="label"><span><i>1</i>Pick a cat</span><span class="val" id="pcatName"></span></div>
+          <div class="strip cats" id="pcats" role="listbox" aria-label="Cat"></div>
+          <p class="soon">Your own cat lands here after the reveal.</p>
+        </div>
+        <div class="field">
+          <div class="label"><span><i>2</i>Background</span><span class="val" id="pbgName"></span></div>
+          <div class="swatches" id="pbgs" role="listbox" aria-label="Background"></div>
+        </div>
+        <div class="field">
+          <div class="label"><span><i>3</i>Frame</span></div>
+          <div class="chips" id="prings" role="group" aria-label="Frame">
+            <button type="button" data-ring="none" aria-pressed="false">None</button>
+            <button type="button" data-ring="rainbow" aria-pressed="true">Rainbow pixel</button>
+            <button type="button" data-ring="white" aria-pressed="false">White pixel</button>
+            <button type="button" data-ring="glow" aria-pressed="false">Glow</button>
+          </div>
+        </div>
+        <div class="field">
+          <div class="label"><span><i>4</i>Download</span></div>
+          <div class="acts">
+            <button class="btn" id="pdl" type="button"><span>Download PFP</span> <small>PNG &#183; 1024</small></button>
+            <button class="btn ghost" id="pdlc" type="button"><span>Round PNG</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <a href="https://weirdcats.xyz/">weirdcats.xyz</a>
+  <a href="https://opensea.io/collection/weirdcats-nft/overview" target="_blank" rel="noopener">OpenSea</a>
+  <a href="https://giphy.com/weirdcats" target="_blank" rel="noopener">GIPHY</a>
+  <a href="https://x.com/weirdcats_nft" target="_blank" rel="noopener">X</a>
+</footer>
+
+<script>window.MK_CFG = { contract: '0x2e93dfa01ad019f84ba501f2f17d9a9ec3a9b248', proxy: 'api/holder.php', rpc: 'https://rpc.mainnet.chain.robinhood.com', demo: true };</script>
+<script src="makers-data.js"></script>
+<script src="makers.js"></script>
+</body>
+</html>
