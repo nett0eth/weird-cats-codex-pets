@@ -1,0 +1,4 @@
+Options -Indexes
+<Files "keccak.php">
+Require all denied
+</Files>
