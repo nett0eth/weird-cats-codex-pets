@@ -8,6 +8,7 @@ SAFE = list(range(2, 13))                                             # never th
 FRONT = (0, 0)
 HOP = [(4, c) for c in range(5)]; WAVE = [(3, c) for c in range(4)]; IDLE = [(0, c) for c in range(7)]
 _atl, _anc, _big = {}, {}, {}
+AURA = False   # True = keep the RGB aura fringe the site atlases bake around the outline
 PINK = np.array([214, 59, 255], np.float32)                           # BGR of the site pink
 
 
@@ -84,7 +85,8 @@ def defringe(a, minpix=24, red_deep=6.5):
 def atlas(n):
     if n not in _atl:
         from PIL import Image
-        _atl[n] = defringe(cv2.cvtColor(np.array(Image.open(name(n)).convert("RGBA")), cv2.COLOR_RGBA2BGRA), red_deep=3.2 if n == 10 else 6.5)
+        raw = cv2.cvtColor(np.array(Image.open(name(n)).convert("RGBA")), cv2.COLOR_RGBA2BGRA)
+        _atl[n] = raw if AURA else defringe(raw, red_deep=3.2 if n == 10 else 6.5)
         c = _atl[n][0:CH, 0:CW]; ys, xs = np.nonzero(c[..., 3] > 40); y1 = ys.max()
         band = ys >= y1 - 10
         _anc[n] = ((xs[band].min() + xs[band].max()) / 2.0, float(y1), float(ys.min()), float(xs.min()), float(xs.max()))
