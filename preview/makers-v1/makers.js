@@ -17,11 +17,11 @@
   const msg = (t, cls) => { const m = $('gateMsg'); m.textContent = t; m.className = 'gate-msg' + (cls ? ' ' + cls : ''); };
   const unlock = (addr, n) => {
     document.body.classList.remove('locked');
-    const chip = $('walletChip'); chip.hidden = false; chip.textContent = addr ? `${short(addr)} · ${n} cat${n === 1 ? '' : 's'}` : 'Preview mode';
+    const chip = $('walletChip'); chip.hidden = false; chip.textContent = addr ? `${short(addr)} · ${n} cat${n === 1 ? '' : 's'}` : 'Preview \u00b7 wallet step';
     chip.title = 'Disconnect';
     start();
   };
-  $('walletChip').addEventListener('click', () => { sessionStorage.removeItem(KEY); location.reload(); });
+  $('walletChip').addEventListener('click', () => { if (CFG.demo && CFG.autoOpen) { document.body.classList.add('locked'); $('gate').scrollIntoView(); return; } try { sessionStorage.removeItem(KEY); } catch (e) { /* ignore */ } location.reload(); });
   const balanceVia = async (addr) => {
     // 1) site proxy (PHP on weirdcats.xyz), 2) public RPC straight from the browser
     try {
@@ -37,7 +37,7 @@
     msg('Checking your wallet on Robinhood Chain…');
     let n;
     try { n = await balanceVia(addr); } catch (e) { msg('Could not reach Robinhood Chain right now. Try again in a minute.', 'bad'); return; }
-    if (n > 0) { sessionStorage.setItem(KEY, JSON.stringify({ addr, n, t: Date.now() })); msg(`Welcome in. ${n} Weird Cat${n === 1 ? '' : 's'} found.`, 'ok'); setTimeout(() => unlock(addr, n), 500); }
+    if (n > 0) { try { sessionStorage.setItem(KEY, JSON.stringify({ addr, n, t: Date.now() })); } catch (e) { /* ignore */ } msg(`Welcome in. ${n} Weird Cat${n === 1 ? '' : 's'} found.`, 'ok'); setTimeout(() => unlock(addr, n), 500); }
     else msg(`No Weird Cat in ${short(addr)}. Try the wallet that holds it, or grab one on OpenSea.`, 'bad');
   };
   $('connect').addEventListener('click', async () => {
@@ -53,6 +53,7 @@
     } catch (e) { msg('Connection cancelled.', 'bad'); }
   });
   if (CFG.demo) { $('demo').hidden = false; $('demo').addEventListener('click', () => unlock(null, 0)); }
+  // preview build: open straight into the makers; the gate is shown again from the top-bar chip
 
   /* ================= shared drawing ================= */
   const W = 1024;
@@ -293,4 +294,5 @@
     (document.fonts && document.fonts.load ? document.fonts.load('700 72px Silkscreen') : Promise.resolve()).then(() => { gsync(); psync(); }, () => { gsync(); psync(); });
   }
   try { const s = JSON.parse(sessionStorage.getItem(KEY) || 'null'); if (s && Date.now() - s.t < 6 * 3600e3) unlock(s.addr, s.n); } catch (e) { /* ignore */ }
+  if (CFG.demo && CFG.autoOpen) unlock(null, 0);
 })();
