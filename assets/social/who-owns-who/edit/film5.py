@@ -40,7 +40,7 @@ def sh_lineup(t):
         if t < t0: continue
         k = max(0, 1 - (t - t0) / .14); hp = 540 if j != 2 else 640; x = W * (.5 + (j - 2) * .19)
         cc = cp(t - .07) if a + .57 <= t <= a + 1.57 else None        # heads follow the cursor, a beat late
-        lx = clip1((cc[0] - x) / 420) if cc else 0; ly = .5 if cc else 0
+        lx = clip1((cc[0] - x) / 420) if cc else 0; ly = 0
         put(img, weirdo.get(LINE[j], t - a + j * .1, lx, ly, hp), x, H + 20 + 400 * k * k)
     if c: cursor(img, c[0], c[1], 8)
     return punch(img, 1 + .03 * (t - a) / 2.4, .5, .6)
