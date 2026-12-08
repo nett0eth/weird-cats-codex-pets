@@ -67,7 +67,7 @@
   <section class="makers" id="makers" aria-label="Makers">
     <div class="tabs" role="tablist" aria-label="Pick a maker">
       <button type="button" role="tab" data-tab="gif" aria-selected="true"><b>GIF Maker</b><small>Codex Pet + caption</small></button>
-      <button type="button" role="tab" data-tab="pfp" aria-selected="false"><b>PFP Maker</b><small>Canon cat + background</small></button>
+      <button type="button" role="tab" data-tab="pfp" aria-selected="false"><b>PFP Maker</b><small>Canon cat + frame</small></button>
     </div>
 
     <!-- GIF -->
@@ -85,11 +85,7 @@
         <div class="field">
           <div class="label"><span><i>1</i>Pick a Codex Pet</span><span class="val" id="gpetName"></span></div>
           <div class="strip pets" id="gpets" role="listbox" aria-label="Codex Pet"></div>
-          <div class="chips" id="gmoves" role="group" aria-label="Move">
-            <button type="button" data-move="hop" aria-pressed="true">Hop</button>
-            <button type="button" data-move="think" aria-pressed="false">Think</button>
-            <button type="button" data-move="busy" aria-pressed="false">Busy</button>
-          </div>
+          <div class="chips" id="gmoves" role="group" aria-label="Move"></div>
         </div>
         <div class="field">
           <div class="label"><span><i>2</i>Pick a background</span><span class="val" id="gbgName"></span></div>
@@ -128,11 +124,7 @@
           <p class="soon">Your own cat lands here after the reveal.</p>
         </div>
         <div class="field">
-          <div class="label"><span><i>2</i>Background</span><span class="val" id="pbgName"></span></div>
-          <div class="swatches" id="pbgs" role="listbox" aria-label="Background"></div>
-        </div>
-        <div class="field">
-          <div class="label"><span><i>3</i>Frame</span></div>
+          <div class="label"><span><i>2</i>Frame</span></div>
           <div class="chips" id="prings" role="group" aria-label="Frame">
             <button type="button" data-ring="none" aria-pressed="false">None</button>
             <button type="button" data-ring="rainbow" aria-pressed="true">Rainbow pixel</button>
@@ -141,7 +133,7 @@
           </div>
         </div>
         <div class="field">
-          <div class="label"><span><i>4</i>Download</span></div>
+          <div class="label"><span><i>3</i>Download</span></div>
           <div class="acts">
             <button class="btn" id="pdl" type="button"><span>Download PFP</span> <small>PNG &#183; 1024</small></button>
             <button class="btn ghost" id="pdlc" type="button"><span>Round PNG</span></button>
