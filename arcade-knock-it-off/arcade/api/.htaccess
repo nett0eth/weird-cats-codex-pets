@@ -1,0 +1,4 @@
+Options -Indexes
+<FilesMatch "^(keccak|kio)\.php$">
+Require all denied
+</FilesMatch>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://weirdcats.xyz/arcade/">
+<title>Knock It Off · Weird Cats Arcade</title>
+<meta name="claude:search" content="Knock It Off, a one-tap pixel-art arcade game from the Weird Cats Arcade with a weekly holder leaderboard. Pick a cat, then tap when desk items slide into the paw zone to knock them off the desk, keep combos going, spare the golden ticket and leave the cucumber alone. Holders connect a wallet to rank their runs. Charcoal night room, crisp pixel sprites, score card at game over.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Pixelify+Sans:wght@500;700&family=Silkscreen&display=swap">
+<style>
+/* VOICE: playful arcade cabinet, the cat is the troublemaker and the player is in on it.
+   IDEA: an arcade cabinet screen sitting in the Weird Cats night room.
+   PICTURE: the live game canvas itself, a desk at night with the cat on the edge.
+   COLOUR and TYPE: site charcoal #0c0d0f, white text, yellow #ffe900 accent, rainbow edge; Pixelify Sans titles, Silkscreen labels, Space Grotesk body.
+   LAYOUT: logo, title, game cabinet, then how to play and what ships after the reveal. */
+:root{color-scheme:dark;--bg:#0c0d0f;--s1:#111316;--s2:#16191d;--ink:#f6f7f5;--mut:#a1a6ad;--line:#2b3035;--y:#ffe900;--c:#00eadb;--r:#ff453a;--g:#64ff00;
+--rb:linear-gradient(100deg,#ff453a 0%,#ff9f0a 17%,#ffe900 33%,#64ff00 50%,#00eadb 67%,#2f7dff 84%,#ff49cf 100%);
+--px:"Pixelify Sans",ui-sans-serif,system-ui,sans-serif;--lb:"Silkscreen","Pixelify Sans",sans-serif;--body:"Space Grotesk",ui-sans-serif,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg)}
+body{margin:0;color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1000px;margin:0 auto;padding:16px max(4vw,14px) 48px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header img{height:36px;width:auto;image-rendering:pixelated}
+.tag{font:400 11px/1 var(--lb);color:var(--mut);border:1px solid var(--line);padding:8px 10px}
+h1{font:700 clamp(34px,7vw,52px)/1.05 var(--px);margin:18px 0 4px;text-wrap:balance;text-shadow:-2px 0 rgba(255,69,58,.55),2px 0 rgba(0,234,219,.5)}
+.lead{margin:0 0 16px;color:#d6d9dc;max-width:60ch}
+.cab{position:relative;margin:0 auto;width:min(100%,calc((100svh - 24px)*.75),600px);aspect-ratio:3/4;background:#000;border:2px solid var(--line);box-shadow:0 0 0 4px var(--bg),0 0 0 6px transparent;user-select:none;-webkit-user-select:none;touch-action:none}
+.cab::before{content:"";position:absolute;inset:-6px;z-index:-1;background:var(--rb);opacity:.7}
+canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;display:block;touch-action:none}
+.ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:10px;padding:16px;background:rgba(12,13,15,.86);text-align:center;overflow:auto}
+.ov[hidden]{display:none}
+.ov h2{font:700 clamp(30px,7vw,46px)/1 var(--px);margin:0;letter-spacing:.01em;text-shadow:-2px 0 rgba(255,69,58,.6),2px 0 rgba(0,234,219,.55)}
+.ov p{margin:0;color:#d6d9dc;font-size:15px;max-width:34ch}
+.lbl{font:400 11px/1.2 var(--lb);color:var(--mut);text-transform:uppercase}
+.picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:min(100%,300px)}
+.pick{background:var(--s2);border:2px solid var(--line);padding:4px 2px 6px;cursor:pointer;color:var(--ink);font:400 10px/1 var(--lb);display:flex;flex-direction:column;align-items:center;gap:2px;min-height:44px}
+.pick canvas{position:static;width:100%;height:auto;aspect-ratio:1}
+.pick[aria-pressed=true]{border-color:var(--y);background:#1d1f14}
+.pick:focus-visible,.btn:focus-visible,.ghost:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.btn{min-height:50px;padding:0 28px;border:0;background:var(--y);color:#0c0d0f;font:700 22px/1 var(--px);cursor:pointer}
+.btn:active{transform:translateY(2px)}
+.ghost{min-height:44px;padding:0 16px;border:1px solid var(--line);background:var(--s1);color:var(--ink);font:400 11px/1 var(--lb);cursor:pointer}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:min(100%,380px)}
+.stats div{background:var(--s2);border:1px solid var(--line);padding:8px 4px}
+.stats b{display:block;font:700 22px/1.1 var(--px);color:var(--y)}
+#card{width:min(100%,360px);border:1px solid var(--line);image-rendering:auto}
+.hint{font-size:13px;color:var(--mut)}
+.bar{display:flex;justify-content:center;margin-top:12px}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:28px 0 0}
+.rules div{background:var(--s1);border:1px solid var(--line);padding:14px}
+.rules h3,.next h3{font:700 22px/1.1 var(--px);margin:0 0 6px}
+.rules p,.next p{margin:0;color:#d6d9dc;font-size:15px}
+.rules canvas{position:static;width:48px;height:48px;margin-bottom:6px}
+.next{margin-top:28px;padding:18px;border:1px solid var(--line);background:var(--s1)}
+.next ul{margin:8px 0 0;padding-left:18px;color:#d6d9dc}
+.foot{margin-top:18px;font-size:13px;color:var(--mut)}
+.wbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.wbtn{min-height:44px;padding:0 16px;border:1px solid var(--y);background:transparent;color:var(--y);font:400 12px/1 var(--lb);cursor:pointer}
+.wbtn:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.wmsg{font-size:14px;color:var(--mut);margin:0}.wmsg.ok{color:var(--g)}.wmsg.bad{color:#ffb4ae}
+.rankinfo{font-size:14px;color:#d6d9dc;max-width:34ch}.rankinfo a,.wmsg a{color:var(--y)}
+.pick.mine{border-style:dashed}.pick.mine[aria-pressed=true]{border-style:solid}
+.mynote{font-size:13px;color:var(--c)}
+.btn:disabled{opacity:.5}
+.cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;margin-top:28px}
+.panel{background:var(--s1);border:1px solid var(--line);padding:16px}
+.panel h3{font:700 22px/1.1 var(--px);margin:0 0 4px}
+.sub{font-size:13px;color:var(--mut);margin:0 0 10px}
+.board{list-style:none;margin:0;padding:0}
+.board li{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 4px;border-top:1px solid var(--line);font-size:15px}
+.board li.me{background:#1d1f14}.board .rk{font:400 13px/1 var(--lb);color:var(--mut)}.board .ct{font-size:13px;color:var(--mut)}
+.board b{font:400 16px/1 var(--lb);color:var(--y);text-align:right}.board .empty{display:block;color:var(--mut)}
+.board li:nth-child(1) .rk{color:var(--y)}
+.samp{font-size:12px;color:var(--c);margin:8px 0 0}
+.demo{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 12px;padding:10px 12px;border:1px dashed var(--line);font-size:14px;color:var(--mut)}
+.demo label{display:flex;gap:8px;align-items:center;cursor:pointer;min-height:36px}
+.demo input{width:20px;height:20px;accent-color:#ffe900}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+@media(max-width:640px){.rules{grid-template-columns:1fr}header img{height:28px}}
+@media(prefers-reduced-motion:reduce){.btn:active{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><img id="logo" alt="Weird Cats"><span class="tag">Arcade</span></header>
+<h1>Knock It Off</h1>
+<p class="lead">Your cat has one job. Everything on the desk goes to the floor. Tap when stuff hits the paw zone.</p>
+
+<div class="wbar"><button class="wbtn" id="wallet" type="button">Connect wallet</button><p class="wmsg" id="wmsg" aria-live="polite">Holders sign once, free, and join the weekly board.</p></div>
+
+<div class="cab" id="cab">
+  <canvas id="cv" width="960" height="1280" aria-label="Game screen"></canvas>
+  <div class="ov" id="menu">
+    <span class="lbl">Weird Cats Arcade</span>
+    <h2>KNOCK IT OFF</h2>
+    <p>Tap, click or press space when an item is in the paw zone.</p>
+    <span class="lbl">Pick your cat</span>
+    <div class="picks" id="picks"></div>
+    <span class="mynote" id="mynote" hidden>Your own Weird Cat joins the game after the reveal.</span>
+    <button class="btn" id="play">PLAY</button>
+    <span class="rankinfo" id="rankinfo"></span>
+    <span class="hint" id="bestm"></span>
+  </div>
+  <div class="ov" id="over" hidden>
+    <span class="lbl">Game over</span>
+    <h2 id="otitle">NINE LIVES GONE</h2>
+    <p id="orank" aria-live="polite"></p>
+    <img id="card" alt="Score card">
+    <span class="hint">Long-press or right-click the card to save it.</span>
+    <div class="row"><button class="btn" id="again">AGAIN</button><button class="ghost" id="copy">Copy result</button><button class="ghost" id="swap">Change cat</button></div>
+  </div>
+</div>
+<div class="bar"><button class="ghost" id="mute" aria-pressed="false">Sound on</button></div>
+
+<div class="cols">
+  <section class="panel">
+    <h3>This week</h3>
+    <p class="sub" id="bends">Resets Monday 00:00 UTC</p>
+    <ol class="board" id="board"><li class="empty">Loading…</li></ol>
+    <p class="samp" id="bsample" hidden>Sample board for this preview. The real one fills with holders' runs.</p>
+  </section>
+  <section class="panel">
+    <h3>How the board works</h3>
+    <ul style="margin:6px 0 0;padding-left:18px;color:#d6d9dc">
+      <li>Anyone can play. Runs count on the board when your wallet holds a Weird Cat.</li>
+      <li>Your best run of the week is your score. Play as often as you like.</li>
+      <li>Every ranked run is replayed on the server, tap by tap, before it lands on the board.</li>
+      <li>After the reveal you play as your own Weird Cat.</li>
+    </ul>
+  </section>
+</div>
+<section class="rules" id="rules"></section>
+<p class="foot">Weird Cats Arcade · Knock It Off</p>
+</div>
+<script>window.ARC_CFG={api:"api/arcade.php",demo:false};</script>
+<script src="arcade-assets.js?v=a1"></script>
+<script src="kio-sim.js?v=a1"></script>
+<script src="arcade.js?v=a1"></script>
+</body>
+</html>

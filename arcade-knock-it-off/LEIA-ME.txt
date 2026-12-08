@@ -1,0 +1,21 @@
+Weird Cats Arcade - Knock It Off (versao de lancamento, 2026-12-08)
+
+O que e
+- Pasta arcade/ = pagina weirdcats.xyz/arcade/. Qualquer um joga com os Codex Pets.
+- Holder conecta a carteira (1 assinatura gratis, igual aos makers) e as partidas entram no ranking semanal (reseta segunda 00:00 UTC).
+- Antitrapaca: o servidor refaz cada partida a partir da seed e dos toques (api/kio.php = mesmas regras do kio-sim.js). Partida mais rapida que o tempo real e recusada. Limite 80 partidas ranqueadas por carteira por dia.
+- Ranking guardado em ~/arcade-data/arcade.sqlite (fora do public_html), criado sozinho.
+
+Antes do reveal (agora)
+- api/arcade.php tem ARC_REVEALED = false: nenhuma arte final e servida. Holder joga com Codex Pets.
+
+No dia do reveal
+- Trocar ARC_REVEALED para true em api/arcade.php.
+- A arte dos tokens (1.png..1011.png) e lida de ~/_art ou, se nao existir, de public_html/make/_art (mesma pasta dos makers).
+
+Publicar (so com o ok do Netto na thread de deploy)
+- Subir a pasta arcade/ inteira para public_html/arcade/ no hPanel File Manager.
+- Testar: weirdcats.xyz/arcade/api/arcade.php?a=ping deve responder ok:true.
+- api/keccak.php e api/kio.php ficam bloqueados pelo .htaccess.
+
+Tirar alguem do ranking: UPDATE runs SET hidden=1 WHERE wallet='0x...'; no arcade.sqlite.
