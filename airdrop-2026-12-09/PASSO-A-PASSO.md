@@ -1,7 +1,7 @@
 # Airdrop 12-09: passo a passo para assinar (Rabby, Chrome Browser 1)
 
 Lista final: 108 gatos para 24 carteiras (`resumo-por-carteira.csv`). 100 saem da reserva #29-128 em 4 envios de 25.
-Os 8 restantes (0xd8ce 3, 0xe516 3, 0x0307 2) ficam PENDENTES até o time mintar mais 8.
+Os 8 restantes (0xd8ce 3, 0xe516 3, 0x0307 2) saem da 0x8d8bea (nett0eth), arquivo `remix-0x8d8bea-8.txt`: mesmos passos a-b-c, 3 assinaturas a mais (total 16). Os 28 canônicos (#1-28) não são tocados.
 Coleção: `0x2e93dfa01ad019f84ba501f2f17d9a9ec3a9b248` (Robinhood Chain, chain id 4663).
 
 ## 0. Uma vez só: publicar o contrato de envio em lote (~1 assinatura)
