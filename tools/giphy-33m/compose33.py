@@ -118,7 +118,7 @@ def cell(pid, r, c, s=2):
         _at[k] = Image.fromarray(a).resize((192 * s, 208 * s), Image.NEAREST)
     return _at[k]
 def anim(seq, t, every=3): return seq[(t // every) % len(seq)]
-def put_pet(fr, sp, cx, feet): fr.alpha_composite(sp, (round(cx - sp.width / 2), round(feet - 196 * 2)))
+def put_pet(fr, sp, cx, feet): fr.alpha_composite(sp, (round(cx - sp.width / 2), round(feet - sp.height + 24)))
 
 # ---------------- timeline ----------------
 HOP_B = (10, 22); ARM_ON = (15, 19)          # cat 24 drops the needle
@@ -301,19 +301,47 @@ IDLE = [(0, 0), (0, 2), (0, 4), (0, 5), (0, 6)]
 WIN = [(8, c) for c in range(6)]
 def hop(t, a, b, hgt):
     return math.sin((t - a) / (b - a) * math.pi) * hgt if a <= t < b else 0
+def groove(t, ph=0):
+    """(bob up px, sway x px, squash) to the music: breathe, slow sag at 16, hard bounce at 33, party jumps"""
+    if t < ARM_ON[1] or t >= DROP1 + 2:
+        return 3 * (1 + math.sin((t + ph) / 4)), 0, 0
+    if t < SWITCH:                                       # 16 rpm: heavy, sleepy sway
+        p = (t + ph) / 12 * 2 * math.pi
+        return 6 + 6 * math.sin(p), 12 * math.sin(p / 2), .05 * max(0, -math.sin(p))
+    if t < LIFT0:                                        # 33 rpm: bounce on every beat
+        q = ((t + ph) % 4) / 4
+        return 26 * math.sin(q * math.pi), 16 * math.sin((t + ph) / 8 * 2 * math.pi), (.1 if q < .25 else 0)
+    if t < REVEAL:                                       # watch the record fly: stretch up
+        return 8 + (t - LIFT0) * 1.5, 0, -.06
+    if t < DROP0:                                        # party: big alternating jumps with squash on landing
+        q = ((t - REVEAL + ph) % 8) / 8
+        return 64 * math.sin(q * math.pi), 22 * math.sin((t + ph) / 16 * 2 * math.pi), (.12 if q < .14 else (-.08 if q < .5 else 0))
+    q = ((t + ph) % 6) / 6                               # settling down
+    return 12 * math.sin(q * math.pi), 0, 0
+def squash(sp, k):
+    if abs(k) < .01: return sp
+    return sp.resize((round(sp.width * (1 + k)), round(sp.height * (1 - k))), Image.NEAREST)
 def cat24(t):                                # right: drops the needle
-    h = hop(t, *HOP_B, 120); dx = -60 * math.sin((t - HOP_B[0]) / (HOP_B[1] - HOP_B[0]) * math.pi) if HOP_B[0] <= t < HOP_B[1] else 0
-    if REVEAL <= t < DROP0: rc = anim(WIN, t, 3); h = abs(math.sin((t - REVEAL) / 5 * math.pi)) * 24 if REVEAL + 6 <= t < DROP0 - 4 else 0
-    elif SWITCH <= t < LIFT0: rc = anim([(4, 0), (4, 1), (4, 2), (4, 4)], t, 2)
+    up, sx, sq = groove(t, 2)
+    h = hop(t, *HOP_B, 140); dx = -70 * math.sin((t - HOP_B[0]) / (HOP_B[1] - HOP_B[0]) * math.pi) if HOP_B[0] <= t < HOP_B[1] else 0
+    if HOP_B[0] <= t < HOP_B[1]: up, sx, sq = 0, 0, (-.12 if t - HOP_B[0] < 5 else .12 if HOP_B[1] - t < 2 else 0)
+    if REVEAL <= t < DROP0: rc = anim(WIN, t, 2)
+    elif LIFT0 <= t < REVEAL: rc = anim([(5, c) for c in range(8)], t, 2)
+    elif SWITCH <= t < LIFT0: rc = anim([(4, 0), (4, 1), (4, 2), (4, 3), (4, 4)], t, 2)
+    elif ARM_ON[1] <= t < SWITCH: rc = anim([(6, c) for c in range(6)], t, 3)
     else: rc = anim(IDLE, t, 3)
-    return cell('24', *rc), 858 + dx, 1000 - h
+    return squash(cell('24', *rc), sq), 858 + dx + sx, 1000 - h - up
 def cat18(t):                                # left: kicks the switch
-    h = hop(t, *HOP_A, 110); dx = 70 * math.sin((t - HOP_A[0]) / (HOP_A[1] - HOP_A[0]) * math.pi) if HOP_A[0] <= t < HOP_A[1] else 0
-    if BANG[0] <= t < BANG[1]: rc = anim([(5, c) for c in range(8)], t, 2)
-    elif REVEAL <= t < DROP0: rc = anim(WIN, t, 3); h = abs(math.sin((t - REVEAL - 3) / 5 * math.pi)) * 24 if REVEAL + 8 <= t < DROP0 - 4 else 0
-    elif ARM_ON[1] <= t < BANG[0]: rc = anim([(6, c) for c in range(6)], t, 3)        # "?" at the slow music
+    up, sx, sq = groove(t, 0)
+    h = hop(t, *HOP_A, 130); dx = 80 * math.sin((t - HOP_A[0]) / (HOP_A[1] - HOP_A[0]) * math.pi) if HOP_A[0] <= t < HOP_A[1] else 0
+    if HOP_A[0] <= t < HOP_A[1]: up, sx, sq = 0, 0, (-.12 if t - HOP_A[0] < 5 else .12 if HOP_A[1] - t < 2 else 0)
+    if BANG[0] <= t < BANG[1]: rc = anim([(5, c) for c in range(8)], t, 2); up += 10 * abs(math.sin(t))
+    elif REVEAL <= t < DROP0: rc = anim(WIN, t, 2)
+    elif LIFT0 <= t < REVEAL: rc = anim([(5, c) for c in range(8)], t, 2)
+    elif SWITCH <= t < LIFT0: rc = anim([(4, 0), (4, 1), (4, 2), (4, 3), (4, 4)], t, 2)
+    elif ARM_ON[1] <= t < BANG[0]: rc = anim([(6, c) for c in range(6)], t, 3)
     else: rc = anim(IDLE, t, 3)
-    return cell('18', *rc), 168 + dx, 1000 - h
+    return squash(cell('18', *rc), sq), 168 + dx + sx, 1000 - h - up
 
 def render(t):
     fr = ROOM.copy()
