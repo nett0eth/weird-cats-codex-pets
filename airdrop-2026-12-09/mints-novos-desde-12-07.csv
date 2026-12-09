@@ -1,0 +1,8 @@
+tokens,qty,price_eth,day_utc,opensea_user,wallet,note
+327,1,0.006,2026-12-07,reza1200,0x418a87b7c37bdf8fb603651242013e6b0347031c,already in 12-07 list (last 0.006 mint)
+328-329,2,0.003,2026-12-07,JuggaDbo665,0x03071907327bbf04f6fec59f329bbeee34806718,
+330-335,6,0.003,2026-12-07,Russiafather,0xd4e457172ac60cd889c35b6ac8191ba9045560d1,
+336,1,0.003,2026-12-07,TEENSONACID,0xa0bc0dfd012d80d9daa0da0694b2511b475a2ea1,also GTD 0.006 minter
+337-341,5,0.003,2026-12-07,Zlaylowz_,0xc12e3657ce2ede7fae1d6f5a83b386f6a630fd18,also sweeper
+342,1,0.003,2026-12-07,RealBocky,0x51e17f97eadb777ff5114819303d1bbe8f9e23f4,also GTD 0.006 minter
+343,1,0.003,2026-12-08,KhunChanBit,0x4cb75146e98562c9d79b31649c6c739e4dcb7cd5,also GTD 0.006 minter (address read from item page)
