@@ -1,0 +1,30 @@
+const L = require('./lib.js'); const fs = require('fs');
+(async () => { const A = await L.open('http://localhost:8765/make/', 's5', { mx: 900, my: 620 });
+ const P = A.page; A.rec = false; await A.click('#connect', 2); await A.f(20); await P.evaluate(() => scrollTo(0, 306)); await A.f(4); A.rec = true;
+ const bg = (label) => `#gbgs button[title="${label}"]`;
+ await A.f(1);
+ await A.arrive('#gmoves [data-move=vibe]', 15);
+ await A.arrive('#gmoves [data-move=shake]', 30);
+ await A.arrive('#gmoves [data-move=zoom]', 45);
+ await A.arrive('#gmoves [data-move=hop]', 58, 6);
+ // backgrounds: strip scrolls horizontally, so bring each into view first
+ const pick = async (label, fr) => { await A.until(fr - 9); await P.evaluate((l) => document.querySelector(`#gbgs button[title="${l}"]`).scrollIntoView({ block: 'nearest', inline: 'center' }), label); await A.arrive(bg(label), fr, 7); };
+ await pick('Sunburst (animated)', 68);
+ await pick('Disco stage', 83);
+ await pick('This is fine', 98);
+ await pick('Pump (animated)', 113);
+ await A.arrive('#gpets button[data-i="1"]', 128);
+ await A.arrive('#gmoves [data-move=squad]', 143);
+ await pick('Synthwave (animated)', 158);
+ await A.arrive('#gmoves [data-move=vibe]', 170, 7);
+ await A.scroll(306 + 170, 8);
+ await A.click('#gt1', 6, 1); await P.evaluate(() => { const e = document.querySelector('#gt1'); e.value = ''; e.dispatchEvent(new Event('input')); const f = document.querySelector('#gt2'); f.value = ''; f.dispatchEvent(new Event('input')); });
+ await A.type('#gt1', 'not selling', 1); await A.f(2);
+ await A.type('#gt2', 'not even for 100x', 1); await A.f(3);
+ await A.scroll(306 + 330, 6);
+ const [x, y] = await A.center('#gdl'); await A.to(x, y, 8);
+ console.log('before download frame', A.n);
+ const dl = P.waitForEvent('download'); await P.mouse.down(); await A.f(1); await P.mouse.up();
+ for (let i = 0; i < 4; i++) { await A.f(1); await P.waitForTimeout(400); }
+ const d = await dl; await d.saveAs('/home/user/mk/cap/s5.gif'); console.log('gif saved', A.n);
+ await A.f(30); await A.close(); })();

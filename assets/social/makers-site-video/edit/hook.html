@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><style>
+html,body{margin:0;height:100%;overflow:hidden;background:#b3fa03}
+#c{position:absolute;left:71%;top:50%;width:860px;height:860px;transform:translate(-50%,-60%);background-repeat:no-repeat;background-size:900% 100%;image-rendering:pixelated}
+</style><div id="c" class="wc"></div><script>
+const q=new URLSearchParams(location.search), id=q.get('id')||45; const el=document.getElementById('c');
+document.body.style.background=q.get('bg')||'#b3fa03'; el.style.backgroundImage=`url(/reveal/strips/${id}.png)`;
+const hx=+(q.get('hx')||.5), hy=+(q.get('hy')||.35);
+const set=(f)=>{ if(el._f===f) return; el._f=f; el.style.backgroundPosition=`${f*12.5}% 0%`; }; set(0);
+addEventListener('pointermove',e=>{ const r=el.getBoundingClientRect(); const cx=r.left+r.width*hx, cy=r.top+r.height*hy, dx=e.clientX-cx, dy=e.clientY-cy;
+  if(Math.hypot(dx,dy)<Math.max(30,r.width*.09)){ set(0); return; }
+  const a=(Math.atan2(dx,-dy)*180/Math.PI+360)%360; if(el._f>0){ const c=(el._f-1)*45; if(Math.abs(((a-c+540)%360)-180)<30) return; } set(1+Math.round(a/45)%8); });
+</script>
