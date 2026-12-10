@@ -1,10 +1,11 @@
-import math, numpy as np
+import math, sys, numpy as np
 from PIL import Image, ImageFilter
 from PIL import ImageDraw
 W='/home/user/w89/'
 K=5; T=200; M=T*K
-BG=(0xB3,0xFB,0xE5)
-strip=Image.open(W+'strips_89.png').convert('RGBA')
+TOK=sys.argv[1]; BGH=sys.argv[2]
+BG=tuple(int(BGH[i:i+2],16) for i in (0,2,4))
+strip=Image.open(W+'strips_'+TOK+'.png').convert('RGBA')
 frames=[strip.crop((i*T,0,i*T+T,T)).resize((M,M),Image.NEAREST) for i in range(9)]
 HX,HY=0.4994*M,0.5687*M
 # logo: fill face black, dark outline
@@ -74,6 +75,6 @@ for i in range(N):
 out=out+[out[-1]]*8
 pal=out[len(out)//2].quantize(colors=64,method=Image.MEDIANCUT)
 q=[f.quantize(palette=pal,dither=Image.NONE) for f in out]
-q[0].save('/home/user/w89/weirdcat-89-lookback.gif',save_all=True,append_images=q[1:],duration=int(1000/FPS),loop=0,optimize=True,disposal=1)
-out[40].save('/home/user/w89/f40.png'); out[100].save('/home/user/w89/f100.png')
+q[0].save('/home/user/w89/weirdcat-'+TOK+'-lookback.gif',save_all=True,append_images=q[1:],duration=int(1000/FPS),loop=0,optimize=True,disposal=1)
+out[40].save('/home/user/w89/'+TOK+'f40.png'); out[100].save('/home/user/w89/'+TOK+'f100.png')
 print('ok')
