@@ -12,7 +12,7 @@ O corredor de portas e o resto da home ficam iguais.
 4. Backup do index.html do servidor como `index.bak-reveal-home.html`.
 5. Subir para public_html/: `index.html`, `reveal-home.css`, `reveal-home.js`, `assets/reveal-home/wall.webp`.
    Não usar hosting_deploy (substitui o site inteiro). Sem hPanel: ver memória hostinger-upload-without-hpanel.
-6. Conferir no celular e no PC: parede gira as cabeças, Find your cat (ex. 650) mostra o gato e os traits,
+6. Conferir no celular e no PC: parede gira as cabeças, Find your cat (ex. 300) mostra o gato e os traits,
    botão Mint no menu, nenhum "2,022" ou contagem.
 
 O que a página usa do servidor: `/reveal/metadata/N` e `/reveal/html/N.html` (já no ar).

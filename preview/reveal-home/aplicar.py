@@ -7,7 +7,7 @@
 import pathlib, re, shutil, sys
 H = pathlib.Path(__file__).parent
 LIVE, OUT = H / 'live', H / 'stage' / 'public_html'
-VER = 'rv1210b'
+VER = 'rv1210c'
 OS = 'https://opensea.io/collection/weirdcats-nft/overview'
 MAKERS = '--makers' in sys.argv
 
