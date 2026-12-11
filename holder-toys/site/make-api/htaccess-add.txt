@@ -1,0 +1,3 @@
+# holder toys: /make/api/rig/<id>/<file> -> makers.php (Plush page engine loads <rig>/meta.json)
+RewriteEngine On
+RewriteRule ^rig/([0-9]+)/(meta\.json|base\.webp)$ makers.php?a=h&k=rig&id=$1&f=$2 [L,QSA]
