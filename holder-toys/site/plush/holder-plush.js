@@ -25,6 +25,7 @@
   #holderDlg .h-cat[aria-pressed="true"]{border-color:#64ff00}
   #holderDlg .h-row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
   #holderDlg .h-row a,#holderDlg .h-row button,#holderDlg .h-go{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;background:#fff;color:#000;text-decoration:none;font:inherit;font-weight:700;border:0;cursor:pointer}
+  #holderDlg [hidden]{display:none !important}
   #holderDlg .h-msg.bad{color:#ff8b8b}#holderDlg .h-msg.ok{color:#a6ff2e}
   #holderDlg code{background:#000;padding:2px 6px;overflow-wrap:anywhere}
   .pick.is-nft .nm::after{content:" ★";color:#ffe900}`;
@@ -45,6 +46,7 @@
       <div id="hPick" hidden><p class="m-lead"><b id="hName"></b></p>
         <div class="h-row"><button type="button" id="hPlushify">put it in the machine</button>
           <a id="hPng" download>plush image (PNG)</a><a id="hPlushPet" download>plush pet (.zip)</a><a id="hPet" download>pixel Codex Pet (.zip)</a></div>
+        <p class="m-lead h-msg ok" id="hSewing" hidden>This plush is still being sewn. Come back later today. The pixel Codex Pet is ready now.</p>
         <p class="m-lead">Install a pet: unzip it into <code id="hPath">~/.codex/pets/</code> (Windows <code>%USERPROFILE%\\.codex\\pets\\</code>), then Codex → Settings → Pets → Refresh.</p></div></div>
   </div></div></div>`;
   document.body.append(dlg);
@@ -57,12 +59,15 @@
     return j;
   };
 
-  let mine = [], picked = null, added = false;
+  let mine = [], picked = null, added = false, plushReady = new Set();
+  // plushes are still being sewn for some cats: a cat joins the machine only once its rig exists
+  const checkReady = (ids) => Promise.all(ids.map((id) => fetch(`${DEMO ? '' : '/plush/'}${files(id).rig}/meta.json`, { credentials: 'same-origin' })
+    .then((r) => r.ok && plushReady.add(id), () => {})));
   const catOf = (id) => cats.find((c) => c.nft === id);
   function addToRoster(ids) {                       // holder tiles go first in the roster, marked with a star
     if (added) return; added = true;
     const grid = $('grid');
-    const fresh = ids.map((id) => { const f = files(id); return { key: `nft${id}`, name: `#${id}`, strip: f.strip, dots: f.rig, nft: id }; });
+    const fresh = ids.filter((id) => plushReady.has(id)).map((id) => { const f = files(id); return { key: `nft${id}`, name: `#${id}`, strip: f.strip, dots: f.rig, nft: id }; });
     cats.unshift(...fresh);
     $('total').textContent = String(cats.length).padStart(2, '0');
     fresh.slice().reverse().forEach((c) => {
@@ -78,12 +83,15 @@
       picks.unshift({ cat: c, canvas: cv, frame: NEUTRAL });
       tiles.unshift(b); grid.prepend(b);
     });
+    // more roster rows change the page layout: let the page re-place the plush world (it listens to resize)
+    requestAnimationFrame(() => dispatchEvent(new Event('resize')));
   }
-  function showCats(address, ids) {
+  async function showCats(address, ids) {
+    await checkReady(ids);
     mine = ids; addToRoster(ids);
     g('hGate').hidden = true; g('hCats').hidden = false;
-    g('hWho').textContent = `${address ? short(address) : 'Preview wallet'} · ${ids.length} Weird Cat${ids.length === 1 ? '' : 's'}. They are in the roster now, marked with a star.`;
-    g('hGrid').innerHTML = ids.map((id) => `<button type="button" class="h-cat" data-id="${id}" aria-pressed="false"><img alt="" loading="lazy" src="${files(id).plush}"><span>#${id}</span></button>`).join('');
+    g('hWho').textContent = `${address ? short(address) : 'Preview wallet'} · ${ids.length} Weird Cat${ids.length === 1 ? '' : 's'}. ${plushReady.size ? 'Plushes are in the roster now, marked with a star.' : ''}`;
+    g('hGrid').innerHTML = ids.map((id) => `<button type="button" class="h-cat" data-id="${id}" aria-pressed="false"><img alt="" loading="lazy" src="${plushReady.has(id) ? files(id).plush : files(id).art}"><span>#${id}</span></button>`).join('');
     if (ids.length) pickCat(ids[0]);
   }
   function pickCat(id) {
@@ -94,6 +102,10 @@
     g('hPlushPet').href = f.plushpet; g('hPlushPet').download = `weird-cats-plush-nft-${id}.zip`;
     g('hPet').href = f.pet; g('hPet').download = `weird-cats-nft-${id}.zip`;
     g('hPath').textContent = `~/.codex/pets/weird-cats-plush-nft-${id}/`;
+    const ok = plushReady.has(id);
+    for (const k of ['hPlushify', 'hPng', 'hPlushPet']) g(k).hidden = !ok;
+    g('hSewing').hidden = ok;
+    if (!ok) g('hPath').textContent = `~/.codex/pets/weird-cats-nft-${id}/`;
   }
   g('hGrid').addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (b) pickCat(+b.dataset.id); });
   g('hPlushify').addEventListener('click', () => {

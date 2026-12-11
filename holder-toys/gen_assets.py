@@ -117,6 +117,16 @@ def plush_atlas(head):
         put(9 + d // 8, d % 8, plush_frame(head, dx=dx, dy=dy, rot=-4 * math.sin(a), sx=1 - .04 * abs(math.sin(a))))
     return A
 
+def rig_base(head):
+    """Frame the felt head like the original Plush Pets rigs (627 canvas, collar on y=611, centred, ~590 tall)
+    so the machine shows it at the same size and height as Lucky and friends."""
+    im = head.convert('RGBA'); im = im.crop(im.getbbox())
+    k = min(560 / im.width, 600 / im.height)
+    im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+    c = Image.new('RGBA', (627, 627), (0, 0, 0, 0))
+    c.alpha_composite(im, (round(313.5 - im.width / 2), 611 - im.height))
+    return c
+
 def main():
     strips, plushes, out = map(Path, sys.argv[1:4])
     ids = [int(a) for a in sys.argv[4:]] or list(range(1, 1012))
@@ -132,7 +142,7 @@ def main():
             head = square(Image.open(p))
             head.resize((1024, 1024), Image.LANCZOS).save(out / 'plush' / f'{i}.png', optimize=True)
             rd = out / 'rig' / str(i); rd.mkdir(exist_ok=True)
-            head.resize((627, 627), Image.LANCZOS).save(rd / 'base.webp', quality=90, method=6)
+            rig_base(head).save(rd / 'base.webp', quality=94, method=6)
             (rd / 'meta.json').write_text(json.dumps({"name": f"#{i}", "layers": [
                 {"id": "base", "role": "base", "file": "base.webp", "origin": [50, 62]}],
                 "anchors": {"top": -23, "right": 23}}))

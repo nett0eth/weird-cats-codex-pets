@@ -84,19 +84,46 @@ def load_frames(strip_path):
         out.append(Image.fromarray(a))
     return out
 
+def half(frames):
+    """NFT strips are 1 px = 1 art px, but the art is mostly drawn in 2x2 blocks (the token's 8-px cells).
+    Fold to that 2x grid (best phase, tie -> darker) so the pet gets the same chunky pixel size as the
+    original District pets instead of fine detail that turns to mush when the map draws it small."""
+    arrs = [np.array(f) for f in frames]
+    best = None
+    for py in (0, 1):
+        for px in (0, 1):
+            miss = 0
+            for a in arrs[:1]:
+                b = a[py:py + (a.shape[0] - py) // 2 * 2, px:px + (a.shape[1] - px) // 2 * 2]
+                q = b.reshape(b.shape[0] // 2, 2, b.shape[1] // 2, 2, 4)
+                miss += int((q != q[:, :1, :, :1]).any(-1).sum())
+            if best is None or miss < best[0]: best = (miss, py, px)
+    _, py, px = best
+    out = []
+    for a in arrs:
+        b = a[py:py + (a.shape[0] - py) // 2 * 2, px:px + (a.shape[1] - px) // 2 * 2]
+        H, W = b.shape[0] // 2, b.shape[1] // 2
+        q = b.reshape(H, 2, W, 2, 4).transpose(0, 2, 1, 3, 4).reshape(H, W, 4, 4)
+        res = np.zeros((H, W, 4), np.uint8)
+        for y in range(H):
+            for x in range(W):
+                px4 = [tuple(int(t) for t in v) for v in q[y, x] if v[3] > 0]
+                if len(px4) < 2: continue
+                cnt = {}
+                for v in px4: cnt[v] = cnt.get(v, 0) + 1
+                res[y, x] = max(cnt, key=lambda v: (cnt[v], -sum(v[:3])))
+        out.append(Image.fromarray(res))
+    return out
+
 def prep(frames):
+    frames = half(frames) if frames[0].width <= 260 else frames
     boxes = [f.getbbox() for f in frames]
     x0 = min(b[0] for b in boxes); y0 = min(b[1] for b in boxes)
     x1 = max(b[2] for b in boxes); y1 = max(b[3] for b in boxes)
     w, h = x1 - x0, y1 - y0
     s = min(180 / w, 200 / h)
-    fw = frames[0].width
-    native = 200 / fw                    # strips are on a 200-px lattice
-    # snap to a multiple of the lattice so pixels stay even when possible
-    lat = s / native
-    if abs(lat - round(lat * 2) / 2) < 0.08:  # close to a clean step: snap
-        lat = round(lat * 2) / 2
-    s = lat * native
+    if frames[0].width <= 130:            # folded NFT strip: whole-number scale keeps every pixel square
+        s = int(s) if s >= 2 else s        # very tall hats: keep the size, accept uneven rows
     out = []
     for f in frames:
         c = f.crop((x0, y0, x1, y1))

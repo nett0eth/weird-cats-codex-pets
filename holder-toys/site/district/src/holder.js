@@ -109,6 +109,8 @@ async function walkAs(id) {
   }
   panel.hidden = true;
   D.playAs(cat);
+  // the cat you were walks back to its home, which is often right where you stand: take one step aside
+  setTimeout(() => { const ex = D.explorer; if (ex.cat === cat) { ex.x += 44; ex.y += 10; } }, 650);
 }
 $('holder-walk').addEventListener('click', () => picked && walkAs(picked).catch(() => msg('Could not load your cat. Try again.', 'bad')));
 
