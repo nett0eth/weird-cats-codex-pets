@@ -341,7 +341,7 @@ def outro(f):
     l = cv2.resize(LOGO, (int(1150 * (1.25 - .25 * u)), int(1150 * (1.25 - .25 * u) * LOGO.shape[0] / LOGO.shape[1])), interpolation=cv2.INTER_AREA)
     paste(img, l, W / 2, 470, 1, u)
     slam(img, f, T(29.0), 10 ** 6, 'WEIRDCATS.XYZ', W / 2, 820, 96, WHITE, fade=1)
-    slam(img, f, T(29.5), 10 ** 6, 'CODEX PETS FOR HOLDERS. SOON.', W / 2, 935, 56, YEL, fade=1)
+    slam(img, f, T(29.5), 10 ** 6, 'LIVE NOW FOR HOLDERS.', W / 2, 935, 56, YEL, fade=1)
     flash(img, f, T(28.5), 4, .7)
     if t > 31.3: a = min(1, (t - 31.3) / .7) * 0; img *= (1 - a)
     return img
