@@ -208,7 +208,7 @@ def draw_window(img, t, dx=0, dy=0):
     paste(img, lay, cx + dx, cy + dy)
 
 FLOORY = 1000
-PET_X = 1590; PS = 3.4
+PET_X = 1590; PS = 2.9
 
 # ---------------- frames ----------------
 def hook(f):
@@ -474,7 +474,7 @@ def cur_on(img, pos, view):
 GRAD = np.clip((np.arange(H) - 700) / 380, 0, 1)[:, None, None].astype(np.float32) ** 1.4 * .78
 def shade(img): img *= (1 - GRAD)
 def holder(f):
-    t = f / FPS; ms = 1000 + (t - 21.0) * 1000          # cap 1.0 s -> 4.6 s
+    t = f / FPS; ms = 1900 + (t - 21.0) * 1000          # cap 1.0 s -> 4.6 s
     src = capframe('district', ms)
     u = ease((t - 21.0) / .6); z = 1 + .75 * u
     img, view = camview(src, 960, 540 - 110 * u, z, 1920)
@@ -485,7 +485,7 @@ def holder(f):
     wm(img)
     return img
 def district(f):
-    t = f / FPS; ms = 5600 + (t - 26.6) * 1000
+    t = f / FPS; ms = 6500 + (t - 26.6) * 1000
     src = capframe('district', ms)
     u = ease((t - 26.6) / 1.2); z = 1.7 + .6 * u
     img, view = camview(src, 850, 500, z, 1920)
