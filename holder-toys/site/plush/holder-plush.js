@@ -68,9 +68,10 @@
     if (added) return; added = true;
     const grid = $('grid');
     const fresh = ids.filter((id) => plushReady.has(id)).map((id) => { const f = files(id); return { key: `nft${id}`, name: `#${id}`, strip: f.strip, dots: f.rig, nft: id }; });
-    cats.unshift(...fresh);
-    $('total').textContent = String(cats.length).padStart(2, '0');
-    fresh.slice().reverse().forEach((c) => {
+    // holder cats join the page's lists at the end but their tiles stay hidden: the roster keeps its 25 tiles,
+    // so the page layout (and the size of the plush world window) stays exactly like the public page
+    cats.push(...fresh);
+    fresh.forEach((c) => {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'pick is-nft'; b.dataset.key = c.key;
       b.style.setProperty('--tint', TINTS[c.nft % TINTS.length]);
       b.setAttribute('aria-label', `Weird Cat ${c.name}, your cat`);
@@ -80,17 +81,16 @@
       loadStrip(c).then((im) => drawPortrait(cv.getContext('2d'), im, NEUTRAL));
       b.onclick = () => commit(c);
       b.addEventListener('pointerenter', () => { glitch(cv); previewCat(c); });
-      picks.unshift({ cat: c, canvas: cv, frame: NEUTRAL });
-      tiles.unshift(b); grid.prepend(b);
+      b.hidden = true; b.style.display = 'none';
+      picks.push({ cat: c, canvas: cv, frame: NEUTRAL });
+      tiles.push(b); grid.append(b);
     });
-    // more roster rows change the page layout: let the page re-place the plush world (it listens to resize)
-    requestAnimationFrame(() => dispatchEvent(new Event('resize')));
   }
   async function showCats(address, ids) {
     await checkReady(ids);
     mine = ids; addToRoster(ids);
     g('hGate').hidden = true; g('hCats').hidden = false;
-    g('hWho').textContent = `${address ? short(address) : 'Preview wallet'} · ${ids.length} Weird Cat${ids.length === 1 ? '' : 's'}. ${plushReady.size ? 'Plushes are in the roster now, marked with a star.' : ''}`;
+    g('hWho').textContent = `${address ? short(address) : 'Preview wallet'} · ${ids.length} Weird Cat${ids.length === 1 ? '' : 's'}. ${plushReady.size ? 'Pick one and put it in the machine.' : ''}`;
     g('hGrid').innerHTML = ids.map((id) => `<button type="button" class="h-cat" data-id="${id}" aria-pressed="false"><img alt="" loading="lazy" src="${plushReady.has(id) ? files(id).plush : files(id).art}"><span>#${id}</span></button>`).join('');
     if (ids.length) pickCat(ids[0]);
   }

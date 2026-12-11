@@ -122,8 +122,8 @@ def prep(frames):
     x1 = max(b[2] for b in boxes); y1 = max(b[3] for b in boxes)
     w, h = x1 - x0, y1 - y0
     s = min(180 / w, 200 / h)
-    if frames[0].width <= 130:            # folded NFT strip: whole-number scale keeps every pixel square
-        s = int(s) if s >= 2 else s        # very tall hats: keep the size, accept uneven rows
+    if frames[0].width <= 130:            # folded NFT strip: match the original pets' size (~170 px tall, up to ~185 wide)
+        s = min(185 / w, 192 / h)
     out = []
     for f in frames:
         c = f.crop((x0, y0, x1, y1))
