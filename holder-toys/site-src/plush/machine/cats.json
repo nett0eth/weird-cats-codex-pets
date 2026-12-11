@@ -1,0 +1,152 @@
+[
+ {
+  "key": "01",
+  "name": "Violet",
+  "strip": "pixel/01.webp",
+  "dots": "violet"
+ },
+ {
+  "key": "02",
+  "name": "Stereo",
+  "strip": "pixel/02.webp",
+  "dots": "stereo"
+ },
+ {
+  "key": "03",
+  "name": "Hypno",
+  "strip": "pixel/03.webp",
+  "dots": "hypno"
+ },
+ {
+  "key": "04",
+  "name": "Smoke",
+  "strip": "pixel/04.webp",
+  "dots": "smoke"
+ },
+ {
+  "key": "05",
+  "name": "Tux",
+  "strip": "pixel/05.webp",
+  "dots": "tux"
+ },
+ {
+  "key": "06",
+  "name": "Rusty",
+  "strip": "pixel/06.webp",
+  "dots": "rusty"
+ },
+ {
+  "key": "07",
+  "name": "Lucky",
+  "strip": "pixel/07.webp",
+  "dots": "lucky"
+ },
+ {
+  "key": "08",
+  "name": "Spectrum",
+  "strip": "pixel/08.webp",
+  "dots": "spectrum"
+ },
+ {
+  "key": "09",
+  "name": "Glitch",
+  "strip": "pixel/09.webp",
+  "dots": "glitch"
+ },
+ {
+  "key": "10",
+  "name": "Beanie",
+  "strip": "pixel/10.webp",
+  "dots": "beanie"
+ },
+ {
+  "key": "11",
+  "name": "Ember",
+  "strip": "pixel/11.webp",
+  "dots": "ember"
+ },
+ {
+  "key": "13",
+  "name": "Mocha",
+  "strip": "pixel/13.webp",
+  "dots": "mocha"
+ },
+ {
+  "key": "15",
+  "name": "Flip",
+  "strip": "pixel/15.webp",
+  "dots": "flip"
+ },
+ {
+  "key": "17",
+  "name": "Nova",
+  "strip": "pixel/17.webp",
+  "dots": "nova"
+ },
+ {
+  "key": "18",
+  "name": "Weirdo",
+  "strip": "pixel/18.webp",
+  "dots": "weirdo"
+ },
+ {
+  "key": "19",
+  "name": "Drip",
+  "strip": "pixel/19.webp",
+  "dots": "drip"
+ },
+ {
+  "key": "20",
+  "name": "Ash",
+  "strip": "pixel/20.webp",
+  "dots": "ash"
+ },
+ {
+  "key": "21",
+  "name": "Patch",
+  "strip": "pixel/21.webp",
+  "dots": "patch"
+ },
+ {
+  "key": "22",
+  "name": "Mellow",
+  "strip": "pixel/22.webp",
+  "dots": "mellow"
+ },
+ {
+  "key": "23",
+  "name": "Orbit",
+  "strip": "pixel/23.webp",
+  "dots": "orbit"
+ },
+ {
+  "key": "24",
+  "name": "Slime",
+  "strip": "pixel/24.webp",
+  "dots": "slime"
+ },
+ {
+  "key": "25",
+  "name": "Phantom",
+  "strip": "pixel/25.webp",
+  "dots": "phantom"
+ },
+ {
+  "key": "26",
+  "name": "Wink",
+  "strip": "pixel/26.webp",
+  "dots": "wink"
+ },
+ {
+  "key": "frog-hat",
+  "name": "Frog Hat",
+  "strip": "pixel/frog-hat.webp",
+  "dots": "frog-hat"
+ },
+ {
+  "key": "rainbow",
+  "name": "Prism",
+  "strip": "pixel/rainbow.webp",
+  "dots": "prism"
+ }
+]

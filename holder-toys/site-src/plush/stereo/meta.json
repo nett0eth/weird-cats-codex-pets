@@ -1,0 +1,28 @@
+{
+  "name": "Stereo",
+  "layers": [
+    {
+      "id": "base",
+      "role": "base",
+      "file": "base.webp",
+      "origin": [
+        50,
+        62
+      ]
+    },
+    {
+      "id": "glasses",
+      "role": "glasses",
+      "file": "glasses.webp",
+      "of": null,
+      "origin": [
+        49.3,
+        57.94
+      ]
+    }
+  ],
+  "anchors": {
+    "top": -21.93,
+    "right": 24.52
+  }
+}

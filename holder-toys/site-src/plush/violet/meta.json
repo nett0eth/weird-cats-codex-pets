@@ -1,0 +1,59 @@
+{
+  "name": "Violet",
+  "layers": [
+    {
+      "id": "base",
+      "role": "base",
+      "file": "base.webp",
+      "origin": [
+        50,
+        62
+      ]
+    },
+    {
+      "id": "eyeL",
+      "role": "eye",
+      "file": "eyeL.webp",
+      "of": null,
+      "origin": [
+        32.02,
+        54.86
+      ]
+    },
+    {
+      "id": "pupilL",
+      "role": "pupil",
+      "file": "pupilL.webp",
+      "of": "eyeL",
+      "origin": [
+        31.8,
+        54.84
+      ]
+    },
+    {
+      "id": "eyeR",
+      "role": "eye",
+      "file": "eyeR.webp",
+      "of": null,
+      "origin": [
+        69.1,
+        55.36
+      ]
+    },
+    {
+      "id": "drool",
+      "role": "dangle",
+      "file": "drool.webp",
+      "of": null,
+      "origin": [
+        50.04,
+        65.87
+      ],
+      "length": 8.13
+    }
+  ],
+  "anchors": {
+    "top": -22.15,
+    "right": 24.65
+  }
+}

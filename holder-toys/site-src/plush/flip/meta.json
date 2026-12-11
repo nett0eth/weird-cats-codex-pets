@@ -1,0 +1,48 @@
+{
+  "name": "Flip",
+  "layers": [
+    {
+      "id": "base",
+      "role": "base",
+      "file": "base.webp",
+      "origin": [
+        50,
+        62
+      ]
+    },
+    {
+      "id": "hat",
+      "role": "hat",
+      "file": "hat.webp",
+      "of": null,
+      "origin": [
+        40.84,
+        54.78
+      ]
+    },
+    {
+      "id": "eyeL",
+      "role": "eye",
+      "file": "eyeL.webp",
+      "of": null,
+      "origin": [
+        35.17,
+        59.51
+      ]
+    },
+    {
+      "id": "eyeR",
+      "role": "eye",
+      "file": "eyeR.webp",
+      "of": null,
+      "origin": [
+        70.91,
+        60.04
+      ]
+    }
+  ],
+  "anchors": {
+    "top": -22.19,
+    "right": 24.83
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "name": "Rusty",
+  "layers": [
+    {
+      "id": "base",
+      "role": "base",
+      "file": "base.webp",
+      "origin": [
+        50,
+        62
+      ]
+    },
+    {
+      "id": "hat",
+      "role": "hat",
+      "file": "hat.webp",
+      "of": null,
+      "origin": [
+        50.66,
+        56.3
+      ]
+    },
+    {
+      "id": "eyeL",
+      "role": "eye",
+      "file": "eyeL.webp",
+      "of": null,
+      "origin": [
+        32.91,
+        66.31
+      ]
+    },
+    {
+      "id": "eyeR",
+      "role": "eye",
+      "file": "eyeR.webp",
+      "of": null,
+      "origin": [
+        67.43,
+        64.03
+      ]
+    },
+    {
+      "id": "pupilR",
+      "role": "pupil",
+      "file": "pupilR.webp",
+      "of": "eyeR",
+      "origin": [
+        67.65,
+        64.3
+      ]
+    }
+  ],
+  "anchors": {
+    "top": -24.03,
+    "right": 24.29
+  }
+}

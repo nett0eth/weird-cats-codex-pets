@@ -1,0 +1,40 @@
+{
+  "name": "Phantom",
+  "layers": [
+    {
+      "id": "base",
+      "role": "base",
+      "file": "base.webp",
+      "origin": [
+        50,
+        62
+      ]
+    },
+    {
+      "id": "eyeL",
+      "role": "eye",
+      "file": "eyeL.webp",
+      "of": null,
+      "origin": [
+        31.45,
+        61.16
+      ],
+      "noblink": true
+    },
+    {
+      "id": "eyeR",
+      "role": "eye",
+      "file": "eyeR.webp",
+      "of": null,
+      "origin": [
+        68.4,
+        61.15
+      ],
+      "noblink": true
+    }
+  ],
+  "anchors": {
+    "top": -21.3,
+    "right": 23.8
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "name": "Spectrum",
+  "layers": [
+    {
+      "id": "base",
+      "role": "base",
+      "file": "base.webp",
+      "origin": [
+        50,
+        62
+      ]
+    },
+    {
+      "id": "eyeL",
+      "role": "eye",
+      "file": "eyeL.webp",
+      "of": null,
+      "origin": [
+        30.07,
+        56.81
+      ]
+    },
+    {
+      "id": "pupilL",
+      "role": "pupil",
+      "file": "pupilL.webp",
+      "of": "eyeL",
+      "origin": [
+        29.8,
+        56.99
+      ]
+    },
+    {
+      "id": "eyeR",
+      "role": "eye",
+      "file": "eyeR.webp",
+      "of": null,
+      "origin": [
+        69.77,
+        56.81
+      ]
+    },
+    {
+      "id": "pupilR",
+      "role": "pupil",
+      "file": "pupilR.webp",
+      "of": "eyeR",
+      "origin": [
+        69.62,
+        57.04
+      ]
+    },
+    {
+      "id": "rainbow",
+      "role": "dangle",
+      "file": "rainbow.webp",
+      "of": null,
+      "origin": [
+        50.03,
+        67.78
+      ],
+      "length": 13.89
+    }
+  ],
+  "anchors": {
+    "top": -22.37,
+    "right": 25.59
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "name": "Hypno",
+  "layers": [
+    {
+      "id": "base",
+      "role": "base",
+      "file": "base.webp",
+      "origin": [
+        50,
+        62
+      ]
+    },
+    {
+      "id": "eyeL",
+      "role": "eye",
+      "file": "eyeL.webp",
+      "of": null,
+      "origin": [
+        30.2,
+        59.23
+      ]
+    },
+    {
+      "id": "pupilL",
+      "role": "pupil",
+      "file": "pupilL.webp",
+      "of": "eyeL",
+      "origin": [
+        30.16,
+        59.89
+      ]
+    },
+    {
+      "id": "eyeR",
+      "role": "eye",
+      "file": "eyeR.webp",
+      "of": null,
+      "origin": [
+        69.42,
+        61.91
+      ]
+    }
+  ],
+  "anchors": {
+    "top": -22.19,
+    "right": 25.32
+  }
+}

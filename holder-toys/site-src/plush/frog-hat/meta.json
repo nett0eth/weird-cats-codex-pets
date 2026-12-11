@@ -1,0 +1,68 @@
+{
+  "name": "Frog Hat",
+  "layers": [
+    {
+      "id": "base",
+      "role": "base",
+      "file": "base.webp",
+      "origin": [
+        50,
+        62
+      ]
+    },
+    {
+      "id": "hat",
+      "role": "hat",
+      "file": "hat.webp",
+      "of": null,
+      "origin": [
+        49.91,
+        51.36
+      ]
+    },
+    {
+      "id": "eyeL",
+      "role": "eye",
+      "file": "eyeL.webp",
+      "of": null,
+      "origin": [
+        30.72,
+        59.01
+      ]
+    },
+    {
+      "id": "pupilL",
+      "role": "pupil",
+      "file": "pupilL.webp",
+      "of": "eyeL",
+      "origin": [
+        31.69,
+        59.74
+      ]
+    },
+    {
+      "id": "eyeR",
+      "role": "eye",
+      "file": "eyeR.webp",
+      "of": null,
+      "origin": [
+        69.39,
+        59.0
+      ]
+    },
+    {
+      "id": "pupilR",
+      "role": "pupil",
+      "file": "pupilR.webp",
+      "of": "eyeR",
+      "origin": [
+        68.38,
+        59.7
+      ]
+    }
+  ],
+  "anchors": {
+    "top": -24.25,
+    "right": 23.31
+  }
+}

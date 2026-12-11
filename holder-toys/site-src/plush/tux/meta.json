@@ -1,0 +1,48 @@
+{
+  "name": "Tux",
+  "layers": [
+    {
+      "id": "base",
+      "role": "base",
+      "file": "base.webp",
+      "origin": [
+        50,
+        62
+      ]
+    },
+    {
+      "id": "eyeL",
+      "role": "eye",
+      "file": "eyeL.webp",
+      "of": null,
+      "origin": [
+        29.05,
+        63.28
+      ]
+    },
+    {
+      "id": "eyeR",
+      "role": "eye",
+      "file": "eyeR.webp",
+      "of": null,
+      "origin": [
+        70.67,
+        58.32
+      ]
+    },
+    {
+      "id": "pupilR",
+      "role": "pupil",
+      "file": "pupilR.webp",
+      "of": "eyeR",
+      "origin": [
+        70.64,
+        58.21
+      ]
+    }
+  ],
+  "anchors": {
+    "top": -21.26,
+    "right": 24.2
+  }
+}

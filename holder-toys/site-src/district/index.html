@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#05070d" />
+    <title>Weird Cats District</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Silkscreen&family=VT323&display=swap" />
+    <link rel="stylesheet" href="styles.css?v=3" />
+  </head>
+  <body data-mode="follow">
+    <canvas id="world" aria-label="Weird Cats District: explorable map with 25 Codex Pets"></canvas>
+    <div class="loading" id="loading" role="status" aria-live="polite">
+      <p class="loading-title">WEIRD CATS <span>DISTRICT</span></p>
+      <div class="loading-bar" aria-hidden="true"><i id="loading-fill"></i></div>
+      <p class="loading-text" id="loading-text">Loading the map…</p>
+    </div>
+
+    <header class="brand pixel-panel">
+      <p class="eyebrow">CODEX PETS · WORLD 01</p>
+      <h1><a class="home-link" href="../" title="Back to weirdcats.xyz" aria-label="Weird Cats District — back to weirdcats.xyz"><svg viewBox="0 0 8 8" aria-hidden="true" shape-rendering="crispEdges"><path d="M3 0h2v1h1v1h1v1h1v1h-1v4h-2v-2h-2v2h-2v-4h-1v-1h1v-1h1v-1h1Z"/></svg>WEIRD CATS <span>DISTRICT</span></a></h1>
+      <p class="mission-objective" id="mission-objective">MISSION · FIND ALL 25 CATS</p>
+      <a class="return-home" href="../"><span aria-hidden="true">◂</span> Return home</a>
+    </header>
+
+    <div class="hud pixel-panel" aria-label="Controls">
+      <span class="you" title="The cat you are playing as">▸ <b id="you-name"></b></span>
+      <span class="progress" title="Cats found"><b id="progress">0/25</b><span> found</span></span>
+      <button type="button" id="overview" aria-pressed="false">Map</button>
+      <button type="button" id="open-collection">Collection</button>
+      <button type="button" id="open-install">Install</button>
+      <button type="button" id="music" class="music-toggle" aria-pressed="false" aria-label="Turn sound off"><svg viewBox="0 0 9 8" aria-hidden="true" shape-rendering="crispEdges"><path d="M0 3h2v2h-2ZM2 2h1v4h-1ZM3 1h1v6h-1Z"/><path class="sound-on" d="M5 3h1v2h-1ZM6 1h1v1h-1ZM6 6h1v1h-1ZM7 2h1v4h-1Z"/><path class="sound-off" d="M5 2h1v1h-1ZM7 2h1v1h-1ZM6 3h1v2h-1ZM5 5h1v1h-1ZM7 5h1v1h-1Z"/></svg></button>
+    </div>
+
+    <nav class="district-nav pixel-panel" id="district-nav" aria-label="Travel to a district"></nav>
+
+    <p class="hint">Click to walk · WASD/arrows · Shift runs · E talks · M map</p>
+
+    <div class="tag" id="tag" hidden><span class="name"></span><span class="hint"></span></div>
+
+    <div class="district-banner" id="district-banner" aria-live="polite">
+      <span class="num"></span><span class="name"></span><span class="sub"></span>
+    </div>
+
+    <aside class="card pixel-panel neon" id="card" hidden aria-labelledby="card-name">
+      <button class="close" id="close-card" type="button" aria-label="Close">×</button>
+      <div class="card-art"><span class="sprite" id="card-sprite" aria-hidden="true"></span></div>
+      <div class="card-body">
+        <p class="eyebrow" id="card-kicker"></p>
+        <h2 id="card-name"></h2>
+        <p id="card-copy"></p>
+        <div class="states" id="card-states" role="group" aria-label="Preview state">
+          <button type="button" data-state="idle">Idle</button>
+          <button type="button" data-state="working">Working</button>
+          <button type="button" data-state="waiting">Waiting</button>
+          <button type="button" data-state="ready">Ready</button>
+        </div>
+        <div class="install">
+          <span class="install-label">CODEX COMMAND</span>
+          <code id="command"></code>
+          <button type="button" id="copy">Copy command</button>
+          <button type="button" class="setup-link" data-open-install>Needs the Weird Cats plugin · set it up</button>
+        </div>
+        <button type="button" class="play-as" id="play-as">Play as <span></span></button>
+      </div>
+    </aside>
+
+    <section class="collection pixel-panel neon" id="collection" hidden aria-labelledby="collection-title">
+      <header>
+        <h2 id="collection-title">Collection · 25 Codex Pets</h2>
+        <button class="close" id="close-collection" type="button" aria-label="Close">×</button>
+      </header>
+      <ul id="collection-list"></ul>
+    </section>
+
+    <div class="you-win" id="you-win" hidden role="alert">
+      <button class="you-win-band" type="button" aria-label="All 25 cats found. Get your card">
+        <span class="you-win-title" data-text="YOU WIN!">YOU WIN!</span>
+        <span class="you-win-sub"><span>25/25 Codex Pets found</span> <b>Get your card ▸</b></span>
+      </button>
+    </div>
+
+    <button class="claim-card" id="claim-card" type="button" hidden>
+      <span class="claim-star" aria-hidden="true">✦</span>
+      <span class="claim-text"><b>District complete!</b> Get your 25-cat card</span>
+      <span class="claim-arrow" aria-hidden="true">▸</span>
+    </button>
+
+    <section class="achievement pixel-panel neon" id="achievement" hidden role="dialog" aria-modal="true" aria-labelledby="achievement-title">
+      <button class="close" id="close-achievement" type="button" aria-label="Close">×</button>
+      <p class="eyebrow">DISTRICT COMPLETE · 25 / 25</p>
+      <img class="achievement-photo" src="assets/district-complete-v6.webp" loading="lazy" decoding="async" alt="All 25 Weird Cats posing together around the rainbow fountain at Cat Plaza" />
+      <h2 id="achievement-title">You found every Weird Cat.</h2>
+      <p>All 25 Codex Pets met. Save the selfie and attach it to your X post.</p>
+      <div class="achievement-actions">
+        <button id="share-x" type="button">Share on X ↗</button>
+        <a class="photo-download" href="assets/district-complete-v6.png" download="weird-cats-district-selfie-25-cats.png">Download selfie ↓</a>
+        <button id="copy-achievement" type="button">Copy message</button>
+      </div>
+    </section>
+
+    <section class="install-panel pixel-panel neon" id="install" hidden aria-labelledby="install-title">
+      <header>
+        <div>
+          <p class="eyebrow">Codex plugin</p>
+          <h2 id="install-title">Adopt a Weird Cat</h2>
+        </div>
+        <button class="close" id="close-install" type="button" aria-label="Close">×</button>
+      </header>
+      <ol class="steps">
+        <li>
+          <span class="step-num">1</span>
+          <div>
+            <h3>Add the plugin <small>once, in your terminal</small></h3>
+            <div class="snippet">
+              <code id="setup-command">codex plugin marketplace add nett0eth/weird-cats-codex-pets
+codex plugin add weird-cats@weird-cats</code>
+              <button type="button" data-copy="setup-command">Copy</button>
+            </div>
+          </div>
+        </li>
+        <li>
+          <span class="step-num">2</span>
+          <div>
+            <h3>Pick a cat <small>in a Codex chat</small></h3>
+            <div class="snippet">
+              <code id="pick-command">$weird-cats lucky</code>
+              <button type="button" data-copy="pick-command">Copy</button>
+            </div>
+            <p class="note">Any name from the collection works, or <code>$weird-cats all</code> for the whole litter.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-num">3</span>
+          <div>
+            <h3>Switch it on</h3>
+            <p class="note">Codex → Settings → Pets → Refresh, then choose your cat.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <div class="fade" id="fade" aria-hidden="true"></div>
+    <script type="module" src="src/main.js?v=3"></script>
+  </body>
+</html>

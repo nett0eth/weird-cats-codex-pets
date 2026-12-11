@@ -1,0 +1,49 @@
+{
+  "name": "Drip",
+  "layers": [
+    {
+      "id": "base",
+      "role": "base",
+      "file": "base.webp",
+      "origin": [
+        50,
+        62
+      ]
+    },
+    {
+      "id": "eyeL",
+      "role": "eye",
+      "file": "eyeL.webp",
+      "of": null,
+      "origin": [
+        32.44,
+        54.89
+      ]
+    },
+    {
+      "id": "pupilL",
+      "role": "pupil",
+      "file": "pupilL.webp",
+      "of": "eyeL",
+      "origin": [
+        32.32,
+        55.15
+      ]
+    },
+    {
+      "id": "eyeR",
+      "role": "eye",
+      "file": "eyeR.webp",
+      "of": null,
+      "origin": [
+        68.35,
+        61.8
+      ],
+      "noblink": true
+    }
+  ],
+  "anchors": {
+    "top": -20.01,
+    "right": 23.44
+  }
+}

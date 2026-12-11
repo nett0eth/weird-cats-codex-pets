@@ -1,0 +1,39 @@
+{
+  "name": "Smoke",
+  "layers": [
+    {
+      "id": "base",
+      "role": "base",
+      "file": "base.webp",
+      "origin": [
+        50,
+        62
+      ]
+    },
+    {
+      "id": "glasses",
+      "role": "glasses",
+      "file": "glasses.webp",
+      "of": null,
+      "origin": [
+        50.05,
+        51.35
+      ]
+    },
+    {
+      "id": "bell",
+      "role": "dangle",
+      "file": "bell.webp",
+      "of": null,
+      "origin": [
+        49.93,
+        85.73
+      ],
+      "length": 5.81
+    }
+  ],
+  "anchors": {
+    "top": -23.09,
+    "right": 23.4
+  }
+}

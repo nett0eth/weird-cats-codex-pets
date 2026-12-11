@@ -1,0 +1,58 @@
+{
+  "name": "Weirdo",
+  "layers": [
+    {
+      "id": "base",
+      "role": "base",
+      "file": "base.webp",
+      "origin": [
+        50,
+        62
+      ]
+    },
+    {
+      "id": "eyeL",
+      "role": "eye",
+      "file": "eyeL.webp",
+      "of": null,
+      "origin": [
+        30.3,
+        60.17
+      ]
+    },
+    {
+      "id": "pupilL",
+      "role": "pupil",
+      "file": "pupilL.webp",
+      "of": "eyeL",
+      "origin": [
+        30.31,
+        60.22
+      ]
+    },
+    {
+      "id": "eyeR",
+      "role": "eye",
+      "file": "eyeR.webp",
+      "of": null,
+      "origin": [
+        69.3,
+        60.13
+      ]
+    },
+    {
+      "id": "pupilR",
+      "role": "pupil",
+      "file": "pupilR.webp",
+      "of": "eyeR",
+      "origin": [
+        68.95,
+        60.38
+      ]
+    }
+  ],
+  "anchors": {
+    "top": -21.17,
+    "right": 24.61
+  }
+}

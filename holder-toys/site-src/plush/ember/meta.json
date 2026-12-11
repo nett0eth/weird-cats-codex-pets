@@ -1,0 +1,38 @@
+{
+  "name": "Ember",
+  "layers": [
+    {
+      "id": "base",
+      "role": "base",
+      "file": "base.webp",
+      "origin": [
+        50,
+        62
+      ]
+    },
+    {
+      "id": "eyeL",
+      "role": "eye",
+      "file": "eyeL.webp",
+      "of": null,
+      "origin": [
+        32.37,
+        63.81
+      ]
+    },
+    {
+      "id": "eyeR",
+      "role": "eye",
+      "file": "eyeR.webp",
+      "of": null,
+      "origin": [
+        68.08,
+        64.4
+      ]
+    }
+  ],
+  "anchors": {
+    "top": -21.17,
+    "right": 26.21
+  }
+}

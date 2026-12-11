@@ -1,0 +1,38 @@
+{
+  "name": "Wink",
+  "layers": [
+    {
+      "id": "base",
+      "role": "base",
+      "file": "base.webp",
+      "origin": [
+        50,
+        62
+      ]
+    },
+    {
+      "id": "eyeL",
+      "role": "eye",
+      "file": "eyeL.webp",
+      "of": null,
+      "origin": [
+        29.49,
+        64.44
+      ]
+    },
+    {
+      "id": "eyeR",
+      "role": "eye",
+      "file": "eyeR.webp",
+      "of": null,
+      "origin": [
+        70.86,
+        60.7
+      ]
+    }
+  ],
+  "anchors": {
+    "top": -22.55,
+    "right": 25.95
+  }
+}

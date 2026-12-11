@@ -1,0 +1,49 @@
+{
+  "name": "Mellow",
+  "layers": [
+    {
+      "id": "base",
+      "role": "base",
+      "file": "base.webp",
+      "origin": [
+        50,
+        62
+      ]
+    },
+    {
+      "id": "eyeL",
+      "role": "eye",
+      "file": "eyeL.webp",
+      "of": null,
+      "origin": [
+        31.56,
+        58.18
+      ]
+    },
+    {
+      "id": "eyeR",
+      "role": "eye",
+      "file": "eyeR.webp",
+      "of": null,
+      "origin": [
+        68.23,
+        58.14
+      ]
+    },
+    {
+      "id": "bell",
+      "role": "dangle",
+      "file": "bell.webp",
+      "of": null,
+      "origin": [
+        49.84,
+        85.17
+      ],
+      "length": 4.24
+    }
+  ],
+  "anchors": {
+    "top": -23.76,
+    "right": 24.61
+  }
+}

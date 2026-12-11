@@ -1,0 +1,1884 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c0d0f">
+<title>Weird Cats Plush Pets</title>
+<meta name="description" content="Turn your Weird Cat into a plush pet for Codex and your ChatGPT Dot. Fan-made community demo.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://weirdcats.xyz/plush/"><meta property="og:title" content="Weird Cats Plush Pets"><meta property="og:description" content="Turn your Weird Cat into a plush pet for Codex and your ChatGPT Dot. Fan-made community demo.">
+<meta property="og:image" content="https://weirdcats.xyz/plush/machine/v2/og-page.jpg?v=2"><meta property="og:image:width" content="1600"><meta property="og:image:height" content="840">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@weirdcats_nft"><meta name="twitter:creator" content="@nett0eth">
+<meta name="twitter:title" content="Weird Cats Plush Pets"><meta name="twitter:description" content="Turn your Weird Cat into a plush pet for Codex and your ChatGPT Dot. Fan-made community demo."><meta name="twitter:image" content="https://weirdcats.xyz/plush/machine/v2/og-page.jpg?v=2">
+<script>if (!/[?&]go=dark/.test(location.search)) document.documentElement.classList.add('go-white');</script><!-- PLUSHIFY + SHARE on a light face (owner's pick); ?go=dark = the dark face -->
+<!-- the site's official icon set (same as the home and the docs) -->
+<link rel="icon" href="/assets/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=2">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=2">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tiny5&family=Silkscreen&family=VT323&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500&display=swap"><!-- the site's face, for the handle -->
+<style>
+  /* Tokens: the official Weird Cats site (dark-preview.css + v2.css + catwall.css). */
+  :root {
+    color-scheme: dark;
+    --bg:#0c0d0f; --surface:#111316; --line:#2b3035;
+    --text:#f6f7f5; --ink:rgba(255,255,255,.94); --muted:rgba(255,255,255,.62); --faint:rgba(255,255,255,.55);
+    --glass:rgba(12,10,24,.55); --glass-strong:rgba(12,10,24,.78); --edge:rgba(255,255,255,.1);
+    --fill:rgba(255,255,255,.07); --fill-hover:rgba(255,255,255,.13); --blur:blur(18px) saturate(150%);
+    --rainbow:linear-gradient(100deg,#ff453a 0%,#ff9f0a 16%,#ffe900 30%,#64ff00 43%,#00eadb 58%,#008cff 72%,#6844ff 85%,#ff49cf 100%);
+    /* Tiny5 for copy: Pixelify Sans closes its C (reads as O) and draws 5 like 8/S. Silkscreen only at 12px+ or its native 8px. */
+    --px:"Tiny5", ui-sans-serif, system-ui, sans-serif;
+    --label:"Silkscreen", "Tiny5", ui-sans-serif, sans-serif;
+    --tiny:"Tiny5", ui-sans-serif, sans-serif;
+    --mono:"VT323", ui-monospace, Consolas, monospace;
+    --gutter:clamp(16px, 3vw, 56px);
+    /* stepped pixel corners, same polygons as the site's .px-cta and chips */
+    --step6:polygon(0 6px,2px 6px,2px 4px,4px 4px,4px 2px,6px 2px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 2px,calc(100% - 4px) 2px,calc(100% - 4px) 4px,calc(100% - 2px) 4px,calc(100% - 2px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 2px) calc(100% - 6px),calc(100% - 2px) calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) calc(100% - 2px),calc(100% - 6px) calc(100% - 2px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 2px),4px calc(100% - 2px),4px calc(100% - 4px),2px calc(100% - 4px),2px calc(100% - 6px),0 calc(100% - 6px));
+    --step3:polygon(0 3px,3px 3px,3px 0,calc(100% - 3px) 0,calc(100% - 3px) 3px,100% 3px,100% calc(100% - 3px),calc(100% - 3px) calc(100% - 3px),calc(100% - 3px) 100%,3px 100%,3px calc(100% - 3px),0 calc(100% - 3px));
+  }
+  * { box-sizing:border-box; }
+  html, body { margin:0; overflow-x:clip; }
+  body { min-height:100svh; color:var(--text); font:18px/1.45 var(--px); font-synthesis:none; background:var(--bg); }   /* the site's flat #0c0d0f */
+  a { color:inherit; text-decoration:none; }
+  button, a { -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+  button { font:inherit; color:inherit; cursor:pointer; border:0; background:none; }
+  :is(button, a):focus-visible { outline:2px solid #00eadb; outline-offset:4px; }
+  h1, h2, p { margin:0; }
+  .holo { position:relative; }
+  .holo:is(:hover, :focus-visible) { background-image:var(--rainbow); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .tray { position:relative; width:min(208px, 100%); aspect-ratio:1; }
+  .tray .mascot { position:absolute; inset:0; width:100%; height:100%; transform:scale(0); opacity:0; }
+  .tray .mascot.out { animation:popOut .9s cubic-bezier(.2,1.4,.4,1) forwards; }
+  @keyframes popOut { 0% { transform:translate(-90px, 30px) scale(.1); opacity:0 } 40% { opacity:1 } 70% { transform:translate(0,-18px) scale(1.08, .94) } 100% { transform:none; opacity:1 } }
+  @keyframes popUp { 0% { transform:translate(-40px, -120px) scale(.1); opacity:0 } 40% { opacity:1 } 70% { transform:translate(0,-14px) scale(1.08, .94) } 100% { transform:none; opacity:1 } }
+  .puff { position:absolute; left:10%; bottom:20%; width:26px; height:26px; border-radius:50%; background:#f3efe6; opacity:0; filter:blur(1px); }
+  /* rig styles used by engine.js */
+  .mascot img { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; user-select:none; -webkit-user-drag:none; }
+  .rig { position:absolute; inset:0; transform-origin:50% 62%; }
+  .shadow { position:absolute; left:50%; bottom:-4%; width:58%; height:5%; border-radius:50%; background:radial-gradient(closest-side, rgba(0,0,0,.6), transparent); transform:translateX(-50%); opacity:0; }
+  .fx { position:absolute; inset:-30%; pointer-events:none; }
+  .fx span { position:absolute; left:50%; top:50%; font-size:30px; will-change:transform; }
+  .fx .bulb { width:44px; --on:0; }
+  .fx .bulb svg { display:block; width:100%; overflow:visible; position:relative; }
+  .fx .bulb::before { content:""; position:absolute; left:50%; top:36%; width:240%; aspect-ratio:1; transform:translate(-50%,-50%); border-radius:50%;
+                      background:radial-gradient(closest-side, rgba(255,176,60,.75), rgba(255,140,30,.28) 45%, transparent); opacity:var(--on); }
+  .fx .bulb .glass-on, .fx .bulb .filament { opacity:var(--on); }
+  .fx .think { display:flex; gap:9px; font-size:0; }
+  .fx .think i { width:12px; height:12px; border-radius:50%; background:var(--ink); opacity:.35; display:block; }
+
+  .is-glitch { animation:strip-glitch 420ms steps(2, end); }
+  @keyframes strip-glitch {                          /* same RGB glitch as the site's cat strip */
+    0%, 100% { filter:none; translate:0 0; }
+    20% { filter:drop-shadow(-3px 0 0 #00e4ff) drop-shadow(3px 0 0 #ff4940); translate:2px 0; }
+    45% { filter:drop-shadow(3px 0 0 #62ff00) drop-shadow(-2px 0 0 #674aff); translate:-2px 0; }
+    70% { filter:drop-shadow(-2px 0 0 #ffe600) drop-shadow(2px 0 0 #00c8ff); translate:1px 0; }
+  }
+  .machine.scene { width:100%; height:auto; aspect-ratio:4 / 3; justify-self:auto; }
+  .scene .plate, .mlayer img { position:absolute; inset:0; width:100%; height:100%; max-width:none; object-fit:cover; display:block;
+                               user-select:none; -webkit-user-drag:none; pointer-events:none; }
+  .mlayer { position:absolute; inset:0; transform-origin:0 0; will-change:transform; }   /* the washing-machine wobble is written here per frame */
+  .mlayer .slice { visibility:hidden; }                                                  /* displaced copies for the spin glitch */
+  #dust, #smoke { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+  #dust { mix-blend-mode:screen; }
+  .scene .slot { position:absolute; height:auto; display:block; transform:translate(-50%, var(--lift, -100%)); }
+  .scene .slot--in { width:13.5%; }
+  .scene .slot--out { width:19%; }
+  .scene #pixelCat { width:100%; height:auto; display:block; filter:drop-shadow(0 6px 6px rgba(0,0,0,.45)); }
+  .scene .tray { width:100%; aspect-ratio:1; }
+  .scene .tray .mascot.out { animation:chuteOut .95s cubic-bezier(.2,1.35,.4,1) forwards; }
+  @keyframes chuteOut { 0% { transform:translate(var(--from-x, -95%), var(--from-y, -18%)) scale(.12); opacity:0 } 35% { opacity:1 } 70% { transform:translate(0,-10%) scale(1.07,.94) } 100% { transform:none; opacity:1 } }
+  .scene .pedestal { display:none; }
+  .scene-label { position:absolute; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:7px; pointer-events:none; }
+  .scene-label .label { margin:0; padding:3px 10px 2px; font:16px/1.15 var(--tiny); letter-spacing:.03em; color:#fff; text-align:center; text-wrap:balance;
+                        background:rgba(6,6,12,.5); text-shadow:0 2px 0 #000; }
+  .scene-label .label b { font-weight:400; color:var(--yellow); }
+  .scene .status { position:absolute; left:0; right:0; bottom:1.8%; text-align:center; }
+  /* ---- captions: lime terminal text with the site's glitch ---- */
+  .scene .status { font:clamp(15px, 1.6vw, 21px)/1 var(--mono); letter-spacing:.06em; color:#a6ff2e; text-transform:lowercase;
+                   text-shadow:-1.5px 0 rgba(0,228,255,.75), 1.5px 0 rgba(255,73,64,.75), 0 0 12px rgba(166,255,46,.45);
+                   animation:cap-flicker 2.4s steps(1, end) infinite; }
+  .scene .status:not(:empty)::before { content:"> "; opacity:.6; }
+  @keyframes cap-flicker {
+    0%, 71%, 100% { transform:none; clip-path:none; opacity:1; }
+    72% { transform:translateX(-3px); clip-path:inset(0 0 50% 0); }
+    73% { transform:translateX(2px); clip-path:inset(50% 0 0 0); opacity:.8; }
+    74% { transform:none; clip-path:none; text-shadow:-3px 0 rgba(98,255,0,.9), 3px 0 rgba(103,74,255,.9), 2px 0 0 #07080a, -2px 0 0 #07080a, 0 2px 0 #07080a, 0 -2px 0 #07080a, 2px 2px 0 #07080a, 3px 3px 0 #07080a, 4px 4px 0 #07080a; }
+  }
+  /* ---- the plush's entrance: LED flash, shockwave, confetti ---- */
+  .flash, .shock { position:absolute; left:0; top:0; pointer-events:none; opacity:0; transform:translate(-50%, -50%); }
+  .flash { width:46%; aspect-ratio:1; border-radius:50%; mix-blend-mode:screen;
+           background:radial-gradient(closest-side, rgba(255,255,255,.95), rgba(190,255,110,.5) 30%, rgba(80,220,255,.26) 55%, transparent 75%); }
+  .shock { width:10%; aspect-ratio:1; border-radius:50%; box-shadow:0 0 0 3px rgba(166,255,46,.9), 0 0 24px 4px rgba(166,255,46,.5), inset 0 0 18px rgba(255,255,255,.4); }
+  #burst { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:4; }
+  .flash, .shock { z-index:4; }
+  .scene .slot--out { z-index:3; }
+  @media (prefers-reduced-motion: reduce) { .scene .status { animation:none; } }
+
+  /* =====================================================================
+     v2: an arcade character select. Two worlds: the PIXEL WORLD on the
+     left (fighter panel, PRESS START), the PLUSH WORLD on the right (the
+     felt scene). The machine is the portal on the seam between them.
+     Desktop is one screen (100dvh), like the site.
+     ===================================================================== */
+  :root { --blink:1.1s;   /* one timing for everything that blinks together: the SELECT YOUR CAT title and the ENTER key cap on PLUSHIFY */
+          --rbstep:linear-gradient(90deg, #ff453a 0 12.5%, #ff9f0a 12.5% 25%, #ffe900 25% 37.5%, #64ff00 37.5% 50%, #00eadb 50% 62.5%, #008cff 62.5% 75%, #6844ff 75% 87.5%, #ff49cf 87.5%);
+          --ease-out:cubic-bezier(.16,1,.3,1); --ease-snap:cubic-bezier(.2,1.3,.35,1); --ease-ui:cubic-bezier(.32,.72,0,1);
+          --lime:#a6ff2e; --cyan:#00eadb; --pink:#ff49cf; --violet:#6844ff; --yellow:#ffe900; --rim:#1f2327;
+          --step8:polygon(0 8px,4px 8px,4px 4px,8px 4px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 4px) calc(100% - 8px),calc(100% - 4px) calc(100% - 4px),calc(100% - 8px) calc(100% - 4px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 8px),0 calc(100% - 8px));
+          /* a notched pixel ring (no corner pixel) + bevel, for chunky buttons */
+          --ring2:0 -2px 0 #000, 0 2px 0 #000, -2px 0 0 #000, 2px 0 0 #000;
+          --ring3:0 -3px 0 #000, 0 3px 0 #000, -3px 0 0 #000, 3px 0 0 #000;
+          --bevel:inset 2px 2px 0 rgba(255,255,255,.16), inset -2px -2px 0 rgba(0,0,0,.5);
+          /* the site's button language (.px-cta): near-black face, 2px stepped outline, light/dark inner bevel, soft glow */
+          --step4:polygon(0 4px,2px 4px,2px 2px,4px 2px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 2px,calc(100% - 2px) 2px,calc(100% - 2px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 2px) calc(100% - 4px),calc(100% - 2px) calc(100% - 2px),calc(100% - 4px) calc(100% - 2px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 2px),2px calc(100% - 2px),2px calc(100% - 4px),0 calc(100% - 4px));
+          --face:#0c0d0f; --face-hi:#15171b; --o-n:linear-gradient(#4d545c, #353b42); --glow:rgba(59,216,255,.6);
+          --bev:inset 2px 2px 0 rgba(255,255,255,.14), inset -2px -2px 0 rgba(0,0,0,.6); --bev-dn:inset 2px 2px 0 rgba(0,0,0,.6), inset -2px -2px 0 rgba(255,255,255,.14);
+          /* tiny pixel glyphs drawn on the faces (a background image, so the ring + face pair keeps both pseudo-elements) */
+          --g-play:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 8' shape-rendering='crispEdges'%3E%3Cpath fill='%2300eadb' d='M0 0h2v1h2v2h2v2h-2v2h-2v1h-2z'/%3E%3C/svg%3E");
+          --g-play-w:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 8' shape-rendering='crispEdges'%3E%3Cpath fill='%23fff' d='M0 0h2v1h2v2h2v2h-2v2h-2v1h-2z'/%3E%3C/svg%3E");
+          --g-play-k:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 8' shape-rendering='crispEdges'%3E%3Cpath fill='%230b0f05' d='M0 0h2v1h2v2h2v2h-2v2h-2v1h-2z'/%3E%3C/svg%3E");
+          --g-note:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7' shape-rendering='crispEdges'%3E%3Cpath fill='%23a6ff2e' d='M4 0h3v2H5v4H4zM1 5h4v2H1z'/%3E%3C/svg%3E");
+          --g-note-r:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7' shape-rendering='crispEdges'%3E%3Cpath fill='%23ff453a' d='M4 0h3v2H5v4H4zM1 5h4v2H1z'/%3E%3C/svg%3E");
+          --g-snd:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 6h3l4-3v10L5 10H2z M11 5.5a3.5 3.5 0 0 1 0 5 M12.8 3.6a6 6 0 0 1 0 8.8' fill='none' stroke='%23f6f7f5' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+          --g-mute:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 6h3l4-3v10L5 10H2z M11 6l4 4 M15 6l-4 4' fill='none' stroke='%23ff453a' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+  .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  .shell { max-width:1760px; margin:0 auto; padding:0 var(--gutter); }
+  @keyframes blink { 50% { opacity:0; } }
+
+  /* ---- CRT: scanlines + vignette over the whole screen ---- */
+  .crt { position:fixed; inset:0; z-index:90; pointer-events:none; overflow:hidden;
+         background:repeating-linear-gradient(to bottom, rgba(0,0,0,.14) 0 1px, transparent 1px 4px),
+                    transparent; opacity:.32; }
+  .crt::after { content:""; position:absolute; left:0; right:0; top:0; height:18vh; background:linear-gradient(transparent, rgba(255,255,255,.03), transparent);
+                transform:translateY(-20vh); animation:crt-roll 9s linear infinite; }
+  @keyframes crt-roll { to { transform:translateY(120vh); } }
+
+  /* ---- title bar ---- */
+  /* centred header: logo + PLUSH PETS together in the middle track, the purpose line centred under it, the controls compact in the right track.
+     1fr auto 1fr keeps the middle track on the page's centre line whatever the controls weigh. */
+  .titlebar { display:grid; grid-template-columns:minmax(0, 1fr) auto minmax(0, 1fr); grid-template-areas:". center right" "purpose purpose purpose"; grid-template-rows:minmax(80px, auto) auto;
+              align-items:center; column-gap:16px; row-gap:3px; padding:6px 0 7px; border-bottom:3px solid var(--rim); }
+  .tb-center { grid-area:center; justify-self:center; min-width:0; }
+  .tb-brand { display:flex; align-items:center; justify-content:center; gap:18px; }
+  .brand { display:block; width:clamp(200px, 22vw, 340px); flex-shrink:0; }       /* the logo + PLUSH PETS block is wider than the purpose line under it */
+  .brand img { display:block; width:100%; height:auto; }
+  .game-title { margin:0; font:clamp(26px, 2.7vw, 46px)/1 var(--px); letter-spacing:.08em; text-transform:uppercase; white-space:nowrap; color:#fff;
+                padding-left:12px; border-left:3px solid var(--rim); text-shadow:-2px 0 rgba(0,234,219,.9), 2px 0 rgba(255,69,58,.9), 0 3px 0 #000; }
+  .banner { text-align:center; min-width:0; }
+  /* the roster heading "SELECT YOUR CAT" (and the PLUSHIFIED! stamp) wear the Weird Cats felt logo, in type: white letters inside a stepped rainbow outline (hard colour bands, two cycles across the line);
+     the hard shadow is a subtle RGB split behind it: cyan to the left, red to the right. The title is the biggest thing on screen. */
+  .banner-big { --rb:linear-gradient(90deg, #ff453a 0 12.5%, #ff9f0a 12.5% 25%, #ffe900 25% 37.5%, #64ff00 37.5% 50%, #00eadb 50% 62.5%, #008cff 62.5% 75%, #6844ff 75% 87.5%, #ff49cf 87.5%);
+                position:relative; isolation:isolate; margin:0; font:clamp(32px, min(3vw, 5.4vh), 52px)/1 var(--px); letter-spacing:.07em; text-transform:uppercase; white-space:nowrap; }
+  .banner-big::before, .banner-big::after { content:attr(data-text); position:absolute; inset:0; pointer-events:none; }
+  .banner-big::before { z-index:-1; color:transparent; -webkit-text-stroke:.12em transparent; background:var(--rb) 0 0 / 50% 100% repeat-x; -webkit-background-clip:text; background-clip:text; }
+  .banner-big::after { z-index:-2; color:#00e4ff; -webkit-text-stroke:.12em #00e4ff; transform:translate(-1px, 1px); filter:drop-shadow(2px 0 0 #ff4940); opacity:.4; }   /* a hairline RGB split, no more */
+  /* contrast: a 2px dark outline and a 4px hard pixel extrusion down-right, same as the PLUSHIFIED! stamp */
+  .banner-big { filter:drop-shadow(2px 0 0 #07080a) drop-shadow(-2px 0 0 #07080a) drop-shadow(0 2px 0 #07080a) drop-shadow(0 -2px 0 #07080a)
+                       drop-shadow(1px 1px 0 #07080a) drop-shadow(1px 1px 0 #07080a) drop-shadow(1px 1px 0 #07080a) drop-shadow(1px 1px 0 #07080a); }
+  .banner .banner-big { animation:dim-blink var(--blink) steps(1, end) infinite; }                 /* in phase with the ENTER key cap */
+  @keyframes dim-blink { 50% { opacity:.7; } }
+  .banner-big span { display:inline-block; color:transparent; background:linear-gradient(to bottom, #fff 0 58%, #e9e7f2 58%);
+                     -webkit-background-clip:text; background-clip:text; animation:banner-glitch 7s steps(1, end) infinite; }
+  @keyframes banner-glitch { 0%, 93%, 100% { transform:none; } 94% { transform:translateX(-3px); } 95% { transform:translateX(3px); } 96% { transform:translateX(-1px); } }
+  /* what this page does, in plain words (Codex / ChatGPT are compatibility wording, never styled as a product) */
+  .purpose { grid-area:purpose; margin:0; text-align:center; font:clamp(15px, min(1.2vw, 2.1vh), 19px)/1.25 var(--px); letter-spacing:.02em; color:#e9ecef; }
+  .purpose b { font-weight:400; color:var(--lime); }
+  .tb-right { grid-area:right; align-self:start; display:flex; justify-content:flex-end; align-items:center; gap:18px; min-width:0; }
+  /* sound, music and the track switcher: small arcade keys on a second row under HOW TO INSTALL (the old corner keys left the plush window) */
+  .audio { grid-area:right; align-self:end; justify-self:end; display:flex; align-items:center; justify-content:flex-end; gap:8px; min-width:0; white-space:nowrap; }
+  /* DEMO MODE: no box, just a small quiet lime detail */
+  .demo { display:inline-flex; align-items:center; gap:6px; font:12px/1 var(--label); letter-spacing:.08em; text-transform:uppercase; white-space:nowrap; color:var(--lime); opacity:.72; }
+  .demo::before { content:""; width:5px; height:5px; background:currentColor; }
+
+  /* =====================================================================
+     One button / box system, taken from the site's .px-cta: near-black face, a 2px outline with stepped pixel corners (the full rainbow on the hero
+     parts, a neutral steel line on the quiet ones that lights up rainbow on hover), white type, a 2px light / dark inner bevel, a soft glow on hover.
+     Two pseudo-elements draw it (::before the ring, ::after the face, same stepped polygon, the face 2px in), so the element itself is not clipped
+     and its drop-shadow glow follows the steps. Custom properties: --o outline, --face / --face-bg face, --st the stepped polygon. */
+  :where(.menu-btn, .music, .sound, .track, .arrow, .actions button, .moves-box, .m-x, .m-tab, .m-copy, .m-link, .m-cmd, .pick, .soon) { position:relative; isolation:isolate; --o:var(--o-n); --st:var(--step6); transition:transform 120ms steps(2, end), filter 160ms; }
+  :where(.menu-btn, .music, .sound, .track, .arrow, .actions button, .moves-box, .m-x, .m-tab, .m-copy, .m-link, .m-cmd, .pick, .soon)::before { content:""; position:absolute; inset:0; z-index:-2; background:var(--o); clip-path:var(--st); pointer-events:none; }
+  :where(.menu-btn, .music, .sound, .track, .arrow, .actions button, .moves-box, .m-x, .m-tab, .m-copy, .m-link, .m-cmd, .pick, .soon)::after { content:""; position:absolute; inset:2px; z-index:-1; background:var(--face-bg, var(--face)); clip-path:var(--st); box-shadow:var(--bev); pointer-events:none; }
+  :is(.menu-btn, .music, .sound, .arrow, .actions.on button, .m-tab, .m-copy, .m-link:not([aria-disabled="true"]), .pick):is(:hover, :focus-visible) { --o:var(--rainbow); --face:var(--face-hi); filter:drop-shadow(0 0 10px var(--glow)); }
+  :is(.menu-btn, .music, .sound, .m-x, .m-tab, .m-copy, .m-link:not([aria-disabled="true"])):is(:hover, :focus-visible) { transform:translateY(-2px); }
+  :is(.menu-btn, .music, .sound, .arrow, .actions.on button, .m-x, .m-tab, .m-copy, .m-link:not([aria-disabled="true"]), .pick):active { transform:translateY(1px); }
+  :is(.menu-btn, .music, .sound, .arrow, .actions.on button, .m-x, .m-tab, .m-copy, .m-link:not([aria-disabled="true"]), .pick):active::after { box-shadow:var(--bev-dn); }
+
+  /* HOW TO INSTALL: the site's CTA, with a soft rainbow glow that cycles and an occasional stepped shine sweep to draw the eye */
+  .menu-btn { --o:var(--rainbow); --glyph:var(--g-play); display:inline-flex; align-items:center; height:34px; padding:0 16px 0 32px; font:12px/1 var(--label); letter-spacing:.06em; text-transform:uppercase; white-space:nowrap; color:#f6f7f5;
+              filter:drop-shadow(0 0 9px rgba(0,234,219,.35)); animation:inst-glow 8s linear infinite; }
+  .menu-btn::after { background-color:var(--face); background-repeat:no-repeat; background-size:60% 100%, 6px 8px; background-position:-150% 0, 15px 50%;
+                     background-image:linear-gradient(100deg, transparent 0 34%, rgba(255,255,255,.3) 34% 50%, rgba(255,255,255,.14) 50% 62%, transparent 62%), var(--glyph);
+                     animation:inst-shine 4.8s steps(16, end) infinite; }
+  .menu-btn:is(:hover, :focus-visible) { animation:none; filter:drop-shadow(0 0 20px var(--glow)); }
+  /* SHARE ON X: the same CTA, only once the plush is out (left of the MOVES box) */
+  /* SHARE ON X: the PLUSHIFY button's twin (same height, outline, inner shine, rainbow letters), always on screen next to MOVES.
+     Dim until a plush exists; then it pops once and its light keeps pulsing. */
+  .share-wrap { --go-h:clamp(54px, 7.4vh, 68px); flex:none; width:clamp(250px, 21vw, 330px); margin-left:auto; }
+  .share-wrap + .moves-box { margin-left:0; }
+  .share-go .go-txt { font-size:clamp(19px, 2.7vh, 24px); gap:.55em; }
+  .share-go .go-txt { text-transform:none; letter-spacing:.08em; }
+  /* the X mark in the same rainbow as the letters, with their dark outline */
+  .share-go .sh-x { width:1.2em; height:1.2em; background:var(--rainbow); -webkit-mask:var(--xmark) center / contain no-repeat; mask:var(--xmark) center / contain no-repeat;
+                    --xmark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2Z'/%3E%3C/svg%3E"); }
+  .share-go .sh-xo { display:inline-grid; filter:drop-shadow(2px 0 0 #07080a) drop-shadow(-2px 0 0 #07080a) drop-shadow(0 2px 0 #07080a) drop-shadow(0 -2px 0 #07080a) drop-shadow(1px 1px 0 #07080a) drop-shadow(1px 1px 0 #07080a); }
+  .share-wrap.is-live { animation:share-pop 620ms steps(6, end) 1; }
+  @keyframes share-pop { 0% { transform:scale(.7); } 55% { transform:scale(1.1); } 100% { transform:scale(1); } }
+  @media (prefers-reduced-motion: reduce) { .share-wrap.is-live { animation:none; } }
+  @keyframes inst-shine { 0%, 62% { background-position:-150% 0, 15px 50%; } 100% { background-position:250% 0, 15px 50%; } }
+  @keyframes inst-glow { 0%, 100% { filter:drop-shadow(0 0 9px rgba(255,69,58,.4)); } 17% { filter:drop-shadow(0 0 9px rgba(255,159,10,.4)); } 33% { filter:drop-shadow(0 0 9px rgba(255,233,0,.38)); }
+                         50% { filter:drop-shadow(0 0 9px rgba(100,255,0,.36)); } 67% { filter:drop-shadow(0 0 9px rgba(0,234,219,.4)); } 83% { filter:drop-shadow(0 0 9px rgba(0,140,255,.4)); } }
+
+  /* ---- the two worlds ---- */
+  /* Desktop grid, in roster-tile units (--c tile, --g gap; 13 columns = the roster):
+     [selection window: 5 cols] [machine gutter: 2 cols] [plush window: 6 cols], all top/bottom aligned. */
+  .worlds { --mw:clamp(190px, 52vw, 330px); --pad:clamp(10px, 1.6vh, 18px);
+            position:relative; display:grid; grid-template-columns:calc(5 * var(--c) + 4 * var(--g)) calc(2 * var(--c) + 3 * var(--g)) calc(6 * var(--c) + 5 * var(--g));
+            grid-template-rows:minmax(0, 1fr) auto; row-gap:clamp(10px, 1.6vh, 16px); padding:var(--pad) 0; }
+  /* the pixel-world backdrop runs from the page edge to the middle of the gutter: the seam is the machine's centre line */
+  .worlds::before { content:""; grid-column:1 / 3; grid-row:1 / -1; margin:calc(-1 * var(--pad)) calc(var(--c) + 1.5 * var(--g)) calc(-1 * var(--pad)) calc(-1 * max(var(--gutter), (100vw - var(--W)) / 2)); z-index:0; pointer-events:none;
+    background:
+      radial-gradient(70% 60% at 35% 45%, rgba(0,190,200,.12), transparent 72%),   /* the old light, now teal instead of purple */
+      radial-gradient(45% 40% at 20% 85%, rgba(166,255,46,.05), transparent 70%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='192' shape-rendering='crispEdges'%3E%3Crect x='24' y='40' width='8' height='8' fill='%2300eadb' opacity='.16'/%3E%3Crect x='136' y='16' width='8' height='8' fill='%23ff49cf' opacity='.14'/%3E%3Crect x='96' y='120' width='8' height='8' fill='%23ffe900' opacity='.1'/%3E%3Crect x='168' y='152' width='8' height='8' fill='%2300eadb' opacity='.2'/%3E%3Crect x='56' y='168' width='8' height='8' fill='%2364ff00' opacity='.1'/%3E%3C/svg%3E"),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.04) 0 1px, transparent 1px 8px),
+      repeating-linear-gradient(0deg, rgba(255,255,255,.04) 0 1px, transparent 1px 8px),
+      var(--bg); }
+  .pixel-side, .controls { display:contents; }
+  .fighter { grid-column:1; grid-row:1; }
+  .go-block { grid-column:1; grid-row:2; }
+  .stage-cell { grid-column:3; grid-row:1; z-index:1; min-width:0; min-height:0; display:flex; }
+  /* the status line and the MOVES bar share one slot, centred on PLUSHIFY: the bar replaces the line once the plush is out */
+  /* the MOVES panel: a framed fighting-game move list under the plush window; the status line is its header */
+  /* row 2 under the plush window: the status line, then a small MOVES box tucked into the right corner */
+  .outcome { grid-column:2 / 4; grid-row:2; z-index:1; min-width:0; display:flex; align-items:center; gap:14px; align-self:center; }
+  .moves-box { flex:none; display:flex; align-items:center; gap:10px; margin-left:auto; padding:10px 10px 7px 12px; }
+  /* NOT .rig: that class belongs to engine.js. A dark rim keeps the lever and the lime chute readable over the vortex. */
+  #rig { position:absolute; left:0; top:0; z-index:3; width:var(--mw); pointer-events:none;
+         filter:drop-shadow(2px 0 0 #07060d) drop-shadow(-2px 0 0 #07060d) drop-shadow(0 -2px 0 #07060d) drop-shadow(0 10px 14px rgba(0,0,0,.55)); }
+  /* both windows get the same RGB-split hard shadow (cyan left, red right) */
+  .fighter, .stage-cell { position:relative; z-index:1; isolation:isolate; }
+  .go-block { position:relative; z-index:1; }
+  .fighter::before, .fighter::after, .stage-cell::before, .stage-cell::after { content:""; position:absolute; inset:0; z-index:-1; clip-path:var(--step6); pointer-events:none; }
+  .fighter::before, .stage-cell::before { background:#00e4ff; opacity:.3; transform:translate(-3px, 3px); }
+  .fighter::after, .stage-cell::after { background:#ff4940; opacity:.3; transform:translate(3px, 3px); }
+  .fighter { box-shadow:0 0 26px rgba(0,234,219,.12); }
+  .stage-cell { box-shadow:-14px 0 26px -6px rgba(0,234,219,.1), 14px 0 26px -6px rgba(255,159,10,.1); }
+  .world-tag { display:inline-flex; align-items:center; gap:7px; font:12px/1 var(--label); letter-spacing:.08em; text-transform:uppercase; white-space:nowrap; }
+  .fighter.is-preview .f-top .world-tag { color:var(--cyan); animation:blink .8s steps(1, end) infinite; }
+  .world-tag::before { content:""; width:6px; height:6px; background:currentColor; box-shadow:0 0 8px currentColor; }
+
+  /* ---- fighter panel: black outline > rainbow ring > the core ---- */
+  .fighter { min-width:0; min-height:190px; display:flex; }
+  .f-frame { flex:1 1 auto; min-width:0; display:flex; padding:2px; background:linear-gradient(100deg, #00eadb, #008cff 55%, #00eadb); clip-path:var(--step6); }
+  /* colour discipline: the pixel world's thin outline is cyan to blue (no purple); the plush world and the portal carry the full rainbow */
+  .f-ring { flex:1 1 auto; min-width:0; display:flex; }
+  .f-core { position:relative; flex:1 1 auto; min-width:0; min-height:0; display:flex; flex-direction:column; clip-path:var(--step6);
+            background:linear-gradient(#111316, #0e1013); box-shadow:var(--bev); }
+  .f-top { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:12px 14px 0; }
+  .f-top .world-tag { color:var(--cyan); }
+  .f-idx { font:26px/.7 var(--mono); letter-spacing:.04em; color:var(--faint); white-space:nowrap; }
+  .f-idx b { font-weight:400; color:var(--lime); }
+  .portrait { position:relative; isolation:isolate; flex:1 1 0; min-height:0; margin:8px 10px 0; overflow:hidden;
+              background:radial-gradient(48% 58% at 50% 42%, rgba(255,250,240,.11), transparent 76%), linear-gradient(#0f1c21, #0a0c0f);   /* spotlight on a deep teal, no purple */
+              box-shadow:inset 0 0 0 2px #2b3035, inset 6px 6px 0 rgba(0,0,0,.3); }
+  .floor { position:absolute; left:-30%; right:-30%; bottom:0; height:44%; z-index:-1; transform-origin:50% 100%; transform:perspective(150px) rotateX(58deg);
+           background:repeating-linear-gradient(90deg, rgba(0,234,219,.22) 0 2px, transparent 2px 26px), repeating-linear-gradient(0deg, rgba(166,255,46,.2) 0 2px, transparent 2px 20px);
+           -webkit-mask:linear-gradient(to top, #000 10%, transparent 88%); mask:linear-gradient(to top, #000 10%, transparent 88%); }
+  /* during the run the floor scrolls toward the machine (right on desktop, down into the seam when stacked) */
+  .fighter.is-running .floor { animation:floor-run .32s linear infinite; }
+  @keyframes floor-run { from { background-position:0 0, 0 0; } to { background-position:26px 0, 0 0; } }
+  @keyframes floor-run-down { from { background-position:0 0, 0 0; } to { background-position:0 0, 0 20px; } }
+  .bignum { position:absolute; right:4%; top:-2%; z-index:-1; font:clamp(90px, 17vh, 200px)/1 var(--px); letter-spacing:-.04em; color:rgba(255,255,255,.1);
+            -webkit-text-stroke:2px rgba(255,255,255,.28); pointer-events:none; user-select:none; }
+  .fighter.is-preview .bignum { color:rgba(0,234,219,.16); -webkit-text-stroke-color:rgba(0,234,219,.6); }
+  .pshadow { position:absolute; left:50%; bottom:3%; width:44%; height:6%; transform:translateX(-50%); background:rgba(0,0,0,.55);
+             clip-path:polygon(12% 0, 88% 0, 88% 25%, 100% 25%, 100% 75%, 88% 75%, 88% 100%, 12% 100%, 12% 75%, 0 75%, 0 25%, 12% 25%); }
+  .pcat { position:absolute; inset:3% 3% 4%; display:flex; align-items:flex-end; justify-content:center; pointer-events:none; }
+  /* 104% tall: the paws may bleed onto the floor */
+  #pixelCat { position:relative; top:2%; display:block; height:104%; width:auto; max-width:104%; flex:none; object-fit:contain; object-position:50% 100%; image-rendering:pixelated; }
+  .corner { position:absolute; z-index:7; width:16px; height:16px; pointer-events:none; color:var(--lime);
+            background:linear-gradient(currentColor 0 0) 0 0 / 100% 4px no-repeat, linear-gradient(currentColor 0 0) 0 0 / 4px 100% no-repeat; }
+  .corner.tl { top:9px; left:9px; } .corner.tr { top:9px; right:9px; transform:scaleX(-1); }
+  .corner.bl { bottom:9px; left:9px; transform:scaleY(-1); } .corner.br { bottom:9px; right:9px; transform:scale(-1); }
+  .pflash { position:absolute; inset:0; z-index:8; background:#fff; opacity:0; pointer-events:none; }
+  .empty-note { position:absolute; left:50%; top:50%; z-index:5; margin:0; padding:7px 10px 6px; font:12px/1 var(--label); letter-spacing:.06em; text-transform:uppercase; white-space:nowrap;
+                color:var(--lime); background:#0c0d0f; box-shadow:inset 0 0 0 2px currentColor; transform:translate(-50%, -50%) scale(.8); opacity:0; pointer-events:none;
+                transition:opacity 160ms steps(2, end), transform 260ms var(--ease-snap); }
+  .fighter.is-empty:not(.is-preview) .empty-note { opacity:1; transform:translate(-50%, -50%); transition-delay:1.1s; }
+  .fighter.is-preview .corner { color:var(--cyan); }
+
+  .nameplate { display:grid; grid-template-columns:auto minmax(0, 1fr) auto; align-items:center; gap:8px; padding:12px 14px 0; }
+  .name { position:relative; min-width:0; margin:0; text-align:center; font:clamp(24px, min(2.3vw, 4.4vh), 44px)/1 var(--px); letter-spacing:.04em; text-transform:uppercase; white-space:nowrap;
+          color:#fff; text-shadow:-2px 0 rgba(0,234,219,.9), 2px 0 rgba(255,69,58,.9), 0 4px 0 #000; }
+  .name::before, .name::after { content:attr(data-text); position:absolute; inset:0; opacity:0; pointer-events:none; text-shadow:none; }
+  .name::before { color:var(--cyan); } .name::after { color:#ff453a; }
+  .name.is-in::before { animation:ghost-a 360ms steps(1, end); } .name.is-in::after { animation:ghost-b 360ms steps(1, end); }
+  @keyframes ghost-a { 0% { opacity:.95; transform:translate(-10px, -2px); } 25% { opacity:.8; transform:translate(6px, 1px); } 50% { opacity:.6; transform:translate(-3px, 0); } 75% { opacity:.3; transform:translate(1px, 0); } 100% { opacity:0; transform:none; } }
+  @keyframes ghost-b { 0% { opacity:.95; transform:translate(10px, 2px); } 25% { opacity:.8; transform:translate(-6px, -1px); } 50% { opacity:.6; transform:translate(3px, 0); } 75% { opacity:.3; transform:translate(-1px, 0); } 100% { opacity:0; transform:none; } }
+  .fighter.is-preview .name { color:var(--cyan); }
+  .arrow { --st:var(--step4); width:36px; height:36px; display:grid; place-items:center; font-size:14px; color:#f6f7f5; }
+  .arrow span { display:block; animation:nudge-r 1s steps(1, end) infinite; }
+  .arrow.prev span { animation-name:nudge-l; }
+  @keyframes nudge-r { 50% { transform:translateX(2px); } } @keyframes nudge-l { 50% { transform:translateX(-2px); } }
+  .arrow:focus-visible { outline-offset:3px; }
+  body.is-busy .arrow { opacity:.3; pointer-events:none; }
+  .stats { margin:0; padding:10px 16px 13px; display:grid; gap:5px; }
+  .stat { display:grid; grid-template-columns:68px minmax(0, 1fr); align-items:center; gap:10px; }
+  .stat dt { font:14px/1 var(--tiny); letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+  .stat dd i.tick { box-shadow:0 0 10px var(--c); }
+  .stat dd { margin:0; display:grid; grid-template-columns:repeat(10, minmax(0, 1fr)); gap:3px; height:9px; }
+  .stat dd i { display:block; background:rgba(255,255,255,.08); box-shadow:inset 0 -2px 0 rgba(0,0,0,.35); }
+  .stat dd i.on { background:var(--c); }
+
+  /* ---- PRESS START ---- */
+  .go-block { display:flex; flex-direction:column; gap:9px; min-width:0; }
+  /* PLUSHIFY: the hero action, a chunky arcade button. Layers: a drop (a filter on the wrapper, so it follows the stepped corners and goes away when pressed),
+     a black stepped outline, the lime face with light top/left and dark bottom/right bevel rows, a stepped rainbow underline, a shine that sweeps every few seconds. */
+  /* the action row: PLUSHIFY (under the selection window) and MOVES (under the plush window) share grid row 2, both centred on the row's midline */
+  .go-block { --go-h:clamp(54px, 7.4vh, 68px); align-self:center; }
+  /* PLUSHIFY, the hero: the site's CTA made bigger. Near-black face with the light / dark bevel, a 4px stepped rainbow outline, a soft rainbow glow that pulses,
+     the label in rainbow letters (hard colour bands, one per letter) with a dark outline. It leads through glow, not through a block of colour. ?go=white swaps in a light face. */
+  .go-wrap { position:relative; flex:none; display:flex; height:var(--go-h); filter:drop-shadow(0 6px 0 #000); transition:transform 70ms steps(2, end), filter 70ms steps(2, end); }
+  .go-wrap::before { content:""; position:absolute; inset:8px 14px; z-index:-1; opacity:.35; animation:go-pulse 2.2s ease-in-out infinite alternate;   /* idle: a gentle pulse of rainbow light */
+                     box-shadow:-16px 0 30px 6px rgba(255,159,10,.34), 0 10px 30px 6px rgba(100,255,0,.26), 16px 0 30px 6px rgba(0,140,255,.38), 0 -8px 26px 4px rgba(0,234,219,.22); }
+  @keyframes go-pulse { to { opacity:.95; } }
+  .go { position:relative; flex:1 1 auto; width:100%; padding:4px; background:var(--rainbow); clip-path:var(--step8); }     /* the site's .px-cta outline, thicker: 4px, 4px steps */
+  .go-face { position:relative; height:100%; min-height:inherit; display:flex; align-items:center; justify-content:center; gap:.5em; overflow:hidden; clip-path:var(--step8);
+             background:var(--face); box-shadow:var(--bev); --shine:rgba(255,255,255,.34); --ink:#f6f7f5; }
+  .go-face::after { content:""; position:absolute; top:0; bottom:0; left:-35%; width:22%; background:linear-gradient(100deg, transparent 0 28%, var(--shine) 28% 60%, transparent 60%); animation:go-shine 5s steps(10, end) infinite; pointer-events:none; }
+  @keyframes go-shine { 0%, 70% { left:-35%; } 100% { left:120%; } }
+  .go-txt { position:relative; z-index:1; display:inline-flex; align-items:center; gap:.5em; font:clamp(24px, 3.6vh, 34px)/1 var(--px); letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; color:var(--ink); }
+  #goTxt, .sh-label { display:inline-block; color:transparent; background:var(--rbstep) 0 0 / 100% 100% no-repeat; -webkit-background-clip:text; background-clip:text;
+           filter:drop-shadow(2px 0 0 #07080a) drop-shadow(-2px 0 0 #07080a) drop-shadow(0 2px 0 #07080a) drop-shadow(0 -2px 0 #07080a) drop-shadow(1px 1px 0 #07080a) drop-shadow(1px 1px 0 #07080a) drop-shadow(1px 1px 0 #07080a); }
+  .go-ar { width:.72em; height:.9em; background:currentColor; filter:drop-shadow(2px 2px 0 #000);       /* a stepped pixel arrow */
+           clip-path:polygon(0 0, 25% 0, 25% 17%, 50% 17%, 50% 33%, 75% 33%, 75% 42%, 100% 42%, 100% 58%, 75% 58%, 75% 67%, 50% 67%, 50% 83%, 25% 83%, 25% 100%, 0 100%); }
+  .go-pips { display:none; gap:4px; margin-left:.2em; }
+  .go-pips i { width:.22em; height:.22em; background:currentColor; opacity:.25; }
+  /* ?go=white: the same button on a light face */
+  .go-white .go-face { background:#f6f7f5; box-shadow:inset 2px 2px 0 #fff, inset -2px -2px 0 rgba(12,13,15,.28); --shine:rgba(12,13,15,.1); --ink:#0c0d0f; }
+  .go-white .go-ar { filter:none; }
+  .go-white .go:is(:hover, :focus-visible):not(:disabled) .go-face { background:#fff; }
+  .go-key { position:absolute; right:14px; top:50%; z-index:1; transform:translateY(-50%); min-width:44px; height:20px; display:grid; place-items:center; padding:2px 6px 0; font:14px/1 var(--tiny); letter-spacing:.04em; text-transform:uppercase; color:#000; background:#e9ecef;
+            box-shadow:0 -2px 0 #000, 0 2px 0 #000, -2px 0 0 #000, 2px 0 0 #000, inset -2px -2px 0 rgba(0,0,0,.28); animation:blink var(--blink) steps(1, end) infinite; }
+  .go:is(:hover, :focus-visible):not(:disabled) .go-face { background:var(--face-hi); }
+  .go-wrap:has(.go:is(:hover, :focus-visible):not(:disabled)) { filter:drop-shadow(0 6px 0 #000) drop-shadow(0 0 20px rgba(59,216,255,.55)); }
+  .go:focus-visible { outline:none; }
+  .go-wrap:has(.go:focus-visible) { outline:2px solid #00eadb; outline-offset:6px; }
+  .go-wrap:has(.go:active:not(:disabled)) { transform:translateY(4px); filter:drop-shadow(0 0 0 #000); }                                    /* pressed: down, and the drop is gone */
+  .go:disabled { cursor:not-allowed; }
+  .go-wrap:has(.go:disabled) { filter:drop-shadow(0 6px 0 #050505); }
+  .go-wrap:has(.go:disabled)::before { animation:none; opacity:0; }
+  .go:disabled { filter:grayscale(.85) brightness(.62); }
+  .go:disabled .go-face::after { animation:none; opacity:0; }
+  .go[data-state="busy"] .go-pips { display:inline-flex; }
+  .go[data-state="busy"] .go-pips i { animation:go-pip 1.05s steps(1, end) infinite; }
+  .go[data-state="busy"] .go-pips i:nth-child(2) { animation-delay:.35s; } .go[data-state="busy"] .go-pips i:nth-child(3) { animation-delay:.7s; }
+  @keyframes go-pip { 0% { opacity:1; } 33% { opacity:.25; } }
+  .go[data-state="busy"] .go-ar { display:none; }
+  .go[data-state="again"] .go-ar { clip-path:none; width:.8em; height:.8em; -webkit-mask:var(--loop) center / contain no-repeat; mask:var(--loop) center / contain no-repeat; }
+  body.is-busy .go-key { visibility:hidden; }
+  /* the outcome line speaks in the same lime terminal voice as the machine's captions */
+  .result { min-height:1em; margin:0; font:21px/1 var(--mono); letter-spacing:.04em; color:var(--lime); text-shadow:0 0 10px rgba(166,255,46,.35); }
+  .result::before { content:"> "; opacity:.6; }
+  .result b { color:#fff; font-weight:400; }
+  .result.is-preview { color:var(--cyan); text-shadow:0 0 10px rgba(0,234,219,.35); }
+  /* MOVES bar: what the new plush can do */
+  .moves-h { flex:none; padding:0 2px; font:12px/1 var(--label); letter-spacing:.12em; text-transform:uppercase; color:var(--yellow); }
+  /* the status line opens the roster heading row, where the ROSTER label used to be */
+  .roster-side .result { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:18px; }
+  .actions { display:grid; grid-template-columns:repeat(7, 26px); gap:5px; }
+  .actions .nm { display:none; }                  /* icon + key cap; the name is the tooltip and the status line says it while it plays */
+  .actions button { --st:var(--step4); position:relative; height:26px; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; padding:0 2px;
+                    font:12px/1 var(--label); letter-spacing:.03em; text-transform:uppercase; white-space:nowrap; color:#f6f7f5; }
+  .actions .ic { width:13px; height:13px; background:currentColor; -webkit-mask:var(--ic) center / contain no-repeat; mask:var(--ic) center / contain no-repeat; image-rendering:pixelated; }
+  /* the shortcut: a little key cap on the corner (1 to 7) */
+  .actions .key { position:absolute; left:-3px; top:-5px; z-index:1; min-width:12px; height:13px; display:grid; place-items:center; padding:1px 2px 0; font:14px/.8 var(--tiny); color:#000; background:#e9ecef;
+                  box-shadow:0 -2px 0 #000, 0 2px 0 #000, -2px 0 0 #000, 2px 0 0 #000, inset -2px -2px 0 rgba(0,0,0,.28); }
+  /* a stepped pixel play glyph on the face: hover, focus and the move that is running */
+  .actions.on button:is(:hover, :focus-visible)::after, .actions.on button.is-playing::after { background-image:var(--g-play-w); background-repeat:no-repeat; background-size:6px 8px; background-position:right 3px top 3px; }
+  .actions.on button.is-playing { --o:var(--rainbow); --face:var(--lime); color:#0b0f05; transform:translateY(1px); filter:drop-shadow(0 0 10px rgba(166,255,46,.6)); }
+  .actions.on button.is-playing::after { background-image:var(--g-play-k); }
+  .actions.on button.is-playing .key { background:#fff; }
+  /* before the plush exists the panel is dim and inert */
+  .actions:not(.on) button { opacity:.38; filter:grayscale(1); cursor:not-allowed; pointer-events:none; }
+
+  /* ---- plush world: the felt scene in the same chunky frame ---- */
+  .stage { position:relative; width:100%; height:100%; padding:2px; background:var(--rainbow); clip-path:var(--step6); }      /* the site's .px-cta outline, around the felt scene */
+  .stage-ring { height:100%; }
+  .frame-core { position:relative; height:100%; overflow:hidden; clip-path:var(--step6); background:#141417; }
+  .frame-core::after { content:""; position:absolute; inset:0; z-index:10; pointer-events:none; box-shadow:var(--bev); }
+  #machine { position:absolute; left:0; top:0; width:100%; height:100%; aspect-ratio:auto; }
+  /* --mach: how far the machine reaches into this window (set by layoutWorld); bar, captions and the stamp keep clear of it */
+  /* pinned (layoutWorld) to the plush window's top-right corner: the mirror of PIXEL WORLD's top-left inset */
+  .plush-tag { position:absolute; right:0; top:0; z-index:6; color:var(--yellow); text-shadow:0 2px 0 #000; pointer-events:none; }
+  /* captions ("ding!", the run steps): no box, a hard dark outline + extrusion on the letters so they read over the hazy plate */
+  .frame-core > .status { position:absolute; left:var(--mach, 0px); right:0; top:50px; bottom:auto; z-index:9; text-align:center; pointer-events:none;
+                          text-shadow:-1.5px 0 rgba(0,228,255,.75), 1.5px 0 rgba(255,73,64,.75), 2px 0 0 #07080a, -2px 0 0 #07080a, 0 2px 0 #07080a, 0 -2px 0 #07080a, 2px 2px 0 #07080a, 3px 3px 0 #07080a, 4px 4px 0 #07080a; }
+  /* idle: a faint hologram of the selected cat over the empty pedestal, "this is where it will be born" */
+  .ghost { position:absolute; left:14%; right:14%; bottom:calc(19% - 2px); z-index:2; pointer-events:none; transition:opacity .35s var(--ease-ui); }
+  .ghost::before { content:""; position:absolute; left:-30%; right:-30%; bottom:-6%; height:150%; z-index:-1;      /* the spotlight cone */
+                   background:linear-gradient(to top, rgba(0,234,219,.16), rgba(0,234,219,.04) 55%, transparent);
+                   clip-path:polygon(38% 0, 62% 0, 100% 100%, 0 100%); }
+  .ghost canvas { display:block; width:100%; height:auto; image-rendering:pixelated; opacity:.2; mix-blend-mode:screen;
+                  filter:grayscale(1) sepia(1) hue-rotate(130deg) saturate(4) brightness(1.25) drop-shadow(0 0 6px #00eadb) drop-shadow(0 0 14px rgba(0,234,219,.6));
+                  -webkit-mask:repeating-linear-gradient(to bottom, #000 0 2px, rgba(0,0,0,.45) 2px 4px); mask:repeating-linear-gradient(to bottom, #000 0 2px, rgba(0,0,0,.45) 2px 4px);
+                  animation:ghost-float 3.2s ease-in-out infinite, ghost-flicker 4.6s steps(1, end) infinite; }
+  @keyframes ghost-float { 50% { transform:translateY(-4%); } }
+  @keyframes ghost-flicker { 0%, 100% { opacity:.2; } 37% { opacity:.12; } 38% { opacity:.24; } 39% { opacity:.16; } 40% { opacity:.2; } 81% { opacity:.26; translate:2px 0; } 82% { opacity:.18; translate:0 0; } }
+  .machine.ghost-off .ghost { opacity:0; }
+  /* PLUSHIFIED! slams onto the plush window on the ding */
+  .stamp { position:absolute; left:calc(var(--mach, 0px) + (100% - var(--mach, 0px)) / 2); top:40%; z-index:8; pointer-events:none; opacity:0; transform:translate(-50%, -50%); }
+  /* no box behind it: a 2px dark outline plus a 4px hard pixel extrusion down-right (the letters keep the rainbow and the subtle RGB split) */
+  .stamp .banner-big { font-size:var(--stamp, 64px);
+    filter:drop-shadow(2px 0 0 #07080a) drop-shadow(-2px 0 0 #07080a) drop-shadow(0 2px 0 #07080a) drop-shadow(0 -2px 0 #07080a)
+           drop-shadow(1px 1px 0 #07080a) drop-shadow(1px 1px 0 #07080a) drop-shadow(1px 1px 0 #07080a) drop-shadow(1px 1px 0 #07080a); }
+  /* the plush window dims a little (to ~78%) while the stamp shows, then comes back as the plush pops out */
+  .dim { position:absolute; inset:0; z-index:5; background:rgba(0,0,0,.22); opacity:0; pointer-events:none; }
+  .stamp .banner-big::after { transform:translate(-5px, 5px); filter:drop-shadow(10px 0 0 #ff4940); }
+  .stamp .banner-big span { animation:none; }
+  .whiteout { position:fixed; inset:0; z-index:95; background:#fff; opacity:0; pointer-events:none; }
+  /* sound + music: small pixel keys */
+  /* sound + music + track: the same button system, small */
+  .sound, .music { pointer-events:auto; color:#f6f7f5; }
+  .sound { width:30px; height:30px; }
+  .sound::after { background-color:var(--face); background-image:var(--g-snd); background-repeat:no-repeat; background-size:14px 14px; background-position:50% 50%; }
+  .sound[aria-pressed="false"]::after { background-image:var(--g-mute); }
+  .music { --glyph:var(--g-note); display:inline-flex; align-items:center; gap:6px; height:30px; padding:0 13px 0 29px; font:12px/1 var(--label); letter-spacing:.06em; text-transform:uppercase; white-space:nowrap; }
+  .music::after { background-color:var(--face); background-image:var(--glyph); background-repeat:no-repeat; background-size:7px 7px; background-position:var(--gx, 13px) 50%; }
+  .music[aria-pressed="false"] { --glyph:var(--g-note-r); }
+  .music b { font-weight:400; color:var(--lime); }
+  .music[aria-pressed="false"] b { color:#ff4940; }
+  .music:hover b { color:inherit; }
+  .music.is-muted { opacity:.55; }
+  .track { display:inline-flex; align-items:center; gap:4px; height:30px; padding:0 5px 0 12px; font:12px/1 var(--label); letter-spacing:.06em; text-transform:uppercase; color:#f6f7f5; }
+  .track[hidden] { display:none; }
+  .trk-l { color:var(--muted); margin-right:2px; }
+  .trk-b { width:20px; height:20px; display:grid; place-items:center; font-size:12px; line-height:1; color:#f6f7f5; background:var(--face-hi); box-shadow:var(--bev); clip-path:var(--step4); }
+  .trk-b:is(:hover, :focus-visible) { background:#262b31; outline:none; box-shadow:var(--bev), inset 0 0 0 2px #00eadb; }
+  .trk-b:active { transform:translateY(1px); }
+  @media (max-width: 1399px) { .trk-l { display:none; } }
+  .trk-n { width:80px; margin-left:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--lime); text-align:left; }
+
+  /* ---- the machine-portal on the seam ---- */
+  /* the stage in the gutter: a stepped-pixel rainbow vortex filling the gutter (over the windows' frames, under the machine),
+     a floor glow, a pixel plinth under the machine */
+  #portal, #plinth { position:absolute; left:0; top:0; image-rendering:pixelated; image-rendering:crisp-edges; pointer-events:none; }
+  #portal { z-index:2; }
+  #plinth { z-index:2; }
+  .glow { position:absolute; left:0; top:0; z-index:2; pointer-events:none; transform:translate(-50%, -50%); mix-blend-mode:screen;
+          background:radial-gradient(closest-side, rgba(166,255,46,.34), rgba(0,228,255,.12) 55%, transparent); }
+  #portCanvas { position:absolute; border-radius:50%; }      /* placed over the rendered glass from porthole.json */
+  .mbox { position:absolute; }
+  #fly { position:fixed; left:0; top:0; z-index:40; pointer-events:none; }
+
+  /* ---- roster ---- */
+  .roster { display:flex; flex-direction:column; gap:clamp(6px, 1vh, 10px); padding:clamp(6px, 1vh, 10px) 0 clamp(8px, 1.3vh, 14px); border-top:3px solid var(--rim); }
+  /* heading row: ROSTER label + count at the left end, SELECT YOUR CAT centred on the page, the key hints at the right end */
+  .roster-head { display:grid; grid-template-columns:minmax(0, 1fr) auto minmax(0, 1fr); align-items:center; gap:16px; padding:2px 0 3px; }
+  .roster-side { justify-self:start; display:flex; align-items:baseline; gap:12px; min-width:0; }
+  .roster-lab { font:12px/1 var(--label); letter-spacing:.06em; text-transform:uppercase; color:rgba(255,255,255,.7); white-space:nowrap; }
+  .roster .count { font:12px/1 var(--label); letter-spacing:.08em; text-transform:uppercase; color:#64ff00; }
+  /* the roster IS the page grid: 13 columns of --c, the windows above span 5 / 2 / 6 of them */
+  .grid { display:grid; grid-template-columns:repeat(13, var(--c)); grid-auto-rows:var(--c); gap:var(--g); }
+  .grid > :nth-child(n+14) { translate:calc((var(--c) + var(--g)) / 2) 0; }   /* 12 under 13: centre the last row, both ends empty */
+  /* tiles stay neutral; their colour only shows on hover / selection */
+  .pick, .soon { width:100%; height:100%; padding:0; --face-bg:linear-gradient(to top, #1a1c20, #0f1114 72%); }
+  .pick:is(:hover, [aria-pressed="true"]) { --face-bg:linear-gradient(to top, color-mix(in srgb, var(--tint, #6844ff) 38%, #0f1114), #0f1114 72%); }
+  .soon { display:grid; place-items:center; --face-bg:repeating-linear-gradient(135deg, #0f1114 0 6px, #14161a 6px 12px); color:var(--faint); font:clamp(20px, 3vh, 34px)/1 var(--px); }
+  .soon span { animation:blink 1.6s steps(1, end) infinite; }
+  .soon small { position:absolute; left:0; right:0; bottom:6px; text-align:center; font:8px/1 var(--label); letter-spacing:.1em; text-transform:uppercase; }
+  .pick canvas { position:absolute; left:3px; top:3px; width:calc(100% - 6px); height:calc(100% - 6px); display:block; image-rendering:pixelated; transition:transform 90ms steps(2, end); }
+  .pick .nm { position:absolute; left:50%; bottom:3px; z-index:3; padding:3px 5px 2px; font:14px/1 var(--tiny); letter-spacing:.03em; text-transform:uppercase; white-space:nowrap;
+              color:#fff; background:#000; pointer-events:none; opacity:0; transform:translate(-50%, 3px); transition:opacity 80ms steps(2, end), transform 120ms steps(2, end); }
+  .pick:is(:hover, :focus-visible, [aria-pressed="true"]) .nm { opacity:1; transform:translate(-50%, 0); }
+  .pick:focus-visible { outline:3px solid var(--yellow); outline-offset:3px; }      /* keyboard focus: a yellow ring, distinct from the rainbow hover */
+  .pick:is(:hover, :focus-visible) canvas { transform:translateY(-3px); }
+  .pick .cursor { position:absolute; inset:-2px; z-index:4; pointer-events:none; opacity:0;
+                  box-shadow:0 -3px 0 #fff, 0 3px 0 #fff, -3px 0 0 #fff, 3px 0 0 #fff, 0 -3px 0 3px var(--yellow); }
+  .pick[aria-pressed="true"] { --o:var(--rainbow); }
+  .pick[aria-pressed="true"] .cursor { opacity:1; animation:blink .8s steps(1, end) infinite; }
+  .pick .flashp { position:absolute; inset:0; z-index:5; background:#fff; opacity:0; pointer-events:none; }
+  .roster-keys { justify-self:end; display:flex; align-items:center; gap:12px; font:14px/1 var(--tiny); letter-spacing:.04em; text-transform:uppercase; color:#fff; opacity:.55; }
+  .roster-keys span { display:flex; align-items:center; gap:4px; white-space:nowrap; }
+  kbd { display:inline-grid; place-items:center; min-width:19px; height:19px; padding:1px 4px 0; font:14px/1 var(--tiny); color:#f6f7f5; background:var(--face-hi); box-shadow:inset 0 0 0 2px #343a41, var(--bev); }
+  .roster-keys kbd:last-of-type { margin-right:6px; }
+
+  /* ---- credits: INSERT COIN while idle / attract, then the legal line ---- */
+  .credits { position:relative; padding:9px 0 6px; border-top:3px solid var(--rim); text-align:center; }
+  /* the coin prompt sits on the rule itself, like a cabinet's marquee strip: no extra height */
+  .coin { position:absolute; left:50%; top:-1.5px; margin:0; padding:0 14px; transform:translate(-50%, -50%); background:var(--bg); visibility:hidden; }
+  body.is-idle:not(.is-busy) .coin, body.is-attract .coin { visibility:visible; }
+  .coin-txt { font:12px/1 var(--label); letter-spacing:.1em; text-transform:uppercase; color:var(--yellow); white-space:nowrap; animation:blink 1.1s steps(1, end) infinite; }
+  .legal { margin:0; font-size:12px; line-height:1.3; color:var(--faint); }
+  .legal .copy { font-family:ui-sans-serif, system-ui, sans-serif; }
+  /* footer: the legal line (and the music credit) on the left, the socials in a small row in the right corner */
+  .credits { display:grid; grid-template-columns:minmax(0, 1fr) auto; grid-template-areas:"legal socials" "music socials"; column-gap:24px; align-items:center; text-align:left; }
+  .credits .legal { grid-area:legal; }
+  .music-credit { grid-area:music; margin:1px 0 0; font-size:12px; line-height:1.2; color:var(--faint); opacity:.7; }
+  .music-credit a, .credits .by { color:inherit; text-decoration:none; }
+  .music-credit a:is(:hover, :focus-visible) { color:#fff; text-decoration:underline; }
+  .socials { grid-area:socials; display:flex; align-items:center; gap:14px; }
+  .social { display:grid; place-items:center; width:22px; height:22px; color:var(--faint); transition:color 90ms steps(2, end), transform 90ms steps(2, end); }
+  .social svg { width:20px; height:20px; fill:currentColor; }
+  .social svg[fill="none"] { fill:none; }
+  .social:is(:hover, :focus-visible) { color:var(--lime); transform:translateY(-2px); outline:none; }
+  .social .giphy { opacity:.8; } .social:is(:hover, :focus-visible) .giphy { opacity:1; }   /* GIPHY keeps its colours: in grey its mark reads as a document */
+  /* the handle in the site's own type: Pixelify Sans letters, Silkscreen digits ("WC Digits"), with a pixel slash through the zero */
+  @font-face { font-family:"WC Digits"; src:url("https://fonts.gstatic.com/s/silkscreen/v6/m8JXjfVPf62XiF7kO-i9YLNlaw.woff2") format("woff2"); unicode-range:U+30-39; size-adjust:84%; font-display:swap; }
+  .credits .by { margin-left:6px; font:500 15px/1 "WC Digits", "Pixelify Sans", var(--mono); letter-spacing:.02em; color:var(--faint); white-space:nowrap; }
+  .credits .by .z { position:relative; display:inline-block; }
+  .credits .by .z::after { content:""; position:absolute; left:50%; top:50%; width:2px; height:.42em; background:currentColor; transform:translate(-50%, -50%) rotate(35deg); }
+  .credits .by b { font-weight:400; color:#e9ecef; }
+  .credits .by:is(:hover, :focus-visible) b { color:var(--lime); text-decoration:underline; outline:none; }
+
+  /* ---- HOW TO INSTALL: a pixel game menu ---- */
+  .menu { width:min(600px, calc(100vw - 32px)); max-width:none; max-height:calc(100dvh - 32px); padding:0; border:0; background:transparent; color:var(--text); overflow:visible; filter:drop-shadow(-3px 3px 0 rgba(0,228,255,.28)) drop-shadow(3px 3px 0 rgba(255,73,64,.24)) drop-shadow(0 0 24px rgba(0,234,219,.16)); }
+  .menu::backdrop { background:repeating-linear-gradient(to bottom, rgba(0,0,0,.35) 0 1px, transparent 1px 3px), rgba(5,5,10,.78); }
+  .m-frame { padding:2px; background:var(--rainbow); clip-path:var(--step6); }
+  .menu[open] .m-frame { animation:menu-in 240ms steps(4, end); }
+  @keyframes menu-in { from { transform:scale(.3, .08); opacity:0; } 50% { transform:scale(1.03, .6); opacity:1; } }
+  .m-ring { padding:0; }
+  .m-core { max-height:calc(100dvh - 60px); overflow:auto; padding:18px 22px 18px; background:linear-gradient(#111316, #0c0d0f); clip-path:var(--step6); box-shadow:var(--bev); }
+  .m-bar { display:flex; align-items:center; justify-content:space-between; gap:16px; padding-bottom:14px; border-bottom:2px solid #2b3035; }
+  .m-bar h2 { margin:0; font:26px/1 var(--px); letter-spacing:.06em; text-transform:uppercase; color:var(--yellow); text-shadow:-2px 2px 0 #00e4ff, 2px 2px 0 #ff4940, 0 4px 0 #000; }
+  .m-x { width:34px; height:34px; display:grid; place-items:center; font:14px/1 var(--label); color:#f6f7f5; }
+  .m-x:is(:hover, :focus-visible) { --o:linear-gradient(100deg, #ff453a, #ff9f0a); filter:drop-shadow(0 0 10px rgba(255,69,58,.55)); }
+  .m-lead { margin:14px 0 0; font-size:15px; line-height:1.45; color:#c8ccd0; }
+  .m-steps { list-style:none; margin:14px 0 0; padding:0; display:grid; gap:10px; }
+  .m-steps li { position:relative; display:grid; grid-template-columns:30px minmax(0, 1fr); gap:12px; align-items:start; font-size:16px; line-height:1.4; color:#e6e8ea; }
+  .m-steps li::before { content:"\25B6"; position:absolute; left:-15px; top:6px; font-size:9px; color:var(--cyan); opacity:0; }
+  .m-steps li:hover::before { opacity:1; animation:blink .7s steps(1, end) infinite; }
+  .m-steps .n { display:grid; place-items:center; width:30px; height:26px; font:20px/1 var(--mono); color:#000; background:var(--lime); box-shadow:inset -2px -2px 0 rgba(0,0,0,.3); }
+  .m-steps code { padding:0 5px; font:19px/1 var(--mono); color:var(--cyan); background:#000; }
+  .m-link { --o:var(--rainbow); display:inline-flex; align-items:center; gap:6px; margin-top:8px; height:30px; padding:0 12px; font:12px/1 var(--label); letter-spacing:.06em; text-transform:uppercase; color:var(--yellow); }
+  .m-foot { margin:16px 0 0; padding-top:12px; border-top:2px solid #2b3035; text-align:center; font:12px/1 var(--label); letter-spacing:.14em; text-transform:uppercase; color:var(--faint); }
+  .m-foot span { animation:blink 1.2s steps(1, end) infinite; }
+  /* three ways to install: tabs, command boxes with COPY, the per-cat link */
+  .m-tabs { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; margin:14px 0 0; }
+  .m-tab { min-height:34px; padding:4px 6px; font:12px/1.1 var(--label); letter-spacing:.06em; text-transform:uppercase; color:#c8ccd0; }
+  .m-tab[aria-selected="true"] { --o:var(--rainbow); --face:var(--face-hi); color:#fff; }
+  .m-tab:is(:hover, :focus-visible) { color:#fff; }
+  .m-panel { display:grid; gap:12px; margin-top:16px; }
+  .m-panel[hidden] { display:none; }
+  .m-panel > p { margin:0; font-size:15px; line-height:1.4; color:#c8ccd0; }
+  .m-panel > p.m-hint { font-size:14px; color:var(--faint); }
+  .m-cmd { --face:#050607; padding:10px 12px 12px; }
+  .m-cmd-h { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px; font:12px/1 var(--label); letter-spacing:.08em; text-transform:uppercase; color:var(--faint); }
+  .m-cmd code { display:block; font:19px/1.15 var(--mono); color:var(--cyan); overflow-wrap:anywhere; user-select:all; }
+  .m-copy { --o:var(--rainbow); flex:none; height:28px; padding:0 12px; font:12px/1 var(--label); letter-spacing:.06em; text-transform:uppercase; color:var(--lime); }
+  .m-copy:is(:hover, :focus-visible) { color:#fff; }
+  .m-copy.is-done { --o:var(--cyan); color:var(--cyan); }
+  .m-cat { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
+  .m-cat .m-name { font:20px/1 var(--px); letter-spacing:.04em; text-transform:uppercase; color:var(--yellow); }
+  .m-badge { padding:4px 8px 3px; font:12px/1 var(--label); letter-spacing:.08em; text-transform:uppercase; color:var(--cyan); background:#050607; box-shadow:inset 0 0 0 2px #2b3035; }
+  .m-acts { display:flex; flex-wrap:wrap; align-items:center; gap:12px; }
+  .m-acts .m-link { margin-top:0; height:34px; padding:0 14px; font-size:13px; }
+  .m-link[aria-disabled="true"] { --o:var(--o-n); --face:#121417; color:#6b6e78; cursor:not-allowed; }
+  .m-then { margin:18px 0 0; font:12px/1 var(--label); letter-spacing:.14em; text-transform:uppercase; color:var(--faint); }
+  .m-then + .m-steps { margin-top:10px; }
+  .m-live { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  @media (max-width: 480px) { .m-tab { letter-spacing:.02em; padding:4px 3px; } .m-core { padding:16px 14px 16px; } .m-cmd code { font-size:18px; } }
+
+  /* ---- desktop: exactly one screen; both worlds share the height that is left ---- */
+  /* The tile size drives the whole desktop layout: 13 tiles + 12 gaps = the outer width of every band. */
+  @media (min-width: 1100px) {
+    .shell { --g:8px; --c:min(calc((min(100vw, 1760px) - 2 * var(--gutter) - 12 * var(--g)) / 13), 10.5vh, 118px);
+             --W:calc(13 * var(--c) + 12 * var(--g)); max-width:calc(var(--W) + 2 * var(--gutter)); }
+    .fighter, .stage-cell { height:100%; }
+  }
+  @media (min-width: 1100px) and (min-height: 620px) {
+    .shell { height:100dvh; display:flex; flex-direction:column; }
+    .worlds { flex:1 1 auto; min-height:0; }
+  }
+  @media (min-width: 1100px) and (max-height: 619px) {
+    .shell { --c:min(calc((min(100vw, 1760px) - 2 * var(--gutter) - 12 * var(--g)) / 13), 84px); }
+    .worlds { grid-template-rows:440px auto; }
+  }
+
+  /* ---- tablet and phone: pixel world on top, the machine on the seam, plush world below ---- */
+  @media (max-width: 1099px) {
+    /* stacked header: the controls compact on top (audio left, install right), then the centred logo + title, then the purpose line */
+    .titlebar { grid-template-columns:minmax(0, 1fr) auto; grid-template-areas:"audio right" "center center" "purpose purpose"; grid-template-rows:none; row-gap:12px; padding:10px 0 14px; }
+    .tb-right { align-self:center; }
+    .audio { grid-area:audio; align-self:center; justify-self:start; }
+    .purpose { font-size:clamp(15px, 4.1vw, 18px); max-width:34em; justify-self:center; }
+    .worlds { grid-template-columns:minmax(0, 1fr); grid-template-rows:none; row-gap:0;
+              grid-template-areas:"fighter" "go" "stage" "outcome"; padding:16px 0 18px; }
+    .share-wrap { width:auto; margin:0; --go-h:52px; }
+    .worlds::before { grid-column:1; grid-row:1 / 3; margin:-16px calc(-1 * var(--gutter)) calc(-1 * var(--mw) * .5) calc(-1 * var(--gutter)); }
+    .fighter { grid-area:fighter; min-height:0; }
+    .go-block { grid-area:go; margin-top:18px; --go-h:48px; }
+    .actions button { height:40px; }
+    .actions .nm { display:block; }
+    .outcome { grid-area:outcome; margin-top:16px; flex-direction:column; align-items:stretch; gap:10px; }
+    .moves-box { margin:0; flex-direction:column; align-items:stretch; padding:9px 10px 10px; }
+    .moves-h { align-self:flex-start; }
+    .stage-cell { grid-area:stage; margin-top:calc(var(--mw) * .5); }
+    .stage { height:auto; aspect-ratio:1; }
+    #portal { display:none; }                          /* the machine sits on the seam; no gutter for the vortex */
+    /* the machine is centred on the frame's top edge: the music / sound keys move to the bottom corners */
+    .frame-core > .status { top:auto; bottom:14px; left:14px; right:14px; }
+    .f-core { display:grid; grid-template-columns:clamp(140px, 38vw, 260px) minmax(0, 1fr); grid-template-rows:auto auto 1fr;
+              grid-template-areas:"top top" "portrait name" "portrait stats"; }
+    .f-top { grid-area:top; }
+    .portrait { grid-area:portrait; flex:none; height:clamp(160px, 46vw, 250px); margin:10px 0 14px 14px; }
+    .fighter.is-running .floor { animation-name:floor-run-down; }
+    .nameplate { grid-area:name; padding:14px 12px 0; }
+    .stats { grid-area:stats; padding:12px 14px 14px; }
+    .name { font-size:clamp(22px, 5vw, 40px); }
+    .bignum { font-size:clamp(80px, 24vw, 170px); }
+    .roster { gap:12px; padding:16px 0 18px; }
+    .roster-head { grid-template-columns:minmax(0, 1fr); justify-items:center; gap:10px; padding:0; }
+    .roster-head .banner { order:-1; }                 /* SELECT YOUR CAT first, the ROSTER label / count under it */
+    .roster-side { justify-self:center; align-items:center; }
+    .roster-keys { display:none; }
+    .grid { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; }
+    .grid > :nth-child(n+14) { translate:none; }
+    .pick { flex:0 0 64px; width:64px; height:64px; }
+    .soon { display:none; }
+    .plush-tag { display:none; }
+    .empty-note { width:86%; white-space:normal; text-align:center; font-size:12px; line-height:1.4; }
+  }
+  @media (hover: none) { .go-key, .actions .key { display:none; } }
+  @media (max-width: 699px) {
+    .brand { width:140px; }
+    .tb-brand { gap:12px; }
+    .game-title { font-size:20px; padding-left:10px; }
+    .tb-right { gap:10px; }
+    .demo { display:none; }
+    .menu-btn { --glyph:none; height:32px; padding:0 12px; font-size:12px; }
+    .banner-big { font-size:clamp(28px, 9vw, 44px); }
+    .f-top { padding:10px 12px 0; }
+    .f-core { grid-template-columns:clamp(128px, 38vw, 200px) minmax(0, 1fr); }
+    .portrait { margin:9px 0 12px 12px; }
+    .nameplate { gap:5px; padding:12px 8px 0; }
+    .arrow { width:30px; height:30px; font-size:14px; }
+    .name { font-size:clamp(16px, 5.2vw, 26px); }
+    .stats { padding:10px 12px 12px; gap:6px; }
+    .stat { grid-template-columns:58px minmax(0, 1fr); gap:6px; }
+    .stat dd { gap:2px; height:8px; }
+    .result { text-align:center; font-size:19px; }
+    .actions { grid-template-columns:repeat(4, minmax(0, 1fr)); gap:10px 6px; }
+    .actions .key { display:none; }
+    .roster-side .result { white-space:normal; text-align:center; line-height:1.05; }
+    .grid { gap:5px; }
+    .pick { flex-basis:calc((100vw - 2 * var(--gutter) - 4 * 5px) / 5); width:calc((100vw - 2 * var(--gutter) - 4 * 5px) / 5); height:calc((100vw - 2 * var(--gutter) - 4 * 5px) / 5); }
+    .pick .nm { display:none; }                        /* the fighter window already names the cat */
+    .trk-l { display:none; } .trk-n { width:60px; }
+    .music { --gx:50%; width:30px; padding:0; justify-content:center; font-size:0; }   /* icon-only key in the corner; the state still reads on/off to AT */
+    .coin-txt { font-size:12px; }
+    .legal { font-size:12px; }
+    .credits { grid-template-columns:minmax(0, 1fr); grid-template-areas:"socials" "legal" "music"; row-gap:10px; text-align:center; padding-top:16px; }
+    .socials { justify-content:center; flex-wrap:wrap; }
+    .scene-label { transition:opacity .25s var(--ease-ui); }
+    .machine.busy .scene-label { opacity:0; }          /* the caption needs the floor while the machine runs */
+    .m-core { padding:14px 14px 14px; }
+    .m-bar h2 { font-size:20px; }
+    .m-steps li { font-size:15px; }
+  }
+
+  @media (max-width: 359px) { .trk-n { display:none; } .game-title { font-size:17px; } .brand { width:120px; } }
+  @media (prefers-reduced-motion: reduce) {
+    .crt::after, .banner-big span, .banner .banner-big, .go-key, .go-wrap::before, .go-face::after, .go-face::before, .go[data-state="busy"] .go-pips i, .demo::before, .menu-btn, .menu-btn::after, .arrow span, .pick[aria-pressed="true"] .cursor,
+    .name.is-in::before, .name.is-in::after, .menu[open] .m-frame, .m-steps li::before, .m-foot span, .soon span,
+    .ghost canvas, .coin-txt, .fighter.is-preview .f-top .world-tag, .fighter.is-running .floor, .result.is-preview { animation:none !important; }
+    .empty-note, .pick canvas, .pick .nm, .go-wrap, .arrow, .menu-btn, .ghost { transition:none; }
+    .go[data-state="busy"] .go-pips i { opacity:1; }
+    .pick:is(:hover, :focus-visible) canvas { transform:none; }
+    /* no burst, no flight: the plush simply fades in where it stands */
+    .scene .tray .mascot.out { animation:fade-in .3s linear forwards; }
+  }
+  @keyframes fade-in { from { transform:none; opacity:0; } to { transform:none; opacity:1; } }
+
+  /* compatibility words in neon: they light up like signs, but stay plain text (no logo styling) */
+  .neon-c, .neon-d { font-weight:inherit; white-space:nowrap; }
+  .neon-c { color:#9ff8ff; text-shadow:0 0 4px #00e4ff, 0 0 10px #00e4ff, 0 0 18px rgba(0,228,255,.55); }
+  .neon-d { color:#fff; background:linear-gradient(90deg, #ff4940, #ff9f0a, #ffe600, #62ff00, #00e4ff, #3d6bff, #ff49cf); background-size:200% 100%;
+            -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 0 5px rgba(255,255,255,.35));
+            animation:neon-flow 4s linear infinite; }
+  @keyframes neon-flow { to { background-position:-200% 0; } }
+  .neon-c { animation:neon-buzz 6s steps(1, end) infinite; }
+  @keyframes neon-buzz { 0%, 93%, 100% { opacity:1; } 94% { opacity:.55; } 95% { opacity:1; } 96% { opacity:.7; } }
+  @media (prefers-reduced-motion: reduce) { .neon-c, .neon-d { animation:none; } }
+</style>
+</head>
+<body>
+<div class="crt" aria-hidden="true"></div>
+<div class="shell">
+  <header class="titlebar">
+    <div class="tb-center">
+      <div class="tb-brand">
+        <a class="brand" href="https://weirdcats.xyz/" aria-label="Weird Cats home"><img src="machine/brand/weird-cats-felt-w400.webp" srcset="machine/brand/weird-cats-felt-w400.webp 400w, machine/brand/weird-cats-felt-w800.webp 800w" sizes="(max-width: 699px) 150px, 340px" width="400" height="59" alt="Weird Cats"></a>
+        <h1 class="game-title"><span class="sr-only">Weird Cats </span>Plush Pets</h1>
+      </div>
+    </div>
+    <p class="purpose" id="purpose">Turn your Weird Cat into a <b>plush pet</b> for <span class="neon-c">Codex</span> and your <span class="neon-d">ChatGPT Dot</span>.</p>
+    <div class="audio" id="audio" role="group" aria-label="Music and sound">
+      <button class="music" id="music" type="button" aria-pressed="true" aria-label="Music">music <b>on</b></button>
+      <div class="track" id="track" role="group" aria-label="Music track" hidden><span class="trk-l">track</span><button class="trk-b" id="trkPrev" type="button" aria-label="Previous track"><span aria-hidden="true">&#9664;</span></button><button class="trk-b" id="trkNext" type="button" aria-label="Next track"><span aria-hidden="true">&#9654;</span></button><span class="trk-n" id="trkName" aria-live="polite"></span></div>
+      <button class="sound" id="sound" type="button" aria-pressed="true" aria-label="Sound"></button>
+    </div>
+    <div class="tb-right">
+      <span class="demo" title="a preview of how every Weird Cat will get its plush">demo mode</span>
+      <button class="menu-btn" id="installBtn" type="button" aria-haspopup="dialog" aria-controls="installDlg">how to install</button>
+    </div>
+  </header>
+
+  <main class="worlds" id="worlds">
+    <div class="pixel-side">
+      <section class="fighter" id="fighter" aria-label="Selected cat">
+        <div class="f-frame"><div class="f-ring"><div class="f-core">
+          <div class="f-top"><span class="world-tag" id="fTag">pixel world</span><span class="f-idx"><b id="idx">07</b> / <span id="total">25</span></span></div>
+          <div class="portrait" id="portrait">
+            <span class="bignum" id="bignum" aria-hidden="true">07</span>
+            <div class="floor" aria-hidden="true"></div>
+            <div class="pshadow" aria-hidden="true"></div>
+            <div class="pcat"><canvas id="pixelCat" width="96" height="104" aria-label="Your pixel cat"></canvas></div>
+            <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+            <p class="empty-note">now in plush world &#9656;</p>
+            <div class="pflash" id="pflash" aria-hidden="true"></div>
+          </div>
+          <div class="nameplate">
+            <button class="arrow prev" id="prev" type="button" aria-label="Previous cat"><span aria-hidden="true">&#9664;</span></button>
+            <h2 class="name" id="name" data-text="Lucky">Lucky</h2>
+            <button class="arrow next" id="next" type="button" aria-label="Next cat"><span aria-hidden="true">&#9654;</span></button>
+          </div>
+          <dl class="stats" id="stats"></dl>
+        </div></div></div>
+      </section>
+      <div class="controls">
+        <div class="go-block">
+          <div class="go-wrap"><button class="go" id="go" type="button" data-state="idle" aria-keyshortcuts="Enter"><span class="go-face"><span class="go-txt"><i class="go-ar" aria-hidden="true"></i><span id="goTxt">PLUSHIFY</span><span class="go-pips" aria-hidden="true"><i></i><i></i><i></i></span></span><kbd class="go-key" aria-hidden="true">enter</kbd></span></button></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage-cell">
+      <section class="stage" id="stage" aria-label="Plushifier machine">
+        <div class="stage-ring">
+          <div class="frame-core scene" id="frameCore">
+            <div class="machine scene" id="machine">
+              <img class="plate" id="plate" src="machine/v2/plush/plate.webp" alt="" width="1280" height="1024">
+              <canvas id="dust" aria-hidden="true"></canvas>
+              <div class="flash" id="flash" aria-hidden="true"></div><div class="shock" id="shock" aria-hidden="true"></div>
+              <canvas id="burst" aria-hidden="true"></canvas>
+              <div class="slot slot--out" id="slotOut">
+                <div class="ghost" aria-hidden="true"><canvas id="ghostCat" width="96" height="104"></canvas></div>
+                <div class="tray">
+                  <div class="puff"></div><div class="puff"></div><div class="puff"></div>
+                  <div class="mascot" id="mascot"></div>
+                </div>
+              </div>
+              <div class="scene-label scene-label--out"><p class="label" id="outLabel" aria-live="polite">your plush is born here</p></div>
+            </div>
+            <div class="dim" id="dim" aria-hidden="true"></div>
+            <div class="status" id="status"></div>
+            <div class="stamp" id="stamp" aria-hidden="true"><p class="banner-big" data-text="Plushified!"><span>Plushified!</span></p></div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="outcome">
+      <div class="go-wrap share-wrap"><button class="go share-go" id="shareBtn" type="button" aria-haspopup="dialog" aria-keyshortcuts="S" aria-label="Share on X" disabled title="Plushify a cat first"><span class="go-face"><span class="go-txt"><span class="sh-label">Share on</span><span class="sh-xo" aria-hidden="true"><i class="sh-x"></i></span></span></span></button></div>
+      <div class="moves-box"><span class="moves-h" aria-hidden="true">moves</span><div class="actions" id="actions" role="group" aria-label="Moves: try one on your plush"></div></div>
+    </div>
+    <span class="world-tag plush-tag" id="pTag">plush world</span>
+
+    <canvas id="portal" aria-hidden="true"></canvas>
+    <div class="glow" id="glow" aria-hidden="true"></div>
+    <canvas id="plinth" aria-hidden="true"></canvas>
+    <div class="machine-rig" id="rig" aria-hidden="true">
+      <div class="mbox" id="mBox">
+        <div class="mlayer" id="mLayer">
+          <img id="mImg" src="machine/v2/diorama/idle.webp" alt="" width="1280" height="960">
+          <img class="slice" src="machine/v2/diorama/idle.webp" alt=""><img class="slice" src="machine/v2/diorama/idle.webp" alt="">
+          <canvas id="portCanvas" width="240" height="240"></canvas>
+        </div>
+        <canvas id="smoke"></canvas>
+      </div>
+    </div>
+  </main>
+
+  <section class="roster" aria-labelledby="pick-title">
+    <div class="roster-head">
+      <div class="roster-side">
+        <p class="result" id="result" aria-live="polite">pick a cat below, then hit PLUSHIFY</p>
+      </div>
+      <!-- the page's "select your cat" heading: .banner keeps the shared blink / pin / stamp-size hooks -->
+      <div class="banner">
+        <h2 class="banner-big" id="pick-title" data-text="Select your cat"><span>Select your cat</span></h2>
+      </div>
+      <div class="roster-keys" aria-hidden="true">
+        <span><kbd>&#9664;</kbd><kbd>&#9654;</kbd><kbd>&#9650;</kbd><kbd>&#9660;</kbd> move</span>
+        <span><kbd>enter</kbd> plushify</span>
+      </div>
+    </div>
+    <div class="grid" id="grid" role="group" aria-label="All Weird Cats"></div>
+  </section>
+
+  <footer class="credits">
+    <p class="coin" id="coin" aria-hidden="true"><span class="coin-txt" id="coinTxt">insert coin &#9654; press any key</span></p>
+    <p class="legal">Fan-made community project. Not affiliated with, endorsed by or sponsored by OpenAI. Codex, ChatGPT and Dots are trademarks of OpenAI. Weird Cats art <span class="copy">©</span> nett0eth.</p>
+    <p class="music-credit" id="musicCredit">Music: Itty Bitty 8 Bit, Kevin MacLeod (<a href="https://incompetech.com" target="_blank" rel="noopener noreferrer">incompetech.com</a>), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.</p>
+    <nav class="socials" aria-label="Weird Cats elsewhere"><a class="social" href="https://x.com/weirdcats_nft" target="_blank" rel="noopener noreferrer" aria-label="Weird Cats on X" title="Weird Cats on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2Zm-1.1 18.1h1.7L6.3 3.8H4.5l13.3 16.3Z"/></svg></a><a class="social" href="https://t.me/weirdcats_nft" target="_blank" rel="noopener noreferrer" aria-label="Weird Cats on Telegram" title="Weird Cats on Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-3 18-6-5-3 3v-5L19 5 6 13l-5-2Z"/></svg></a><a class="social" href="https://www.instagram.com/weirdcatsnft/" target="_blank" rel="noopener noreferrer" aria-label="Weird Cats on Instagram" title="Weird Cats on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a class="social" href="https://www.tiktok.com/@weirdcats_nft" target="_blank" rel="noopener noreferrer" aria-label="Weird Cats on TikTok" title="Weird Cats on TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2v12.2a4.8 4.8 0 1 1-4.8-4.8"/><path d="M14 2c.4 3.2 2.4 5.1 5.5 5.3"/></svg></a><a class="social" href="https://www.pinterest.com/weirdcats_nft" target="_blank" rel="noopener noreferrer" aria-label="Weird Cats on Pinterest" title="Weird Cats on Pinterest"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9.4 21.5l2.3-9.2"/><path d="M10.9 16.6c.7.6 1.6.9 2.6.9 3.1 0 5.2-2.6 5.2-6 0-3.3-2.8-5.9-6.4-5.9-4 0-6.8 2.8-6.8 6.2 0 1.5.6 2.9 1.8 3.5"/></svg></a><a class="social" href="https://giphy.com/channel/weirdcats" target="_blank" rel="noopener noreferrer" aria-label="Weird Cats on GIPHY" title="Weird Cats on GIPHY"><svg class="giphy" viewBox="0 0 24 28" aria-hidden="true" shape-rendering="crispEdges"><path fill="#00ff99" d="M1 4h3v21H1Z"/><path fill="#fff799" d="M1 1h16v3H1Z"/><path fill="#9933ff" d="M21 9h3v19h-3Z"/><path fill="#00ccff" d="M1 25h23v3H1Z"/><path fill="#ff6666" d="M16 1h3v3h3v3h2v3h-8Z"/><path fill="#552277" d="M21 10h3v3h-3Z"/></svg></a><a class="by" href="https://x.com/nett0eth" target="_blank" rel="noopener noreferrer" aria-label="by @nett0eth on X">by <b>@nett<span class="z">0</span>eth</b></a></nav>
+  </footer>
+</div>
+<canvas id="fly" aria-hidden="true"></canvas>
+<div class="whiteout" id="whiteout" aria-hidden="true"></div>
+
+<dialog class="menu" id="installDlg" aria-labelledby="dlgTitle">
+  <div class="m-frame"><div class="m-ring"><div class="m-core">
+    <div class="m-bar"><h2 id="dlgTitle">How to install</h2><button class="m-x" id="dlgClose" type="button" aria-label="Close">X</button></div>
+    <p class="m-lead">Plush pets work as animated pets in Codex and the ChatGPT desktop app, and as the look of your Dot. No terminal needed: the Codex agent does the work.</p>
+    <div class="m-tabs" role="tablist" aria-label="Install method">
+      <button class="m-tab" id="tabAsk" type="button" role="tab" aria-selected="true" aria-controls="panAsk" data-pan="panAsk">Ask Codex</button>
+      <button class="m-tab" id="tabOne" type="button" role="tab" aria-selected="false" aria-controls="panOne" data-pan="panOne" tabindex="-1">One click</button>
+    </div>
+    <div class="m-panel" id="panAsk" role="tabpanel" aria-labelledby="tabAsk">
+      <p>Paste this into a Codex chat. The agent installs all 25 cats for you.</p>
+      <div class="m-cmd">
+        <div class="m-cmd-h"><span>Prompt for Codex</span><button class="m-copy" type="button" data-copy="askTxt" aria-label="Copy the prompt">COPY</button></div>
+        <code id="askTxt">Install the Weird Cats Plush Pets into my Codex pets by following https://raw.githubusercontent.com/nett0eth/weird-cats-plush-pets/main/AGENTS.md</code>
+      </div>
+      <p class="m-hint">Only want a few? Name them in the prompt, for example "only Lucky and Prism".</p>
+    </div>
+    <div class="m-panel" id="panOne" role="tabpanel" aria-labelledby="tabOne" hidden>
+      <p>One link for the cat you have selected. It opens an Install dialog in Codex or ChatGPT.</p>
+      <div class="m-cat"><span class="m-name" id="oneName">Pick a cat</span><span class="m-badge" id="oneBadge">available at launch</span></div>
+      <div class="m-acts">
+        <a class="m-link" id="oneLink" href="#" aria-disabled="true">install &#9656;</a>
+        <button class="m-copy" type="button" id="oneCopy" data-copy="oneUrl" aria-label="Copy the install link">COPY LINK</button>
+      </div>
+      <code class="m-live" id="oneUrl"></code>
+      <p class="m-hint">Select another cat on the page, then open this again.</p>
+    </div>
+    <h3 class="m-then">Then</h3>
+    <ol class="m-steps">
+      <li><span class="n">1</span><div>Restart Codex or ChatGPT.</div></li>
+      <li><span class="n">2</span><div>Open Settings &gt; Pets and pick a cat ending in "Weird Cats Plush Pets".</div></li>
+      <li><span class="n">3</span><div>Optional: use it as the look of your Dot.</div></li>
+    </ol>
+    <span class="m-live" id="copyLive" role="status" aria-live="polite"></span>
+    <p class="m-foot"><span>press esc to close</span></p>
+  </div></div></div>
+</dialog>
+
+<script src="engine.js?v=muyw7bqs"></script>
+<script src="machine/sfx.js?v=muyw7bqs"></script>
+<script src="machine/v2/music.js?v=muyw7bqs"></script>
+<script src="machine/v2/ui-sfx.js?v=muyw7bqs"></script>
+<script src="machine/v2/share.js?v=muyw7bqs"></script>
+<script>
+// ---------- data ----------
+const FRAME_W = 96, FRAME_H = 104, FRAMES = 17;
+let cats = [], current = null, busy = false;
+const $ = id => document.getElementById(id);
+const pixelCanvas = $('pixelCat'), pctx = pixelCanvas.getContext('2d');
+const strips = {}, decoded = {};                   // key -> Promise<Image>, key -> Image once decoded
+
+function loadStrip(c) {
+  if (strips[c.key]) return strips[c.key];
+  const im = new Image(); im.src = `machine/${c.strip}`; strips[c.key] = im.decode().then(() => (decoded[c.key] = im)); return strips[c.key];
+}
+function drawFrame(ctx, im, f) { ctx.clearRect(0, 0, FRAME_W, FRAME_H); ctx.imageSmoothingEnabled = false; ctx.drawImage(im, f * FRAME_W, 0, FRAME_W, FRAME_H, 0, 0, FRAME_W, FRAME_H); }
+
+// Pixel cats turn their heads toward the cursor exactly like the site's cat strip (catwall.js):
+// strip cells 0-15 are look directions (0 = up, clockwise), cell 16 faces the viewer, and
+// safeLookDir never shows the back of the head.
+const NEUTRAL = 16;
+const FULL_LOOK = new Set(['violet', 'smoke', 'lucky', 'glitch', 'beanie']);
+const BACK_ONLY_STRAIGHT_UP = new Set(['stereo', 'hypno', 'rusty', 'spectrum']);
+function safeLookDir(dir, slug) {
+  if (!slug || FULL_LOOK.has(slug)) return dir;
+  if (dir === 0) return null;
+  if (BACK_ONLY_STRAIGHT_UP.has(slug)) return dir;
+  if (dir >= 13) return 12;
+  if (dir <= 3) return 4;
+  return dir;
+}
+const slugOf = c => c.name.toLowerCase().replace(/\s+/g, '-');
+function lookFrame(el, slug) {
+  if (!target || performance.now() - lastPointer > 2500) return NEUTRAL;      // no recent pointer: face the viewer
+  const r = el.getBoundingClientRect(); if (!r.width) return NEUTRAL;
+  const dx = target.x - (r.left + r.width / 2), dy = target.y - (r.top + r.height * .4);
+  if (Math.hypot(dx, dy) < r.width * .6) return NEUTRAL;
+  const raw = Math.round(((Math.atan2(dx, -dy) + Math.PI * 2) % (Math.PI * 2)) / (Math.PI / 8)) % 16;
+  const dir = safeLookDir(raw, slug);
+  return dir === null ? NEUTRAL : dir;
+}
+let target = null, lastPointer = 0;
+const picks = [];                                   // { cat, canvas, frame }
+// roster tiles are portraits: head and chest of the same strip cell
+const CROP = [8, 2, 80, 80];
+function drawPortrait(ctx, im, f) { ctx.clearRect(0, 0, CROP[2], CROP[3]); ctx.imageSmoothingEnabled = false; ctx.drawImage(im, f * FRAME_W + CROP[0], CROP[1], CROP[2], CROP[3], 0, 0, CROP[2], CROP[3]); }
+function tickPixel() {
+  for (const p of picks) {
+    const f = lookFrame(p.canvas, slugOf(p.cat));
+    if (f !== p.frame) { p.frame = f; strips[p.cat.key].then(im => drawPortrait(p.canvas.getContext('2d'), im, f)); }
+  }
+  if (!shown || busy) return;                        // the fighter window shows the selection (or the hovered tile)
+  const f = lookFrame(pixelCanvas, slugOf(shown)), c = shown;
+  if (f !== pixelFrame) { pixelFrame = f; strips[c.key].then(im => { if (shown === c) drawFrame(pctx, im, f); }); }
+}
+let pixelFrame = -1;
+function glitch(el) { el.classList.remove('is-glitch'); void el.offsetWidth; el.classList.add('is-glitch'); setTimeout(() => el.classList.remove('is-glitch'), 420); }
+function randomGlitch() {                            // one cat at a time every 1.5-4 s, now and then two
+  if (picks.length) { glitch(picks[Math.floor(Math.random() * picks.length)].canvas);
+    if (Math.random() < .25) setTimeout(() => glitch(picks[Math.floor(Math.random() * picks.length)].canvas), 140); }
+  setTimeout(randomGlitch, 1500 + Math.random() * 2500);
+}
+
+// ---------- roster: the fighting-game tile grid ----------
+const TINTS = ['#ff453a', '#ff9f0a', '#ffe900', '#64ff00', '#00eadb', '#008cff', '#3d6bff', '#ff49cf'];
+const tiles = [];
+async function buildGrid() {
+  cats = await (await fetch('machine/cats.json')).json();
+  cats = cats.filter(c => c.dots);                // demo: only the cats that already have a felt dot
+  const grid = $('grid');
+  $('total').textContent = String(cats.length).padStart(2, '0');
+  cats.forEach((c, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'pick'; b.dataset.key = c.key;
+    b.style.setProperty('--tint', TINTS[i % TINTS.length]);
+    b.setAttribute('aria-label', `${c.name}, plush ready`);
+    const cv = document.createElement('canvas'); cv.width = CROP[2]; cv.height = CROP[3]; b.append(cv);
+    b.append(Object.assign(document.createElement('span'), { className: 'nm', textContent: c.name }));
+    b.insertAdjacentHTML('beforeend', '<span class="cursor"></span><span class="flashp"></span>');
+    loadStrip(c).then(im => drawPortrait(cv.getContext('2d'), im, NEUTRAL));
+    b.onclick = () => commit(c);
+    b.addEventListener('pointerenter', () => { glitch(cv); previewCat(c); });
+    b.addEventListener('focus', () => { if (b.matches(':focus-visible')) previewCat(c); });   // keyboard focus previews like hover
+    b.addEventListener('blur', () => { if (!b.matches(':hover')) endPreview(); });
+    picks.push({ cat: c, canvas: cv, frame: NEUTRAL });
+    tiles.push(b); grid.append(b);
+  });
+  grid.addEventListener('pointerleave', endPreview);
+  const want = new URLSearchParams(location.search).get('cat');      // shared links: ?cat=lucky opens on that cat
+  select((want && cats.find(c => slugOf(c) === want.trim().toLowerCase().replace(/[\s_]+/g, '-'))) ?? cats.find(c => c.key === '07') ?? cats[0]);
+}
+// #result: the lime status line under the plush window. `resultBase` is what it says when nothing is being previewed.
+let resultBase = $('result').innerHTML;
+function setResult(html, preview = false) {
+  if (!preview) resultBase = html;
+  const r = $('result'); r.innerHTML = html; r.classList.toggle('is-preview', preview);
+}
+async function select(c, { dir = 0 } = {}) {
+  if (busy || !c) return;
+  current = c; windowEmpty = false;
+  for (const b of tiles) b.setAttribute('aria-pressed', String(b.dataset.key === c.key));
+  showCat(c, { dir });
+  const im = await loadStrip(c); if (busy || current !== c) return;     // a run started (or another cat was picked) while loading
+  pixelCanvas.style.opacity = shown === c ? 1 : pixelCanvas.style.opacity;
+  resetOut(); drawGhost(c, im);
+  setGo('idle');
+  setResult(`<b>${c.name}</b> is ready for the machine.`);
+}
+function drawGhost(c, im) {                          // the hologram over the empty pedestal: the selected cat, facing us
+  const g = $('ghostCat'), x = g.getContext('2d'); drawFrame(x, im, NEUTRAL);
+}
+
+// ---------- the fighter window: big portrait, name plate, index, flavour stats ----------
+let shown = null, windowEmpty = false;
+const STATS = [['weird', '#ffe600'], ['fluff', '#00e4ff'], ['glitch', '#a6ff2e']];
+const plushed = new Set();                           // cats plushified this session: FLUFF maxed out
+// WEIRD is hand-tuned for the strangest cats (stitches, spirals, rainbow drool); everyone else keeps the hashed value
+const WEIRD = { weirdo: 10, patch: 10, glitch: 9, phantom: 9, hypno: 9, spectrum: 9, prism: 9, violet: 9, slime: 8, drip: 8, orbit: 7, ash: 7, rusty: 7 };
+function statOf(c, s) {                              // deterministic 4..10 per cat and stat (FNV-1a)
+  if (s === 'fluff' && plushed.has(c.key)) return 10;
+  if (s === 'weird' && WEIRD[c.dots] != null) return WEIRD[c.dots];
+  let h = 2166136261; for (const ch of c.key + ':' + s) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); }
+  return 4 + ((h >>> 0) % 7);
+}
+function buildStats() {
+  $('stats').innerHTML = STATS.map(([s, col]) => `<div class="stat" style="--c:${col}"><dt>${s}</dt><dd data-stat="${s}">${'<i></i>'.repeat(10)}</dd></div>`).join('');
+}
+function setStats(c, animate) {
+  for (const [s] of STATS) {
+    const n = statOf(c, s), segs = [...$('stats').querySelector(`[data-stat="${s}"]`).children];
+    segs.forEach((seg, i) => {
+      const on = i < n; seg.classList.toggle('on', on);
+      if (on && animate) seg.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 60, delay: i * 26, easing: 'steps(1, end)', fill: 'backwards' });
+    });
+  }
+}
+function showCat(c, { dir = 0, preview = false } = {}) {
+  const f = $('fighter');
+  f.classList.toggle('is-preview', preview); f.classList.toggle('is-empty', windowEmpty);
+  $('fTag').textContent = preview ? 'preview' : 'pixel world';
+  const hide = windowEmpty && !preview;
+  if (shown === c) { pixelCanvas.style.opacity = hide ? 0 : 1; return; }
+  const i = cats.indexOf(c), j = shown ? cats.indexOf(shown) : -1;
+  if (!dir && j >= 0) dir = i > j ? 1 : -1;
+  shown = c;
+  const name = $('name'); name.textContent = c.name; name.dataset.text = c.name;
+  $('idx').textContent = $('bignum').textContent = String(i + 1).padStart(2, '0');
+  pixelCanvas.style.opacity = hide ? 0 : 1;
+  pixelFrame = NEUTRAL;
+  if (decoded[c.key]) drawFrame(pctx, decoded[c.key], NEUTRAL);          // synchronous when we can: plushify reads these pixels right away
+  else loadStrip(c).then(im => { if (shown === c) drawFrame(pctx, im, NEUTRAL); });
+  const reduce = REDUCE.matches;
+  setStats(c, !reduce);
+  if (reduce || j < 0 || hide) return;
+  const ease = 'cubic-bezier(.16,1,.3,1)';
+  pixelCanvas.animate([{ transform: `translateX(${dir * 34}%) scale(.92)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 300, easing: ease });
+  $('bignum').animate([{ transform: `translateX(${-dir * 24}%)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: ease });
+  name.animate([{ transform: `translateX(${dir * 14}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 220, easing: 'steps(3, end)' });
+  name.classList.remove('is-in'); void name.offsetWidth; name.classList.add('is-in');
+  for (const k of document.querySelectorAll('.corner')) k.animate([{ scale: '1.6' }, { scale: '1' }], { duration: 240, easing: 'steps(3, end)' });
+  glitch(pixelCanvas);
+}
+const TOUCH = matchMedia('(hover: none)');
+function previewCat(c) {
+  if (busy || !current || c === shown) return;
+  const pv = c !== current;
+  showCat(c, { preview: pv });
+  if (pv) { uiSfx.hover(); setResult(`<b>${c.name}</b> · ${TOUCH.matches ? 'tap' : 'click or Enter'} to pick`, true); }
+  else setResult(resultBase);
+}
+function endPreview() { if (!busy && current) { showCat(current); setResult(resultBase); } }
+function flash(el, peak = .85, ms = 320) { if (!REDUCE.matches) el.animate([{ opacity: peak }, { opacity: 0 }], { duration: ms, easing: 'cubic-bezier(.16,1,.3,1)' }); }
+function commit(c) {                                 // click or Enter on a tile: select with a flash and the confirm chord
+  if (busy) return;
+  const same = c === current;
+  select(c);
+  if (gestured) uiSfx.pick();
+  flash($('pflash'), same ? .45 : .85);
+  flash(tiles[cats.indexOf(c)].querySelector('.flashp'), .95, 260);
+}
+function moveCursor(delta, vertical) {                     // arrows: move the cursor (and the selection) through the roster
+  if (busy || !current) return;
+  const n = cats.length, i = cats.indexOf(current);
+  const j = vertical ? verticalNeighbour(i, delta) : (i + delta + n) % n;
+  if (j === i) return;
+  const focusTile = document.activeElement?.classList.contains('pick');
+  select(cats[j], { dir: vertical ? Math.sign(j - i) : delta });
+  if (gestured) uiSfx.step();
+  if (focusTile) tiles[j].focus({ preventScroll: true });
+}
+function verticalNeighbour(i, dir) {                 // the tile in the next row whose centre is closest (rows are centred)
+  const box = tiles.map(t => t.getBoundingClientRect()), rows = [...new Set(box.map(b => Math.round(b.top)))].sort((a, b) => a - b);
+  if (rows.length < 2) return i;
+  const cx = box[i].left + box[i].width / 2, want = rows[(rows.indexOf(Math.round(box[i].top)) + dir + rows.length) % rows.length];
+  let best = i, bd = Infinity;
+  box.forEach((b, k) => { if (Math.round(b.top) !== want) return; const d = Math.abs(b.left + b.width / 2 - cx); if (d < bd) { bd = d; best = k; } });
+  return best;
+}
+function resetOut() {
+  const m = $('mascot'); m.classList.remove('out'); m.replaceChildren(); meta = null;
+  m.getAnimations().forEach(x => x.cancel());
+  $('slotOut').getAnimations().forEach(x => x.cancel());
+  $('outLabel').textContent = 'your plush is born here'; setMoves(false); setShare(false);
+  $('machine').classList.remove('done', 'busy', 'ghost-off'); setMachine('idle'); $('status').textContent = '';
+  layoutCats();
+}
+
+// ---------- rendered scene: plate.webp (the set) + <state>.webp (the machine alone, same size) ----------
+const MACHINE_STATES = ['idle', 'lever-mid', 'lever-down', 'work-1', 'work-2', 'work-3', 'ding'];
+const SCENE_DIR = 'machine/v2/diorama';             // v2 renders: no back pedestal, no machine shadow, "machine" bbox in porthole.json
+const machineImgs = Object.fromEntries(MACHINE_STATES.map(n => { const im = new Image(); im.src = `${SCENE_DIR}/${n}.webp`; return [n, im]; }));
+let PORT = { w: 800, h: 600, cx: 400, cy: 300, r: 56, funnel: [400, 175], chimney: [400, 155], chute: [530, 360] }, machineState = 'idle';
+const slices = [...document.querySelectorAll('#mLayer .slice')];
+function setMachine(n) { if (n === machineState) return; machineState = n; $('mImg').src = machineImgs[n].src; for (const s of slices) s.src = machineImgs[n].src; }
+// Everything below is in image pixels of porthole.json (w x h), so a re-render at another size just works.
+// A pedestal is [x, y, px per 0.55 m]: the cat's width scales with that third number.
+const CAT_OUT = 3.3;                         // plush width in pedestal units (the 3rd number of "ped-out" = px per 0.55 m)
+const SINK_OUT = .19;                        // empty art below the plush's feet, as a share of its own height
+let FEET = null;                             // the machine's feet { l, r, y } from the idle render's alpha
+// The plush world: plush/plate.webp + plush/plush.json { w, h, "ped-out": [x, y, u] }. A re-render with other colours
+// (or another size) only needs a new plate + json: every placement below is derived from those numbers.
+const PLUSH_DIR = 'machine/v2/plush';
+let PL = { w: 1280, h: 1024, 'ped-out': [640, 665, 143] };
+async function placePorthole() {
+  const [port, pl] = await Promise.all([fetch(`${SCENE_DIR}/porthole.json`).then(r => r.json()).catch(() => ({})),
+                                        fetch(`${PLUSH_DIR}/plush.json`).then(r => r.json()).catch(() => ({}))]);
+  PORT = { ...PORT, ...port }; PL = { ...PL, ...pl };
+  PORT.w = PORT.w ?? PORT.size; PORT.h = PORT.h ?? PORT.size;
+  const r = PORT.r * .93, c = $('portCanvas');       // stay just inside the felt rim
+  Object.assign(c.style, { left: `${(PORT.cx - r) / PORT.w * 100}%`, top: `${(PORT.cy - r) / PORT.h * 100}%`,
+                           width: `${2 * r / PORT.w * 100}%`, height: `${2 * r / PORT.h * 100}%` });
+  layoutWorld();
+  machineImgs.idle.decode().then(im => { findFeet(im); layoutWorld(); }).catch(() => {});
+}
+// Two coordinate spaces:
+//  - the plush plate (#machine), in plush.json px: scaled so the plush + pedestal fill most of the window height,
+//    the pedestal centred horizontally, never leaving a gap at the frame edges;
+//  - the machine (#mBox), in porthole.json px: the full-frame state images at scale km, placed so the porthole
+//    sits exactly on the centre of the gutter between the two windows (desktop) or on the frame's top edge (stacked).
+// SEAM.chute is the chute mouth converted into plate px, so the plush still pops out of the machine's chute.
+const SEAM = { kp: 1, km: 1, chute: null, px: 0, py: 0, R: 0, body: 0 };
+function stacked() { return matchMedia('(max-width: 1099px)').matches; }
+const PED_DEPTH = 1.3;                       // pedestal body below its top centre, in pedestal units (rendered set)
+// desktop: the machine (and its vortex) at 72% of the size that fills the gutter, centred on the full-size plinth. ?machine=1 shows it full size.
+const MACHINE_K = clamp(parseFloat(new URLSearchParams(location.search).get('machine')) || .72, .3, 1);
+function layoutWorld() {
+  const core = $('frameCore'), fw = core.clientWidth, fh = core.clientHeight; if (!fw || !fh) return;
+  const st = stacked(), [pedX, pedY, u] = PL['ped-out'];
+
+  // the machine first: how far it reaches into the plush window decides where the plush stands
+  const [x0, y0, x1, y1] = PORT.machine ?? [384, 238, 982, 689];
+  const rig = $('rig'), wr = $('worlds').getBoundingClientRect(), fr = core.getBoundingClientRect();
+  const half = PORT.cx - x0;                          // the body is symmetric about the porthole; the lever and chute stick out right
+  const feetY = FEET?.y ?? y1;
+  let km, px, py, gut = null, base = null;
+  if (st) {
+    rig.style.width = ''; km = rig.offsetWidth / (x1 - x0);
+    px = fr.left - wr.left + fw * .5; py = fr.top - wr.top;                    // seam = the plush frame's top edge, centred
+  } else {
+    const sr = $('stage').getBoundingClientRect(), fg = $('fighter').getBoundingClientRect();
+    const gap = sr.left - fg.right, wh = sr.height;
+    const plH = Math.max(12, gap * .09);                                        // plinth height
+    km = Math.min(gap * 1.55 / (2 * half), (wh * .84 - plH) / (feetY - y0));  // big: fills the gutter, leaning into the plush world only
+    px = fg.right - wr.left + 8 + half * km;                                    // body starts just right of the pixel window: never covers its arrows/stats
+    SEAM.minX = fg.right - wr.left + 4;
+    py = sr.top - wr.top + wh / 2;                                              // porthole on the windows' mid-height...
+    py = Math.min(py, sr.bottom - wr.top - 10 - plH - (feetY - PORT.cy) * km);  // ...unless the plinth would leave the frame
+    py = Math.max(py, sr.top - wr.top + 4 + (PORT.cy - y0) * km);              // ...and never above the windows' top
+    gut = { l: Math.round(fg.right - wr.left), t: Math.round(sr.top - wr.top), w: Math.round(gap), h: Math.round(wh) };   // the vortex fills exactly this
+    base = { body: 2 * half * km };                                               // the plinth keeps the full size, and its bottom edge
+    base.feet = sr.bottom - wr.top + 8 - 6 * Math.max(3, Math.round(base.body / 44)); // sits just below the windows' bottom edge and their RGB shadow (see sizePlinth)
+    km *= MACHINE_K; py = base.feet - (feetY - PORT.cy) * km;                     // ...the machine shrinks onto it, same centre
+  }
+  const left = Math.round(px - (PORT.cx - x0) * km), top = Math.round(py - (PORT.cy - y0) * km);
+  px = left + (PORT.cx - x0) * km; py = top + (PORT.cy - y0) * km;
+  Object.assign(rig.style, { left: `${left}px`, top: `${top}px`, width: `${(x1 - x0) * km}px`, height: `${(y1 - y0) * km}px` });
+  Object.assign($('mBox').style, { left: `${-x0 * km}px`, top: `${-y0 * km}px`, width: `${PORT.w * km}px`, height: `${PORT.h * km}px` });
+  Object.assign(SEAM, { km, px, py, gut, body: 2 * half * km, feet: top + (feetY - y0) * km, cx: left + (PORT.cx - x0) * km, base });
+  // chimney smoke fades out before it reaches the title bar (or the PLUSHIFY button when stacked)
+  const cut = Math.round(gut ? gut.t - (top - y0 * km) + 24 : y0 * km - 30), mask = `linear-gradient(transparent ${cut - 36}px, #000 ${cut + 30}px)`;
+  Object.assign($('smoke').style, { webkitMaskImage: mask, maskImage: mask });
+  const mach = st ? 0 : Math.max(0, Math.ceil(left + (x1 - x0) * km - (fr.left - wr.left)) + 6);   // machine overhang into this window
+  core.style.setProperty('--mach', `${mach}px`);
+  // PLUSHIFIED! fits the free part of the window, up to twice the title size
+  const title = parseFloat(getComputedStyle(document.querySelector('.banner .banner-big')).fontSize) || 48;
+  core.style.setProperty('--stamp', `${Math.round(Math.min(2 * title, (fw - mach) * .86 / 7.4))}px`);
+
+  // the plush world: plush (CAT_OUT u wide, ~.8 of that tall above the top) + pedestal (PED_DEPTH u). The plush is the hero:
+  // the composition fills most of the window height, centred in the part the machine leaves free.
+  const compFrac = st ? .70 : .90, pedFrac = st ? .80 : .74;
+  const target = (mach + fw) / 2;
+  const kp0 = Math.max(fw / PL.w, fh / PL.h, fh * compFrac / ((CAT_OUT * (1 - SINK_OUT) + PED_DEPTH) * u));
+  // a short window may need the plate a touch bigger so the pedestal can reach the free centre without baring an edge
+  const kp = Math.max(kp0, Math.min(kp0 * 1.12, Math.max(target / pedX, (fw - target) / (PL.w - pedX))));
+  const pw = PL.w * kp, ph = PL.h * kp;
+  const pl = clamp(target - pedX * kp, fw - pw, 0), pt = clamp(fh * pedFrac - pedY * kp, fh - ph, 0);
+  Object.assign($('machine').style, { width: `${pw}px`, height: `${ph}px`, left: `${pl}px`, top: `${pt}px` });
+  SEAM.kp = kp;
+  const plateLeft = fr.left - wr.left + pl, plateTop = fr.top - wr.top + pt;
+  SEAM.chute = PORT.chute && [((left + (PORT.chute[0] - x0) * km) - plateLeft) / kp, ((top + (PORT.chute[1] - y0) * km) - plateTop) / kp];
+  if (!st) {                                          // PLUSH WORLD is the mirror of PIXEL WORLD: same inset, from the right edge of its window
+    const ft = $('fTag').getBoundingClientRect(), fgr = $('fighter').getBoundingClientRect(), str = $('stage').getBoundingClientRect(), tag = $('pTag');
+    tag.style.right = `${Math.round(wr.right - str.right + ft.left - fgr.left)}px`; tag.style.top = `${Math.round(str.top - wr.top + ft.top - fgr.top)}px`;
+  }
+  layoutCats(); sizeSmoke(); sizeDust(); sizePortal();
+}
+function layoutCats() {
+  // the plush stands on the rendered pedestal; its label sits on the floor in front of it
+  const { w, h } = PL, H = $('machine').clientHeight;
+  const place = (slot, label, ped, k, sink, isOut) => {
+    if (!ped) return;
+    const [x, y, u] = ped, cw = k * u;               // cat width in image px
+    Object.assign(slot.style, { left: `${x / w * 100}%`, top: `${y / h * 100}%`, width: `${cw / w * 100}%` });
+    slot.style.setProperty('--lift', `${(sink - 1) * 100}%`);
+    const chute = SEAM.chute ?? PORT.chute;
+    if (isOut && chute) {                             // the plush flies in from the chute mouth
+      const ch = cw, cy = y - ch * (1 - sink) + ch / 2;   // the tray is square
+      slot.style.setProperty('--from-x', `${(chute[0] - x) / cw * 100}%`);
+      slot.style.setProperty('--from-y', `${(chute[1] - cy) / ch * 100}%`);
+    }
+    // keep the label inside the visible part of the frame (the plate may overhang it), clear of the machine and the corner keys
+    const core = $('frameCore'), m = $('machine'); if (!H) return;
+    const mach = parseFloat(core.style.getPropertyValue('--mach')) || 0;
+    label.style.maxWidth = `${Math.max(160, stacked() ? core.clientWidth - 40 : (core.clientWidth - mach) * .86)}px`;
+    const vis = (core.clientHeight - m.offsetTop - 6) / H * 100, lh = label.offsetHeight / H * 100;
+    Object.assign(label.style, { left: `${x / w * 100}%`, top: `${Math.min((y + (PED_DEPTH - .12) * u) / h * 100, vis - lh)}%` });
+  };
+  place($('slotOut'), document.querySelector('.scene-label--out'), PL['ped-out'], CAT_OUT, SINK_OUT, true);
+}
+function findFeet(im) {                              // lowest opaque rows of the machine render = where it stands
+  const W = 200, H = Math.round(W * im.naturalHeight / im.naturalWidth), c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0, W, H);
+  const a = x.getImageData(0, 0, W, H).data, k = PORT.w / W;
+  let bottom = -1;
+  for (let y = H - 1; y >= 0 && bottom < 0; y--) for (let i = 0; i < W; i++) if (a[(y * W + i) * 4 + 3] > 200) { bottom = y; break; }
+  if (bottom < 0) return;
+  let l = W, r = -1;
+  for (let y = Math.max(0, bottom - 6); y <= bottom; y++) for (let i = 0; i < W; i++) if (a[(y * W + i) * 4 + 3] > 200) { l = Math.min(l, i); r = Math.max(r, i); }
+  FEET = { l: l * k, r: (r + 1) * k, y: (bottom + 1) * PORT.h / H };
+}
+
+// ---------- washing-machine wobble (machine layer only; pedestals and cats stay put) ----------
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)');
+const hash = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+const vnoise = t => { const i = Math.floor(t), f = t - i, u = f * f * (3 - 2 * f); return lerp(hash(i), hash(i + 1), u) * 2 - 1; };
+const smooth = t => t * t * (3 - 2 * t);
+let wob = { a: 0, tx: 0, ty: 0, px: 0, py: 0 };
+function wobble(env, tms, settle) {                  // env 0..1 strength, tms run clock, settle = ms since the ding (or -1)
+  const layer = $('mLayer'), m = $('mBox'), W = m.clientWidth, H = m.clientHeight;
+  let a = 0, tx = 0, ty = 0;
+  if (!REDUCE.matches && W) {
+    const t = tms / 1000, f = 5.4, drum = Math.sin(t * Math.PI * 2 * f + vnoise(t * 1.3) * 1.4);   // unbalanced drum, uneven load
+    if (env > 0) {
+      a = env * (1.9 * drum * (.65 + .35 * vnoise(t * 2.7 + 4)) + .6 * vnoise(t * 11 + 9));
+      const hop = Math.pow(Math.max(0, Math.sin(t * Math.PI * 2 * f + 1.1)), 8);                 // the light foot leaves the floor
+      ty = -H * .014 * env * hop * (.55 + .45 * vnoise(t * 1.9 + 2));
+      const b = Math.floor(t * 3.3), kick = hash(b + 17) > .62 ? (hash(b + 3) > .5 ? 1 : -1) * Math.exp(-(t * 3.3 - b) * 9) : 0;
+      tx = W * env * (.0045 * vnoise(t * 7 + 11) + .007 * kick);                                   // lateral jolts
+    }
+    if (settle >= 0 && settle < 700) { const d = Math.exp(-settle / 170); a += 1.3 * d * Math.sin(settle / 1000 * Math.PI * 2 * 6.5); ty -= H * .006 * d * Math.max(0, Math.sin(settle / 1000 * Math.PI * 2 * 6.5 + .8)); }
+    a = clamp(a, -2.5, 2.5);
+  }
+  const sx = W / PORT.w, sy = H / PORT.h, feet = FEET ?? { l: PORT.cx - PORT.r * 2.3, r: PORT.cx + PORT.r * 2.3, y: PORT.cy + PORT.r * 2.4 };
+  const px = (a > 0 ? feet.r : feet.l) * sx, py = feet.y * sy;          // rock on the foot it tips toward
+  wob = { a, tx, ty, px, py };
+  layer.style.transform = a || tx || ty ? `translate(${tx.toFixed(2)}px, ${ty.toFixed(2)}px) translate(${px.toFixed(1)}px, ${py.toFixed(1)}px) rotate(${a.toFixed(3)}deg) translate(${(-px).toFixed(1)}px, ${(-py).toFixed(1)}px)` : '';
+}
+function wobblePoint([x, y]) {                       // an image-px point on the machine, in scene px after the wobble
+  const m = $('mBox'), sx = m.clientWidth / PORT.w, sy = m.clientHeight / PORT.h, r = wob.a * Math.PI / 180;
+  const dx = x * sx - wob.px, dy = y * sy - wob.py;
+  return { x: wob.px + dx * Math.cos(r) - dy * Math.sin(r) + wob.tx, y: wob.py + dx * Math.sin(r) + dy * Math.cos(r) + wob.ty };
+}
+
+// ---------- spin glitch: RGB split + displaced slices, in bursts ----------
+const G = { on: false, next: 0, until: 0, swap: 0 };
+function spinGlitch(now, active) {
+  const img = $('mImg');
+  if (!active || REDUCE.matches) { if (G.on || img.style.filter) stopGlitch(); G.next = now + 250; return; }
+  if (!G.on && now > G.next) { G.on = true; G.until = now + 90 + Math.random() * 170; G.swap = 0; }
+  if (G.on && now > G.until) { stopGlitch(); G.next = now + 320 + Math.random() * 780; return; }
+  if (G.on && now - G.swap > 40) {
+    G.swap = now; const W = $('mBox').clientWidth, k = W / 800, s = (3 + Math.random() * 5) * k;
+    img.style.filter = `drop-shadow(${-s}px 0 0 rgba(0,228,255,.85)) drop-shadow(${s}px 0 0 rgba(255,73,64,.85))` + (Math.random() < .5 ? ` drop-shadow(0 ${-s * .5}px 0 rgba(98,255,0,.55))` : '');
+    const SH = ['#00e4ff', '#ff4940', '#62ff00'];
+    slices.forEach((sl, i) => {
+      if (Math.random() < .25) { sl.style.visibility = 'hidden'; return; }
+      const top = 8 + Math.random() * 70, hgt = 2 + Math.random() * 9, off = (Math.random() < .5 ? -1 : 1) * (6 + Math.random() * 16) * k;
+      Object.assign(sl.style, { visibility: 'visible', clipPath: `inset(${top}% 0 ${Math.max(0, 100 - top - hgt)}% 0)`,
+        transform: `translateX(${off.toFixed(1)}px)`, filter: `drop-shadow(${(-off * .35).toFixed(1)}px 0 0 ${SH[(i + Math.floor(now / 90)) % 3]})` });
+    });
+  }
+}
+function stopGlitch() { G.on = false; $('mImg').style.filter = ''; for (const s of slices) s.style.visibility = 'hidden'; }
+
+// ---------- chimney smoke: soft felt puffs with a faint RGB fringe ----------
+const smoke = $('smoke'), sctx = smoke.getContext('2d'); let smokePuffs = [], nextPuff = 0;
+function sizeSmoke() { const r = $('mBox').getBoundingClientRect(); smoke.width = Math.round(r.width * devicePixelRatio); smoke.height = Math.round(r.height * devicePixelRatio); }
+function emitSmoke(now, n = 1, big = 1) {
+  if (REDUCE.matches || !PORT.chimney) return;
+  const W = $('mBox').clientWidth, p = wobblePoint(PORT.chimney);
+  for (let i = 0; i < n; i++) smokePuffs.push({ t0: now + i * 70, life: 1500 + Math.random() * 1100, x: p.x + (Math.random() - .5) * W * .012, y: p.y - W * .006,
+    vx: (Math.random() * .7 - .15) * W * .00005 * 16, vy: -(.55 + Math.random() * .45) * W * .00011 * 16,
+    r0: W * (.012 + Math.random() * .006) * big, r1: W * (.04 + Math.random() * .03) * big, seed: Math.random() * 6.28, grey: 205 + Math.random() * 45 });
+}
+function drawSmoke(now) {
+  const d = devicePixelRatio; sctx.setTransform(d, 0, 0, d, 0, 0); sctx.clearRect(0, 0, smoke.width, smoke.height);
+  if (!smokePuffs.length) return;
+  smokePuffs = smokePuffs.filter(p => now - p.t0 < p.life);
+  for (const p of smokePuffs) {
+    const age = now - p.t0; if (age < 0) continue;
+    const q = age / p.life, k = age / 16, r = lerp(p.r0, p.r1, 1 - Math.pow(1 - q, 2.2));
+    const x = p.x + p.vx * k + Math.sin(age / 420 + p.seed) * r * .25, y = p.y + p.vy * k * (1 - q * .35);
+    const alpha = Math.min(1, age / 160) * Math.pow(1 - q, 1.4) * .5;
+    const lumps = [[0, 0, 1], [Math.cos(p.seed) * .55, Math.sin(p.seed) * .3 - .1, .7], [Math.cos(p.seed + 2.4) * .6, Math.sin(p.seed + 2.4) * .25 - .05, .62]];
+    for (const [ox, oy, s] of lumps) {
+      const cx = x + ox * r, cy = y + oy * r, rr = r * s;
+      for (const [dx, col, am] of [[-1.6, '0,228,255', .22], [1.6, '255,73,64', .22], [0, `${p.grey | 0},${p.grey | 0},${(p.grey - 6) | 0}`, 1]]) {
+        const g = sctx.createRadialGradient(cx + dx - rr * .25, cy - rr * .3, rr * .1, cx + dx, cy, rr);
+        g.addColorStop(0, `rgba(${col},${(alpha * am).toFixed(3)})`); g.addColorStop(.62, `rgba(${col},${(alpha * am * .8).toFixed(3)})`); g.addColorStop(1, `rgba(${col},0)`);
+        sctx.fillStyle = g; sctx.beginPath(); sctx.arc(cx + dx, cy, rr, 0, 6.283); sctx.fill();
+      }
+    }
+  }
+}
+
+// ---------- the suck-in: the pixel cat leaves the fighter window as squares that spiral into the portal ----------
+const fly = $('fly'), fctx = fly.getContext('2d');
+let parts = [];
+function sizeFly() { fly.width = innerWidth * devicePixelRatio; fly.height = innerHeight * devicePixelRatio; fly.style.width = innerWidth + 'px'; fly.style.height = innerHeight + 'px'; }
+function portalCentre() {                            // the porthole on the seam, in viewport px
+  const b = $('mBox').getBoundingClientRect(), k = b.width / PORT.w;
+  return { x: b.left + PORT.cx * k, y: b.top + PORT.cy * k };
+}
+function burstIntoMachine() {
+  const src = pixelCanvas.getBoundingClientRect(), scale = src.width / FRAME_W, c = portalCentre();
+  const data = pctx.getImageData(0, 0, FRAME_W, FRAME_H).data; parts = [];
+  const spin = 1;                                    // swirl the same way the vortex turns (clockwise)
+  for (let y = 0; y < FRAME_H; y += 3) for (let x = 0; x < FRAME_W; x += 3) {
+    const i = (y * FRAME_W + x) * 4; if (data[i + 3] < 128) continue;
+    const sx = src.left + x * scale, sy = src.top + y * scale;
+    const near = 1 - Math.hypot(sx - c.x, sy - c.y) / Math.hypot(innerWidth, innerHeight);   // the side nearest the portal goes first
+    parts.push({ sx, sy, tx: c.x + (Math.random() - .5) * 6, ty: c.y + (Math.random() - .5) * 6, c: `rgb(${data[i]},${data[i + 1]},${data[i + 2]})`,
+                 delay: (1 - near) * 420 + (x / FRAME_W) * -120 + Math.random() * 320, turn: spin * (3.4 + Math.random() * 2.2), dur: 640 + Math.random() * 260, s: 3 * scale });
+  }
+  const min = Math.min(...parts.map(p => p.delay)); for (const p of parts) p.delay -= min;
+  portColors = parts.filter((_, i) => i % 3 === 0).map(p => p.c);
+  return parts.length;
+}
+function drawFly(elapsed) {
+  const d = devicePixelRatio; fctx.setTransform(d, 0, 0, d, 0, 0); fctx.clearRect(0, 0, fly.width, fly.height);
+  let alive = 0;
+  for (const p of parts) {
+    const t = clamp((elapsed - p.delay) / p.dur); if (t >= 1) continue; alive++;
+    // polar spiral around the portal: the radius shrinks while the angle winds up faster near the end
+    const e = t * t * (3 - 2 * t), k = 1 - e, a = p.turn * t * t, cs = Math.cos(a), sn = Math.sin(a);
+    const dx = p.sx - p.tx, dy = p.sy - p.ty, x = p.tx + (dx * cs - dy * sn) * k, y = p.ty + (dx * sn + dy * cs) * k;
+    fctx.fillStyle = p.c; fctx.globalAlpha = t < .8 ? 1 : (1 - t) / .2;
+    const s = Math.max(2, p.s * (1 - t * .6)); fctx.fillRect(Math.round(x - s / 2), Math.round(y - s / 2), s, s);
+  }
+  fctx.globalAlpha = 1; return alive;
+}
+
+// ---------- the vortex in the gutter: stepped-pixel rainbow rings swirling into the machine's porthole ----------
+// Drawn at one canvas pixel per block and scaled up with image-rendering: pixelated, so every block stays crisp.
+// Concentric 2-block rings, each one a rainbow pinwheel turned a little further than the ring outside it (= spiral arms),
+// every third ring dimmed so the steps read. ~0.3 rpm at rest, ~3 rpm while the machine runs, white flash on the ding.
+// Orbiting sparks circle the eye; while it runs they spiral in. The canvas covers exactly the gutter between the windows.
+const portalCv = $('portal'), poctx = portalCv.getContext('2d');
+const plinthCv = $('plinth'), plctx = plinthCv.getContext('2d');
+const PORTAL = { w: 0, h: 0, b: 1, cx: 0, cy: 0, R: 0, rot: 0, energy: 0, target: 0, flash: 0, orbs: [], last: 0, pw: 0, pb: 1 };
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const PCOL = ['#ff4940', '#ff9f0a', '#ffe600', '#62ff00', '#00e4ff', '#008cff', '#674aff', '#ff49cf'].map(hex);
+const SPARK = ['#ffffff', '#fff3a0', '#9ffcff', '#ffb6f0'].map(hex);
+function sizePortal() {
+  const { px, py, gut, body, feet, base } = SEAM;
+  sizePlinth(base ? base.body : body, feet);
+  if (!gut) { PORTAL.w = 0; return; }
+  const P = PORTAL, b = Math.max(3, Math.round(gut.h / 110));       // block size in CSS px
+  // The doorway into the plush world: the vortex is clipped at the pixel window on the left, but on the right it runs on over the
+  // plush window's left frame (above it, under the machine) and stops short of the plush's pedestal.
+  const wr = $('worlds').getBoundingClientRect(), so = $('slotOut').getBoundingClientRect();
+  const stop = so.left - wr.left - Math.max(10, so.width * .14), discR = px + gut.h / 2 * MACHINE_K;
+  gut.pw = Math.round(Math.max(gut.w, Math.min(discR, stop) - gut.l));
+  const w = Math.ceil(gut.pw / b), h = Math.ceil(gut.h / b);
+  if (w !== P.w || h !== P.h) { P.w = portalCv.width = w; P.h = portalCv.height = h; P.img = poctx.createImageData(w, h); }
+  P.b = b; P.cx = (px - gut.l) / b; P.cy = (py - gut.t) / b; P.R = gut.h / 2 / b * MACHINE_K;
+  Object.assign(portalCv.style, { width: `${gut.pw}px`, height: `${gut.h}px`, left: `${gut.l}px`, top: `${gut.t}px` });
+  if (!P.orbs.length) P.orbs = Array.from({ length: 56 }, () => newOrb(P, Math.random()));
+}
+function newOrb(P, q = 1) { return { r: P.R * (.25 + .75 * q), a: Math.random() * 6.283, w: .5 + Math.random() * .9, col: SPARK[Math.floor(Math.random() * SPARK.length)] }; }
+function sizePlinth(body, feet) {
+  const P = PORTAL, st = stacked();
+  // plinth: a stepped platform just wider than the body, top face at the machine's feet
+  const pb = Math.max(3, Math.round(body / 44)), pw = Math.round(body * 1.08 / pb), ph = 8;
+  plinthCv.width = pw; plinthCv.height = ph; P.pw = pw; P.pb = pb; P.pin = Math.max(2, Math.round(pw * .06));
+  const pl = st ? SEAM.cx - pw * pb / 2 : Math.max(SEAM.minX ?? -1e9, SEAM.cx - pw * pb / 2);   // never slides under the pixel window
+  Object.assign(plinthCv.style, { width: `${pw * pb}px`, height: `${ph * pb}px`, left: `${Math.round(pl)}px`, top: `${Math.round(feet - 2 * pb)}px` });
+  Object.assign($('glow').style, { left: `${SEAM.cx}px`, top: `${feet + 6 * pb}px`, width: `${body * 1.7}px`, height: `${body * .3}px` });
+}
+function shade(c, k) { return [c[0] * k, c[1] * k, c[2] * k]; }
+function drawPortal(now) {
+  const P = PORTAL, reduce = REDUCE.matches;
+  const dt = P.last ? Math.min(.1, (now - P.last) / 1000) : 0; P.last = now;
+  P.energy += (P.target - P.energy) * .06; P.flash *= reduce ? 0 : .9;
+  const e = P.energy, fl = P.flash;
+  drawPlinth(reduce ? 0 : now / 1000, e);
+  if (!P.w) return;
+  // It is a whirlpool, always turning clockwise: every ring is a rainbow pinwheel cut into dashes, and the inner rings turn faster than the outer
+  // ones, so the dashes lean into spiral arms. Turns per second of the outer rim: ~2 rpm at rest, ~20 rpm while the machine runs.
+  if (!reduce) P.rot += dt * (.035 + .3 * e);
+  const { w, h, cx, cy, R } = P, d = P.img.data, TAU = Math.PI * 2, bright = .8 + .2 * e;
+  const T = reduce ? 0 : now / 1000;                                          // reduced motion: every phase below is frozen
+  const period = e > .1 ? .75 : 1.8, hue = Math.floor(T * (.7 + 3 * e));      // the inward pulse, and a slow colour cycle (a whole colour per step)
+  const br = 1 + .035 * Math.sin(T * 2.2), shim = Math.floor(T * (9 + 14 * e));   // the rings breathe a few %; the rim shimmers in steps
+  d.fill(0);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const dx = x + .5 - cx, dy = y + .5 - cy, r = Math.hypot(dx, dy); if (r > R) continue;
+    const k = Math.floor((R - r) * br / 2), q = r / R;         // k = ring index from the rim in, two blocks per ring (breathing)
+    let col;
+    if (R - r < 1) col = [0, 0, 0];                                           // stepped black outline
+    else {
+      const turn = Math.atan2(dy, dx) / TAU + k * .09 - P.rot * (1 + 2.4 * (1 - q));   // inner rings spin up to 3.4x faster: spiral arms
+      const dash = Math.floor(turn * 16) & 1;                                  // every colour wedge = a bright block and a dim block
+      const s = bright * (k % 3 === 2 ? .34 : 1) * (dash ? .5 : 1);
+      col = shade(PCOL[((Math.floor(turn * 8) + hue) % 8 + 8) % 8], s);
+      const band = Math.max(0, 1 - ((T / period + q) % 1) * 7);               // a bright band runs inward through the rings, into the eye
+      if (band > 0) col = col.map(v => v + (255 - v) * band * (.28 + .2 * e));
+      if (q < .24) { const m = Math.pow(1 - q / .24, 1.5) * (.55 + .45 * e); col = col.map(v => v + (255 - v) * m); }   // the hot eye
+      if (R - r < 3.2 && ((x * 73856093 ^ y * 19349663 ^ shim * 83492791) >>> 0) % 100 < 22) col = col.map(v => v + (255 - v) * .65);   // pixel shimmer on the rim
+      if (fl > .02) col = col.map(v => v + (255 - v) * fl);
+    }
+    const o = (y * w + x) * 4; d[o] = col[0]; d[o + 1] = col[1]; d[o + 2] = col[2]; d[o + 3] = 255;
+  }
+  poctx.putImageData(P.img, 0, 0);
+  for (const o of P.orbs) {                                                 // sparks on circular paths, spiralling in (faster the closer they get), always flowing
+    if (!reduce) {
+      o.a += dt * (.9 + o.w) * (1 + 3 * e) * Math.min(4, R / Math.max(4, o.r)) * .6;
+      o.r -= dt * (R * .07 + 26 * e) * (.6 + o.w * .5); if (o.r < 3) Object.assign(o, newOrb(P));
+    }
+    const tail = (2.6 + 3 * e) / Math.max(4, o.r);                            // a trail of about three blocks along the arc
+    for (const [a, al] of [[o.a - 3 * tail, .15], [o.a - 2 * tail, .3], [o.a - tail, .55], [o.a, 1]]) {
+      const x = Math.floor(cx + Math.cos(a) * o.r), y = Math.floor(cy + Math.sin(a) * o.r);
+      if (x < 0 || y < 0 || x >= w || y >= h) continue;
+      poctx.fillStyle = `rgba(${o.col.join(',')},${al})`; poctx.fillRect(x, y, 1, 1);
+    }
+  }
+}
+// The site's --rainbow (red, orange, yellow, green, cyan, blue, violet, pink), lightened toward white so the plinth lifts off the dark page.
+const RB = [[0, '#ff453a'], [.16, '#ff9f0a'], [.30, '#ffe900'], [.43, '#64ff00'], [.58, '#00eadb'], [.72, '#008cff'], [.85, '#6844ff'], [1, '#ff49cf']].map(([p, c]) => [p, hex(c)]);
+function rainbowAt(u) {
+  u = ((u % 1) + 1) % 1;
+  for (let i = 1; i < RB.length; i++) if (u <= RB[i][0]) { const [p0, c0] = RB[i - 1], [p1, c1] = RB[i], q = (u - p0) / (p1 - p0); return c0.map((v, j) => v + (c1[j] - v) * q); }
+  return RB[RB.length - 1][1];
+}
+const lighten = (c, m, k = 1) => `rgb(${c.map(v => Math.round((v + (255 - v) * m) * k)).join(',')})`;
+function drawPlinth(t, e) {                          // a two-step pixel platform: upper tier in the pastel site rainbow (hard 2px steps), a light neutral base
+  const w = PORTAL.pw, k = PORTAL.pin; if (!w) return;
+  const x = plctx, row = (col, x0, y, x1 = w - x0) => { x.fillStyle = col; x.fillRect(x0, y, x1 - x0, 1); };
+  x.clearRect(0, 0, w, 8);
+  const n = Math.max(1, Math.ceil((w - 2 * k) / 2)), shift = Math.floor(t * (2 + 16 * e)), lit = .94 + .06 * e;   // the rainbow drifts, and chases while the machine runs
+  for (let i = k, j = 0; i < w - k; i += 2, j++) {
+    const c = rainbowAt((j - shift) / n), cw = Math.min(2, w - k - i);
+    x.fillStyle = lighten(c, .62, lit); x.fillRect(Math.max(i, k + 1), 0, cw - (i < k + 1 ? 1 : 0), 1);   // top edge: the lightest
+    x.fillStyle = lighten(c, .4, lit); x.fillRect(i, 1, cw, 1); x.fillRect(i, 2, cw, 1);                  // top face: ~40% toward white
+    x.fillStyle = lighten(c, .18, .62 * lit); x.fillRect(i, 3, cw, 1);                                    // front of the tier, in shade
+  }
+  row('#8b939c', 1, 4); row('#3a4047', 0, 5);                                // base: 1px light top edge, top face
+  row('#2b3035', 0, 6); row('#14161a', 1, 7);                                // base front, ground shadow
+}
+
+// ---------- porthole: squares spin, then soften into felt dots ----------
+const port = $('portCanvas'), qctx = port.getContext('2d');
+let portColors = [], portSpin = 0;
+function drawPort(phase, t) {                        // phase 0 idle, 1 squares -> dots, 2 flash
+  const W = port.width, c = W / 2; qctx.clearRect(0, 0, W, W);
+  qctx.save(); qctx.beginPath(); qctx.arc(c, c, c, 0, Math.PI * 2); qctx.clip();
+  if (phase === 0) { qctx.fillStyle = 'rgba(255,255,255,.05)'; qctx.beginPath(); qctx.arc(c * .7, c * .6, c * .35, 0, Math.PI * 2); qctx.fill(); }
+  if (phase >= 1 && portColors.length) {
+    if (!REDUCE.matches) portSpin += .06 + t * .12;   // reduced motion: the felt dots hold still
+    const n = Math.min(portColors.length, 140), round = clamp((t - .25) / .6);
+    for (let i = 0; i < n; i++) {
+      const a = i * 2.399 + portSpin * (1 + (i % 5) * .08), r = (Math.sqrt(i / n) * .82) * c * (1 - round * .25);
+      const x = c + Math.cos(a) * r, y = c + Math.sin(a) * r, s = lerp(9, 15, round);
+      qctx.fillStyle = portColors[i % portColors.length];
+      if (round < .5) { qctx.fillRect(x - s / 2, y - s / 2, s, s); }
+      else { qctx.beginPath(); qctx.arc(x, y, s / 2, 0, Math.PI * 2); qctx.fill(); }
+    }
+    if (round > .5) { qctx.globalCompositeOperation = 'source-atop'; qctx.fillStyle = `rgba(255,255,255,${(round - .5) * .18})`; qctx.fillRect(0, 0, W, W); qctx.globalCompositeOperation = 'source-over'; }
+  }
+  if (phase === 2) { qctx.fillStyle = `rgba(255,248,225,${1 - t})`; qctx.fillRect(0, 0, W, W); }
+  // glass shine
+  const g = qctx.createLinearGradient(0, 0, W, W); g.addColorStop(0, 'rgba(255,255,255,.18)'); g.addColorStop(.45, 'rgba(255,255,255,0)');
+  qctx.fillStyle = g; qctx.fillRect(0, 0, W, W); qctx.restore();
+}
+
+// ---------- the run ----------
+const STEPS = ['unstitching pixels', 'felting the fur', 'sewing on the eyes', 'teaching it to blink'];
+let run = null, runId = 0;
+// Sound only after a real click / key press: attract mode (or a scripted run) before that stays silent.
+let gestured = false;
+for (const t of ['pointerdown', 'keydown']) addEventListener(t, e => { if (e.isTrusted) gestured = true; }, { capture: true, passive: true });
+const SILENT = new Proxy({}, { get: () => () => () => {} });
+const snd = () => gestured ? sfx : SILENT;
+async function plushify({ attract = false } = {}) {
+  if (busy || !current?.dots) return;
+  const reduce = REDUCE.matches, id = ++runId;
+  lastRunAttract = attract; busy = true; setGo('busy'); resetOut(); sizeFly();
+  $('machine').classList.add('ghost-off');                 // the hologram goes: the real thing is coming
+  document.body.classList.add('is-busy');
+  windowEmpty = true; showCat(current);             // the window must hold the selected cat (not a hovered one) before it empties
+  setResult(`feeding <b>${current.name}</b> to the machine...`);
+  burstIntoMachine();
+  if (reduce) { parts = []; pixelCanvas.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300 }); }   // a plain crossfade, no flight
+  pixelCanvas.style.opacity = 0; $('fighter').classList.add('is-empty', 'is-running');
+  PORTAL.target = 1;
+  const S = snd(); S.unlock(); S.intake(16); setTimeout(() => runId === id && S.lever(), 120); if (gestured) music.duck(true);
+  const cat = current;
+  const mountP = mount(cat.dots).then(() => Promise.all([...$('mascot').querySelectorAll('img')].map(i => i.decode().catch(() => {}))));
+  mountP.catch(() => {});                            // handled where the plush pops (see tickRun)
+  run = { id, cat, start: performance.now(), mountP, popped: false, attract };
+}
+function abortRun() {                                // attract mode hands control back mid-run: put everything back at rest
+  if (!run && !busy) return;
+  runId++; run = null; parts = []; bits = []; smokePuffs = [];
+  fctx.clearRect(0, 0, fly.width, fly.height); bctx.clearRect(0, 0, burst.width, burst.height);
+  wobble(0, 0, -1); stopGlitch(); drawPort(0, 0); PORTAL.target = 0;
+  for (const id of ['stamp', 'dim']) $(id).getAnimations().forEach(a => a.cancel());
+  busy = false; windowEmpty = false; document.body.classList.remove('is-busy');
+  $('fighter').classList.remove('is-empty', 'is-running'); setGo('idle');
+  if (gestured) music.duck(false);
+}
+// PLUSHIFIED!: a stamp slams onto the plush window, a two-frame white flash, FLUFF fills to 10/10
+function stampIn(reduce) {
+  const st = $('stamp');
+  st.animate(reduce
+    ? [{ opacity: 0 }, { opacity: 1, offset: .1 }, { opacity: 1, offset: .85 }, { opacity: 0 }]
+    : [{ opacity: 1, transform: 'translate(-50%, -50%) scale(1.6)', easing: 'steps(3, end)' },
+       { opacity: 1, transform: 'translate(-50%, -50%) scale(1)', offset: .18 },
+       { opacity: 1, transform: 'translate(-50%, -50%) scale(1)', offset: .82 },
+       { opacity: 0, transform: 'translate(-50%, -50%) scale(1.08)' }], { duration: reduce ? 1100 : 1000 });
+  $('dim').animate([{ opacity: 0 }, { opacity: 1, offset: .1 }, { opacity: 1, offset: .65 }, { opacity: 0 }], { duration: reduce ? 1100 : 1000 });   // a plain fade, also with reduced motion
+  if (reduce) return;
+  $('whiteout').animate([{ opacity: .9 }, { opacity: .9 }], { duration: 34 });          // ~2 frames
+  $('frameCore').animate([{ translate: '-5px 3px' }, { translate: '4px -2px' }, { translate: '-2px 1px' }, { translate: '0 0' }], { duration: 180, easing: 'steps(4, end)' });
+}
+function fillFluff(c, id) {
+  const segs = [...$('stats').querySelector('[data-stat="fluff"]').children], from = statOf(c, 'fluff');
+  plushed.add(c.key);
+  for (let i = from; i < 10; i++) setTimeout(() => {
+    if (runId !== id || shown !== c) return;
+    segs[i].classList.add('on', 'tick'); setTimeout(() => segs[i].classList.remove('tick'), 220);
+    snd().tick(i % 3);
+  }, 120 + (i - from) * 75);
+}
+function tickRun(now) {
+  if (!run) { drawPort(0, 0); return; }
+  const el = now - run.start, mach = $('machine'), S = snd(), reduce = REDUCE.matches;
+  const flying = drawFly(el);
+  const T0 = 900, T1 = 3400, T2 = 4300;           // pixels in, machine works, ding + PLUSHIFIED!, output
+  if (el < 150) setMachine('lever-mid'); else if (el < T0) setMachine('lever-down');
+  if (el > 300 && el < T1) mach.classList.add('busy');
+  if (el > 820 && !run.motor) run.motor = S.motor(T1 - 820) || true;
+  const W0 = T0 - 300, wp = clamp((el - W0) / (T1 - W0));                     // wobble: eased in, strongest mid-run, eased out
+  const env = el > W0 && el < T1 ? smooth(clamp(wp / .2)) * smooth(clamp((1 - wp) / .14)) * (.5 + .5 * Math.sin(Math.PI * wp)) : 0;
+  wobble(env, el, el >= T1 ? el - T1 : -1);
+  spinGlitch(now, el >= T0 && el < T1);
+  if (el >= T0 && el < T1 && now > nextPuff) { emitSmoke(now, 1, .8 + env * .5); nextPuff = now + 260 - env * 150 + Math.random() * 80; }
+  if (el >= T0 && el < T1) {
+    drawPort(1, (el - T0) / (T1 - T0));
+    $('status').textContent = STEPS[Math.min(STEPS.length - 1, Math.floor((el - T0) / ((T1 - T0) / STEPS.length)))] + '...';
+    const light = Math.floor(el / 180) % 3; if (light !== run.light) { run.light = light; S.tick(light); }
+    setMachine(`work-${1 + light}`);     // the three felt lights chase each other
+  } else if (el < T0) drawPort(0, 0);
+  if (el >= T1 && !mach.classList.contains('done')) {
+    mach.classList.remove('busy'); mach.classList.add('done'); setMachine('ding'); $('status').textContent = 'ding!'; S.ding();
+    PORTAL.target = 0; PORTAL.flash = reduce ? 0 : 1;
+    $('fighter').classList.remove('is-running');
+    emitSmoke(now, 3, 1.25);
+    stampIn(reduce); fillFluff(run.cat, run.id);
+  }
+  if (el >= T1 && el < T2) drawPort(2, clamp((el - T1) / 400));
+  if (el >= T2 && !run.popped) {
+    run.popped = true;
+    const { id, cat } = run;
+    run.mountP.then(() => {
+      if (runId !== id) return;                      // aborted (attract mode handed control back)
+      if (!reduce) puffs();
+      snd().popOut(); $('mascot').classList.add('out'); setTimeout(() => runId === id && celebrate(), reduce ? 300 : 640);
+      $('outLabel').innerHTML = `meet <b>${cat.name}</b>, felt edition. ${TOUCH.matches ? 'tap it' : 'move your cursor'}, it's watching.`;
+      layoutCats();
+      setTimeout(() => { if (runId !== id) return;
+        play('sparkle'); busy = false; document.body.classList.remove('is-busy'); setGo('again'); if (gestured) music.duck(false);
+        setResult(`<b>${cat.name}</b> is a plush now. try a move`);
+        setMoves(true); $('status').textContent = ''; }, reduce ? 450 : 950);
+      run = null; drawPort(0, 0); wobble(0, 0, -1); stopGlitch();
+    }, () => {                                        // the rig did not load (network, bad upload): unjam
+      if (runId !== id) return;
+      abortRun(); select(cat).then(() => setResult(`the machine jammed on <b>${cat.name}</b>. try again`));
+    });
+  }
+  if (flying === 0 && el > T0) fctx.clearRect(0, 0, fly.width, fly.height);
+}
+// ---------- the plush is born on its own pedestal: LED flash, shockwave, confetti ----------
+const burst = $('burst'), bctx = burst.getContext('2d'); let bits = [], burstStart = 0;
+function celebrate() {
+  setShare(!!window.plushShare);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, scene = $('machine').getBoundingClientRect();
+  const r = $('slotOut').querySelector('.tray').getBoundingClientRect();
+  const cx = r.left + r.width / 2 - scene.left, cy = r.top + r.height * .46 - scene.top;   // centre of the plush where it stands
+  $('flash').style.width = `${r.width * 1.9}px`;
+  {
+    snd().tada();
+    for (const [el, kf, ms] of [[$('flash'), [{ opacity: 0, transform: 'translate(-50%,-50%) scale(.3)' }, { opacity: 1, transform: 'translate(-50%,-50%) scale(1)', offset: .18 }, { opacity: 0, transform: 'translate(-50%,-50%) scale(1.35)' }], 900],
+                                [$('shock'), [{ opacity: 1, transform: 'translate(-50%,-50%) scale(.2)' }, { opacity: 0, transform: 'translate(-50%,-50%) scale(6)' }], 700]]) {
+      Object.assign(el.style, { left: `${cx}px`, top: `${cy}px` }); if (!reduce) el.animate(kf, { duration: ms, easing: 'cubic-bezier(.16,1,.3,1)' });
+    }
+    if (reduce) return;
+    const COLORS = ['#00e4ff', '#ff4940', '#62ff00', '#ffe600', '#ff3fa4', '#674aff', '#ffffff'], d = devicePixelRatio;
+    burst.width = scene.width * d; burst.height = scene.height * d; bits = [];
+    for (let i = 0; i < 90; i++) {
+      const a = Math.random() * Math.PI * 2, v = (.45 + Math.random() * 1.1) * scene.width * .0042;
+      bits.push({ x: cx, y: cy, vx: Math.cos(a) * v, vy: Math.sin(a) * v - scene.width * .0016, s: (3 + Math.random() * 6) * (scene.width / 800),
+                  c: COLORS[i % COLORS.length], round: Math.random() < .35, spin: (Math.random() - .5) * .4, rot: Math.random() * 6, life: .9 + Math.random() * .8 });
+    }
+    burstStart = performance.now();
+  }
+}
+function drawBurst(now) {
+  if (!bits.length) return;
+  const t = (now - burstStart) / 1000, d = devicePixelRatio, g = $('machine').getBoundingClientRect().width * .00009;   // ~a third of the frame per second squared
+  bctx.setTransform(d, 0, 0, d, 0, 0); bctx.clearRect(0, 0, burst.width, burst.height);
+  let alive = 0;
+  for (const b of bits) {
+    if (t > b.life) continue; alive++;
+    const k = t * 60, x = b.x + b.vx * k * (1 - t * .25), y = b.y + b.vy * k + g * k * k;
+    bctx.globalAlpha = Math.min(1, (b.life - t) / .3); bctx.fillStyle = b.c;
+    bctx.save(); bctx.translate(x, y); bctx.rotate(b.rot + b.spin * k);
+    if (b.round) { bctx.beginPath(); bctx.arc(0, 0, b.s * .55, 0, 6.283); bctx.fill(); } else bctx.fillRect(-b.s / 2, -b.s / 2, b.s, b.s);
+    bctx.restore();
+  }
+  bctx.globalAlpha = 1; if (!alive) { bits = []; bctx.clearRect(0, 0, burst.width, burst.height); }
+}
+
+function puffs() {
+  document.querySelectorAll('.puff').forEach((p, i) => p.animate([
+    { opacity: .9, transform: 'translate(0,0) scale(.4)' },
+    { opacity: 0, transform: `translate(${-40 - i * 14}px, ${-30 - i * 22}px) scale(${1.6 + i * .4})` }], { duration: 700 + i * 120, easing: 'ease-out' }));
+}
+
+// ---------- actions for the new dot ----------
+// A fighting-game move list: key cap (1-7) + 8x8 pixel icon + name. The icons are bitmaps turned into SVG masks, so they take the button's colour.
+const MOVES = ['idea', 'thinking', 'hop', 'wave', 'sparkle', 'vibe', 'nani'];
+const MOVE_UI = {
+  idea:     ['idea',    ['..####..', '.######.', '.######.', '.######.', '..####..', '...##...', '..####..', '...##...']],
+  thinking: ['think',   ['........', '........', '........', '##.##.##', '##.##.##', '........', '........', '........']],
+  hop:      ['hop',     ['########', '........', '...##...', '..####..', '.######.', '...##...', '...##...', '...##...']],
+  wave:     ['wave',    ['.#.#.#..', '.#.#.#.#', '.######.', '.#######', '.#######', '..######', '...####.', '...####.']],
+  sparkle:  ['sparkle', ['...##...', '...##...', '..####..', '########', '########', '..####..', '...##...', '...##...']],
+  vibe:     ['vibe',    ['...###..', '...##.##', '...##..#', '...##...', '...##...', '.####...', '#####...', '.###....']],
+  nani:     ['nani',    ['.#####..', '##...##.', '.....##.', '....##..', '...##...', '...##...', '........', '...##...']],
+};
+function pixelMask(rows) {
+  let d = ''; rows.forEach((r, y) => { for (let x = 0; x < r.length; x++) if (r[x] === '#') { let e = x; while (r[e] === '#') e++; d += `M${x} ${y}h${e - x}v1h-${e - x}z`; x = e; } });
+  return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'><path d='${d}'/></svg>`)}")`;
+}
+const moveBtns = [];
+MOVES.forEach((name, i) => {
+  const [label, rows] = MOVE_UI[name], b = document.createElement('button');
+  b.type = 'button'; b.dataset.move = name; b.title = `${label} (key ${i + 1})`; b.setAttribute('aria-keyshortcuts', String(i + 1)); b.setAttribute('aria-label', `${label}, key ${i + 1}`);
+  b.innerHTML = `<i class="key" aria-hidden="true">${i + 1}</i><i class="ic" aria-hidden="true"></i><span class="nm">${label}</span>`;
+  b.querySelector('.ic').style.setProperty('--ic', pixelMask(rows));
+  b.onclick = () => playMove(name); b.disabled = true; moveBtns.push(b); $('actions').append(b);
+});
+const movesOn = () => $('actions').classList.contains('on');
+function setMoves(on) { $('actions').classList.toggle('on', on); for (const b of moveBtns) b.disabled = !on; if (!on) syncMoves(null); }
+function playMove(name) { if (!movesOn() || !meta) return; play(name); uiSfx.step(); }
+let playingMove = null;                              // the move that is running lights up in the panel (engine.js keeps it in `action`)
+function syncMoves(n = typeof action !== 'undefined' && action ? action.name : null) {
+  if (n === playingMove) return; playingMove = n;
+  for (const b of moveBtns) b.classList.toggle('is-playing', b.dataset.move === n);
+}
+// touch: "tap it, it's watching": a tap on the new plush makes it look at the finger and do a move
+$('mascot').addEventListener('pointerdown', e => {
+  if (!meta || !$('mascot').classList.contains('out') || busy) return;
+  pointer = { x: e.clientX, y: e.clientY }; updateLookTarget();
+  if (e.pointerType !== 'mouse') play(MOVES[Math.floor(Math.random() * MOVES.length)]);
+});
+// PLUSHIFY states: idle (pulse) / busy (PLUSHIFYING + pips, disabled) / again (a loop arrow, back to idle on the next press)
+const GO_TEXT = { idle: 'PLUSHIFY', busy: 'PLUSHIFYING', again: 'AGAIN' };
+function setGo(state) { const b = $('go'); b.dataset.state = state; b.disabled = state === 'busy'; $('goTxt').textContent = GO_TEXT[state]; }
+$('go').style.setProperty('--loop', pixelMask(['..####..', '.#....#.', '#......#', '###....#', '.#.....#', '.......#', '.#....#.', '..####..']));
+$('go').onclick = () => { if ($('go').dataset.state === 'again') { setGo('idle'); select(current); return; } plushify(); };
+addEventListener('pointermove', e => { pointer = { x: e.clientX, y: e.clientY }; if (meta) updateLookTarget();
+  if (e.pointerType === 'mouse') { target = { x: e.clientX, y: e.clientY }; lastPointer = performance.now(); } }, { passive: true });
+addEventListener('pointerdown', e => { target = { x: e.clientX, y: e.clientY }; lastPointer = performance.now(); }, { passive: true });
+addEventListener('resize', sizeFly);
+
+let lastT = performance.now();
+function main(now) {
+  const dt = now - lastT; lastT = now;
+  tickPixel(); tickRun(now); drawPortal(now); drawDust(now); drawSmoke(now); drawBurst(now); idleTick(now);
+  if (meta) frame(clock());
+  syncMoves();
+  requestAnimationFrame(main);
+}
+// ---------- dust motes drifting through the key light ----------
+const dust = $('dust'), dctx = dust.getContext('2d'); let motes = [];
+function sizeDust() { const r = dust.getBoundingClientRect(); dust.width = r.width * devicePixelRatio; dust.height = r.height * devicePixelRatio;
+  motes = Array.from({ length: Math.round(r.width / 14) }, () => ({ x: Math.random(), y: Math.random() * .8, r: .6 + Math.random() * 1.6, s: .2 + Math.random() * .8, p: Math.random() * 6.28 })); }
+function drawDust(t) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const W = dust.width, H = dust.height, d = devicePixelRatio; dctx.clearRect(0, 0, W, H);
+  const busyBoost = $('machine').classList.contains('busy') ? 2.4 : 1;
+  for (const m of motes) {
+    m.y -= .00006 * m.s * busyBoost * 16; m.x += Math.sin(t / 2400 + m.p) * .00012; if (m.y < -.02) { m.y = .82; m.x = Math.random(); }
+    const cone = Math.max(0, 1 - Math.abs(m.x - .5) / (.22 + m.y * .25));    // brightest inside the spotlight cone
+    const a = (.12 + .5 * cone) * (.6 + .4 * Math.sin(t / 700 + m.p));
+    dctx.fillStyle = `rgba(255,246,228,${a.toFixed(3)})`; dctx.beginPath(); dctx.arc(m.x * W, m.y * H, m.r * d, 0, 6.283); dctx.fill();
+  }
+}
+addEventListener('resize', () => { layoutWorld(); sizeFly(); });
+const soundBtn = $('sound'); soundBtn.setAttribute('aria-pressed', String(!sfx.muted));
+soundBtn.onclick = () => { sfx.unlock(); sfx.setMuted(!sfx.muted); soundBtn.setAttribute('aria-pressed', String(!sfx.muted)); music.sync(); showMusic(); if (!sfx.muted) sfx.tick(1); };
+// ---------- select-screen music: starts on the first click or key press (autoplay rule), follows the global mute ----------
+const musicBtn = $('music');
+function showMusic() {
+  musicBtn.setAttribute('aria-pressed', String(music.enabled)); musicBtn.querySelector('b').textContent = music.enabled ? 'on' : 'off';
+  musicBtn.classList.toggle('is-muted', !!sfx.muted); musicBtn.title = sfx.muted ? 'sound is muted' : '';
+}
+musicBtn.onclick = () => { if (!music.playing && music.enabled) music.start(); else music.toggle(); showMusic(); };   // first press turns it on, never off
+// Music needs a user activation: touch only grants it on pointerup (not pointerdown), so arm on pointerup + keydown,
+// and keep trying on later gestures until it is really playing (a blocked play() leaves music.playing false).
+const firstGesture = e => {
+  if (music.playing) { removeEventListener('pointerup', firstGesture, true); removeEventListener('keydown', firstGesture, true); return; }
+  if (music.enabled && !e.target.closest?.('#music')) { music.start(); showMusic(); }
+};
+addEventListener('pointerup', firstGesture, true); addEventListener('keydown', firstGesture, true);
+showMusic();
+// TRACK < > name: switches between the 8-bit tracks music.js exposes (music.tracks / music.track / music.setTrack(i)); hidden until they exist
+function initTrack() {
+  const box = $('track'), ok = !!(window.music && Array.isArray(music.tracks) && music.tracks.length > 1 && typeof music.setTrack === 'function');
+  box.hidden = !ok; if (!ok) return;
+  const n = music.tracks.length, show = () => { $('trkName').textContent = $('trkName').title = music.tracks[music.track] ?? ''; };
+  try { const i = parseInt(localStorage.getItem('plush-track-v2'), 10); if (i >= 0 && i < n && i !== music.track) music.setTrack(i); } catch {}
+  const go = d => { const i = ((music.track + d) % n + n) % n; music.setTrack(i); try { localStorage.setItem('plush-track-v2', String(i)); } catch {} show(); uiSfx.step(); };
+  $('trkPrev').onclick = () => go(-1); $('trkNext').onclick = () => go(1); show();
+}
+window.initTrackControl = initTrack; initTrack();
+
+// ---------- keyboard first: arrows move the cursor, Enter / Space is PRESS START ----------
+$('prev').onclick = () => moveCursor(-1);
+$('next').onclick = () => moveCursor(1);
+const ARROWS = { ArrowLeft: [-1, false], ArrowRight: [1, false], ArrowUp: [-1, true], ArrowDown: [1, true] };
+addEventListener('keydown', e => {
+  if (e.altKey || e.ctrlKey || e.metaKey || $('installDlg').open || document.querySelector('dialog.psh[open]')) return;
+  if ((e.key === 's' || e.key === 'S') && !$('shareBtn').disabled) { e.preventDefault(); if (!e.repeat) $('shareBtn').click(); return; }
+  const t = e.target, pick = t.closest?.('.pick'), control = t.closest?.('button, a, input, textarea, select');
+  if (/^[1-7]$/.test(e.key) && movesOn()) { e.preventDefault(); if (!e.repeat) playMove(MOVES[+e.key - 1]); return; }   // 1-7 = the MOVES panel
+  if (ARROWS[e.key]) { e.preventDefault(); moveCursor(...ARROWS[e.key]); return; }
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  if (pick) {                                        // Enter on a tile selects it (native click); on the selected tile it starts the machine
+    if (pick.dataset.key === current?.key) { e.preventDefault(); if (!e.repeat) $('go').click(); }
+    return;
+  }
+  if (control) return;                               // buttons and links keep their own Enter / Space
+  e.preventDefault(); if (!e.repeat) $('go').click();
+});
+
+// ---------- SHARE ON X: the card + GIF dialog lives in machine/v2/share.js ----------
+function setShare(on) {
+  const b = $('shareBtn'), w = b.parentElement; b.disabled = !on; b.title = on ? 'Share your plush on X (S)' : 'Plushify a cat first';
+  w.classList.remove('is-live'); if (on) { void w.offsetWidth; w.classList.add('is-live'); }
+}
+$('shareBtn').onclick = () => {
+  if (!current || !window.plushShare || $('shareBtn').disabled) return;
+  const url = `${location.origin}${location.pathname}?cat=${encodeURIComponent(slugOf(current))}`;
+  plushShare.open({ cat: current, stats: { weird: statOf(current, 'weird'), fluff: 10, glitch: statOf(current, 'glitch') }, url }); uiSfx.open?.();
+};
+addEventListener('plushshare:close', () => { uiSfx.close?.(); $('shareBtn').focus({ preventScroll: true }); });
+
+// ---------- HOW TO INSTALL: a pixel game menu (modal, Esc or X closes, Tab stays inside) ----------
+const dlg = $('installDlg');
+$('installBtn').onclick = () => { fillOneClick(); dlg.showModal(); uiSfx.open(); $('dlgClose').focus(); };
+$('dlgClose').onclick = () => dlg.close();
+dlg.addEventListener('close', () => uiSfx.close());
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });   // a click on the backdrop
+dlg.addEventListener('keydown', e => {
+  if (e.key !== 'Tab') return;
+  const f = [...dlg.querySelectorAll('a[href], button:not(:disabled)')].filter(el => !el.closest('[hidden]') && el.tabIndex >= 0), first = f[0], last = f[f.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
+
+// install tabs: ASK CODEX / ONE CLICK (click, or arrow keys / Home / End on the tab row)
+const tabs = [...dlg.querySelectorAll('.m-tab')];
+function showTab(t, focus) {
+  for (const b of tabs) {
+    const on = b === t;
+    b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1;
+    $(b.dataset.pan).hidden = !on;
+  }
+  if (focus) t.focus();
+}
+for (const t of tabs) t.addEventListener('click', () => { showTab(t); uiSfx.move(); });
+dlg.querySelector('.m-tabs').addEventListener('keydown', e => {
+  const i = tabs.indexOf(document.activeElement); if (i < 0) return;
+  const to = { ArrowRight: (i + 1) % tabs.length, ArrowLeft: (i + tabs.length - 1) % tabs.length, Home: 0, End: tabs.length - 1 }[e.key];
+  if (to === undefined) return;
+  e.preventDefault(); showTab(tabs[to], true); uiSfx.move();
+});
+
+// ONE CLICK: the codex://pets/install link for the selected cat (the app takes exactly these four parameters and an https image)
+const LAUNCHED = true;                               // the GitHub repo is public (2026-10-01): the one-click links are live
+const PLUSH_DESC = 'Felt Weird Cat head from the Weird Cats Plush Pets community pack: floats, blinks, thinks in three dots and lights a bulb when the work is ready.';
+const PLUSH_RAW = 'https://raw.githubusercontent.com/nett0eth/weird-cats-plush-pets/main/pets';
+const petSlug = c => c.name.toLowerCase().replace(/\s+/g, '-');
+const deepLink = c => 'codex://pets/install?' + [
+  ['name', `${c.name} - Weird Cats Plush Pets`], ['description', PLUSH_DESC],
+  ['imageUrl', `${PLUSH_RAW}/weird-cats-plush-${petSlug(c)}/spritesheet.webp`], ['spriteVersionNumber', '2'],
+].map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&');
+function fillOneClick() {
+  const c = current || cats[0], a = $('oneLink');
+  $('oneBadge').hidden = LAUNCHED;
+  if (!c) return;
+  $('oneName').textContent = c.name;
+  $('oneUrl').textContent = deepLink(c);
+  a.textContent = `install ${c.name} ▸`;
+  a.href = deepLink(c);
+  if (LAUNCHED) a.removeAttribute('aria-disabled'); else a.setAttribute('aria-disabled', 'true');
+}
+dlg.querySelector('#oneLink').addEventListener('click', e => { if (!LAUNCHED) e.preventDefault(); });   // not live while the repo is private
+
+// COPY buttons: navigator.clipboard, with a visible COPIED on the button (and a polite announcement)
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch {}
+  const ta = Object.assign(document.createElement('textarea'), { value: text });   // fallback for insecure origins / older webviews
+  ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0'; dlg.append(ta); ta.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch {}
+  ta.remove(); return ok;
+}
+for (const b of dlg.querySelectorAll('.m-copy')) {
+  const label = b.textContent;
+  b.addEventListener('click', async () => {
+    const ok = await copyText($(b.dataset.copy).textContent.trim());
+    b.textContent = ok ? 'COPIED' : 'PRESS CTRL+C'; b.classList.toggle('is-done', ok);
+    $('copyLive').textContent = ok ? 'Copied to the clipboard' : 'Copy failed. Select the text and copy it by hand.';
+    if (ok) uiSfx.confirm();
+    clearTimeout(b._t); b._t = setTimeout(() => { b.textContent = label; b.classList.remove('is-done'); $('copyLive').textContent = ''; }, 1600);
+  });
+}
+
+// ---------- attract mode: after 20 s without input the cabinet plays itself; any input hands control straight back ----------
+const IDLE_MS = Math.max(1000, Number(new URLSearchParams(location.search).get('idle')) || 20000);
+let lastInput = performance.now(), attract = null, attractId = 0, lastXY = null, lastRunAttract = false;
+const wait = ms => new Promise(r => setTimeout(r, ms));
+$('coinTxt').textContent = TOUCH.matches ? 'insert coin ▶ tap to play' : 'insert coin ▶ press any key';
+function wake(e) {
+  if (e.type === 'pointermove') {                    // a real move, not a layout-shift echo under a still cursor
+    const p = [e.clientX, e.clientY], moved = !lastXY || Math.hypot(p[0] - lastXY[0], p[1] - lastXY[1]) > 3; lastXY = p; if (!moved) return;
+  }
+  lastInput = performance.now();
+  if (!attract) return;
+  stopAttract();
+  if (e.type === 'keydown') { e.preventDefault(); e.stopPropagation(); }   // the key that wakes the cabinet only wakes it
+}
+for (const t of ['keydown', 'pointerdown', 'pointermove', 'wheel', 'touchstart']) addEventListener(t, wake, { capture: true, passive: t !== 'keydown' });
+function idleTick(now) {
+  const idle = now - lastInput;
+  document.body.classList.toggle('is-idle', !gestured || idle > 6000 || !!attract);
+  if (!attract && !busy && current && !document.querySelector('dialog[open]') && !document.hidden && idle > IDLE_MS) startAttract();
+}
+function startAttract() {
+  attract = { id: ++attractId, prev: current, changed: false };
+  document.body.classList.add('is-attract');
+  attractLoop(attract.id);
+}
+async function attractLoop(id) {
+  const live = () => attract?.id === id;
+  while (live()) {
+    const dir = Math.random() < .5 ? -1 : 1;
+    for (let i = 0; i < 3; i++) {                    // the cursor walks across three tiles...
+      await wait(480); if (!live()) return;
+      attract.changed = true; moveCursor(dir);
+    }
+    await wait(560); if (!live()) return;
+    commit(cats[Math.floor(Math.random() * cats.length)]);   // ...then picks one at random
+    await wait(800); if (!live()) return;
+    plushify({ attract: true });
+    while (live() && busy) await wait(200);
+    await wait(4200);                                // let the new plush show off, then go again
+  }
+}
+function stopAttract() {
+  const a = attract; attract = null; attractId++;
+  document.body.classList.remove('is-attract');
+  if (busy && lastRunAttract) abortRun();            // only ever cancels a run the attract mode started
+  lastRunAttract = false;
+  if (a?.changed && a.prev && !busy) select(a.prev); // back to the player's own cat
+}
+
+buildStats();
+placePorthole(); buildGrid().then(() => { sizeFly(); layoutWorld(); requestAnimationFrame(main); setTimeout(randomGlitch, 1500); });
+document.fonts?.ready.then(layoutWorld);
+window.plushifier = { plushify, select: key => select(cats.find(c => c.key === key)),
+  state: () => ({ busy, attract: !!attract, rot: PORTAL.rot, parts: parts.length, bits: bits.length, current: current?.key, gestured, music: music.playing }) };
+</script>
+<script>
+// keep the title's dim-blink and the ENTER key cap in exact phase: pin both to the document timeline's zero
+(() => {
+  const pin = () => document.querySelectorAll('.banner .banner-big, .go-key').forEach(el => el.getAnimations().forEach(a => { if (a.startTime !== 0) a.startTime = 0; }));
+  addEventListener('load', pin); setInterval(pin, 500);
+})();
+</script>
+</body>
+</html>
