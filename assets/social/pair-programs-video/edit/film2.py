@@ -58,7 +58,7 @@ def flash(img, f, f0, n=4, amt=.85, col=(255, 255, 255)):
 # ---------------- art ----------------
 def rgba_np(im):
     a = np.array(im.convert('RGBA')).astype(np.float32); return np.dstack([a[..., 2::-1], a[..., 3]])
-logo_im = Image.open(D + 'logo.png'); logo_im = logo_im.crop(logo_im.getchannel('A').getbbox())
+logo_im = Image.open(D + 'logo_new.png'); logo_im = logo_im.crop(logo_im.getchannel('A').getbbox())
 LOGO = rgba_np(logo_im)
 def logo_at(img, cx, cy, w, alpha=1.0):
     l = cv2.resize(LOGO, (w, int(w * LOGO.shape[0] / LOGO.shape[1])), interpolation=cv2.INTER_AREA); paste(img, l, cx, cy, 1, alpha)
@@ -66,10 +66,10 @@ _wm = None
 def wm(img, alpha=1.0):
     global _wm
     if _wm is None:
-        w = 230; l = cv2.resize(LOGO, (w, int(w * LOGO.shape[0] / LOGO.shape[1])), interpolation=cv2.INTER_AREA)
+        w = 330; l = cv2.resize(LOGO, (w, int(w * LOGO.shape[0] / LOGO.shape[1])), interpolation=cv2.INTER_AREA)
         a = cv2.GaussianBlur(cv2.dilate(l[..., 3], np.ones((5, 5), np.uint8)), (0, 0), 5)
         _wm = (l, np.dstack([np.zeros(l.shape[:2] + (3,), np.float32), np.clip(a * 1.6, 0, 255) * .75]))
-    l, sh = _wm; cx, cy = 40 + l.shape[1] / 2, 26 + l.shape[0] / 2
+    l, sh = _wm; cx, cy = 44 + l.shape[1] / 2, 44 + l.shape[0] / 2
     paste(img, sh, cx, cy + 3, 1, alpha); paste(img, l, cx, cy, 1, alpha)
 
 # hero strip (9 head directions)
@@ -178,7 +178,7 @@ def window_layer(t):
     dr.rectangle((21, 60, 19 + w, 76), fill=(28, 31, 38, 255))
     for k, c in enumerate([(236, 95, 90), (240, 190, 70), (90, 200, 100)]):
         dr.ellipse((46 + k * 32, 40, 64 + k * 32, 58), fill=c + (255,))
-    dr.text((20 + w / 2, 49), "weird-agent  ~/mint-site", font=SG, fill=(150, 156, 170, 255), anchor='mm')
+    dr.text((20 + w / 2, 49), "codex  ~/mint-site", font=SG, fill=(150, 156, 170, 255), anchor='mm')
     x0, y = 50, 96; LH = 50
     if t >= P0 - .3:
         n = int(len(PROMPT) * min(1, max(0, (t - P0) / (P1 - P0))))
@@ -237,8 +237,8 @@ def hook(f):
         slam(img, f, T(.15), T(2.0), 'THIS IS', 110, 400, 150, left=True)
         slam(img, f, T(.6), T(2.0), 'AN NFT.', 110, 570, 150, left=True, shake=30)
     else:
-        slam(img, f, T(2.0), T(3.6), 'NOW IT', 110, 400, 150, left=True)
-        slam(img, f, T(2.35), T(3.6), 'HAS A JOB.', 110, 570, 150, YEL, left=True, shake=34)
+        slam(img, f, T(2.0), T(3.6), 'NOW IT\'S A', 110, 400, 150, left=True)
+        slam(img, f, T(2.35), T(3.6), 'CODEX PET.', 110, 570, 150, YEL, left=True, shake=34)
     flash(img, f, T(2.0), 5, .8)
     if t > 3.75: a = (t - 3.75) / .25; img[:] = img * (1 - a) + 255 * a
     wm(img)
@@ -272,10 +272,12 @@ def term(f):
     else:
         fps = 6 if st in ('work', 'wait', 'review') else 8
         draw_pet(img, HERO, {'failed': 'failed', 'wait': 'wait', 'review': 'review', 'work': 'work', 'wave': 'wave'}[st], (t - ts), PS, x, FLOORY)
+    if 4.5 <= t < 20.0:
+        paste(img, text_layer('CODEX PET', 40, YEL), PET_X, FLOORY + 40)
     # titles (right column)
     TX = 1590
-    slam(img, f, T(4.5), T(5.95), 'YOUR CAT', TX, 190, 92)
-    slam(img, f, T(4.8), T(5.95), 'MOVED IN.', TX, 300, 92, YEL)
+    slam(img, f, T(4.5), T(5.95), 'YOUR CODEX', TX, 190, 92)
+    slam(img, f, T(4.8), T(5.95), 'HAS A PET.', TX, 300, 92, YEL)
     slam(img, f, T(6.0), T(9.95), 'IT WORKS', TX, 190, 92)
     slam(img, f, T(6.3), T(9.95), 'WHEN YOU WORK.', TX, 300, 80, YEL)
     slam(img, f, T(10.0), T(12.95), 'IT PANICS', TX, 190, 92, shake=40)
@@ -323,15 +325,15 @@ def outro(f):
         yy = np.linspace(-1, 1, H)[:, None]; img *= (1 - .25 * yy ** 2)[..., None]
         FY = 1020
         draw_pet(img, HERO, 'wave' if t < 27.4 else 'jump', t - 26.0, 3.3, W / 2, FY)
-        slam(img, f, T(26.0), T(28.5), 'YOUR NFT', W / 2, 150, 120)
-        slam(img, f, T(26.35), T(28.5), 'NOW PAIR-PROGRAMS.', W / 2, 290, 110, YEL, shake=34)
+        slam(img, f, T(26.0), T(28.5), 'YOUR NFT.', W / 2, 150, 120)
+        slam(img, f, T(26.35), T(28.5), 'YOUR CODEX PET.', W / 2, 290, 120, YEL, shake=34)
         flash(img, f, T(26.0), 5, .8)
         wm(img)
         return img
     img = np.zeros((H, W, 3), np.float32) + np.array(CHAR, np.float32)
     u = eo((t - 28.5) / .35)
-    l = cv2.resize(LOGO, (int(780 * (1.25 - .25 * u)), int(780 * (1.25 - .25 * u) * LOGO.shape[0] / LOGO.shape[1])), interpolation=cv2.INTER_AREA)
-    paste(img, l, W / 2, 420, 1, u)
+    l = cv2.resize(LOGO, (int(1150 * (1.25 - .25 * u)), int(1150 * (1.25 - .25 * u) * LOGO.shape[0] / LOGO.shape[1])), interpolation=cv2.INTER_AREA)
+    paste(img, l, W / 2, 470, 1, u)
     slam(img, f, T(29.0), 10 ** 6, 'WEIRDCATS.XYZ', W / 2, 820, 96, WHITE, fade=1)
     slam(img, f, T(29.5), 10 ** 6, 'CODEX PETS FOR HOLDERS. SOON.', W / 2, 935, 56, YEL, fade=1)
     flash(img, f, T(28.5), 4, .7)
