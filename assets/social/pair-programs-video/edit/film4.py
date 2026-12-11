@@ -208,7 +208,7 @@ def draw_window(img, t, dx=0, dy=0):
     paste(img, lay, cx + dx, cy + dy)
 
 FLOORY = 1000
-PET_X = 1590; PS = 2.9
+PET_X = 1590; PS = 3.4
 
 # ---------------- frames ----------------
 def hook(f):
@@ -499,7 +499,7 @@ def plush(f):
     t = f / FPS; ms = 8000 + (t - 30.6) * 1400
     src = capframe('plush', ms)
     u = ease((t - 30.6) / 1.0); z = 1.45 + .25 * u
-    img, view = camview(src, 900, 215, z, 1280)
+    img, view = camview(src, 800, 225, z, 1280)
     cur_on(img, capcursor('plush', ms), view); shade(img)
     slam(img, f, T(30.7), T(35.0), 'THEN MAKE IT', W / 2, 860, 96, fade=2)
     slam(img, f, T(31.1), T(35.0), 'A PLUSH.', W / 2, 975, 110, YEL, fade=2, shake=30)
