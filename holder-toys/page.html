@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weird Cats holder toys preview</title>
+<meta name="claude:search" content="Preview of two holder toys for revealed Weird Cats NFTs: a Codex Pet built from each cat's own head-turn art, and a pixel plush version. Pick a token, watch the pet follow the cursor, play its animation rows and see its full sprite sheet. Dark pixel-art toy shop look.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful toy shop, short lines, holder talk
+   IDEA: the claw-machine prize counter: pick your cat, get its toys
+   PICTURE: the live pet itself, big, following the cursor; plush beside it
+   COLOUR and TYPE: site charcoal #0c0d0f, token background as the stage colour, cyan accent; Silkscreen titles, Space Grotesk body
+   LAYOUT: token chips, then stage (pet | plush), state buttons, sheet, install steps */
+:root{color-scheme:dark;--bg:#0c0d0f;--panel:#16181c;--ink:#eceae2;--dim:#9aa0a8;--acc:#55e6f0;--line:#2a2e35}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Space Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.px{font-family:Silkscreen,monospace;font-weight:400;letter-spacing:.02em}
+h1{font-size:clamp(28px,5vw,46px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+h2{font-size:22px;margin:0 0 12px}
+.band{padding:clamp(22px,4vw,52px) max(5vw,16px);max-width:1240px;margin:0 auto}
+.lede{color:var(--dim);max-width:62ch;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{display:flex;align-items:center;gap:8px;background:var(--panel);border:2px solid var(--line);color:var(--ink);padding:6px 12px 6px 6px;font:15px Silkscreen,monospace;cursor:pointer;min-height:44px}
+.chip img{width:34px;height:34px;image-rendering:pixelated}
+.chip[aria-pressed=true]{border-color:var(--acc)}
+.chip:focus-visible,.st:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.stage{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;margin-top:22px}
+.card{background:var(--panel);border:2px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:12px}
+.box{position:relative;aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden;border:2px solid #000}
+.pet{width:384px;height:416px;max-width:92%;aspect-ratio:192/208;height:auto;background-repeat:no-repeat;image-rendering:pixelated;background-size:800% 1100%}
+.plush{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+.tag{font:13px Silkscreen,monospace;color:var(--dim)}
+.states{display:flex;flex-wrap:wrap;gap:8px}
+.st{background:#0f1114;color:var(--ink);border:2px solid var(--line);font:13px Silkscreen,monospace;padding:8px 10px;min-height:44px;cursor:pointer}
+.st[aria-pressed=true]{background:var(--acc);color:#000;border-color:var(--acc)}
+.sheet{background:#1d2a3a;border:2px solid #000;padding:6px}
+.sheet img{width:100%;image-rendering:pixelated;display:block}
+ol{padding-left:1.2em;margin:0}li{margin:4px 0}
+code{background:#000;padding:2px 6px;color:var(--acc);overflow-wrap:anywhere}
+.note{font-size:14px;color:var(--dim)}
+.wait{display:grid;place-items:center;text-align:center;color:var(--dim);padding:20px;font:14px Silkscreen,monospace}
+@media(max-width:760px){.stage{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.pet{transition:none}}
+</style></head><body>
+<section class="band">
+  <h1>Your cat, now a toy</h1>
+  <p class="lede">Prototype for the holders-only Makers: every revealed Weird Cat gets a <b>Codex Pet</b> built from its own head-turn art, and a <b>pixel plush</b>. Pick a cat, move your mouse (or finger) around the pet.</p>
+  <div class="chips" id="chips"></div>
+  <div class="stage">
+    <div class="card">
+      <div class="px">Codex Pet</div>
+      <div class="box" id="petbox"><div class="pet" id="pet"></div></div>
+      <div class="states" id="states"></div>
+      <div class="tag" id="petinfo"></div>
+    </div>
+    <div class="card">
+      <div class="px">Plush</div>
+      <div class="box" id="plushbox"></div>
+      <div class="tag">Pixel plush, same traits, stitched seams and a fabric tag.</div>
+    </div>
+  </div>
+</section>
+<section class="band">
+  <h2>The full sprite sheet</h2>
+  <p class="note">Codex Pet v2 format, 1536 x 2288, 8 x 11 cells, same rows as the site's laptop pets: idle, run right, run left, wave, jump, failed (!), waiting (?), working (laptop), review (check), 16 look directions. Made by code from the token's reveal strip, so all 1011 can be built in a few minutes, no new AI art.</p>
+  <div class="sheet"><img id="sheet" alt="Sprite sheet of the selected cat"></div>
+</section>
+<section class="band">
+  <h2>How a holder gets it (on the site)</h2>
+  <ol>
+    <li>Open <b>weirdcats.xyz/make</b> and sign in with the wallet, same as the GIF and PFP Makers. Only cats you hold appear.</li>
+    <li>New tabs: <b>Plush</b> (download the PNG, with your cat's background or transparent) and <b>Codex Pet</b> (download a .zip with <code>pet.json</code> + <code>spritesheet.webp</code>).</li>
+    <li>Install: unzip into <code>~/.codex/pets/weird-cats-nft-ID/</code>, then Codex, Settings, Pets, Refresh, pick your cat.</li>
+  </ol>
+  <p class="note">Downloads are off inside this preview; they work on the site.</p>
+</section>
+<script>
+{
+const D=/*DATA*/null;
+const ROWS=[["Look",-1,0],["Idle",0,7],["Run right",1,8],["Run left",2,8],["Wave",3,4],["Jump",4,5],["Failed",5,8],["Waiting",6,6],["Working",7,6],["Review",8,6]];
+const chips=document.getElementById('chips'),pet=document.getElementById('pet'),box=document.getElementById('petbox'),pbox=document.getElementById('plushbox');
+const states=document.getElementById('states'),sheet=document.getElementById('sheet'),info=document.getElementById('petinfo');
+let cur=D.ids[0],mode=-1,timer=null,look=6;
+chips.innerHTML=D.ids.map(i=>`<button class="chip" data-id="${i}" aria-pressed="false"><img alt="" src="${D.token[i]}">#${i}</button>`).join('');
+states.innerHTML=ROWS.map((r,k)=>`<button class="st" data-k="${k}" aria-pressed="${k==0}">${r[0]}</button>`).join('');
+function frame(r,c){pet.style.backgroundPosition=`${c/7*100}% ${r/10*100}%`}
+function pick(i){cur=i;for(const b of chips.children)b.setAttribute('aria-pressed',b.dataset.id==i);
+  pet.style.backgroundImage=`url(${D.atlas[i]})`;sheet.src=D.atlas[i];box.style.background=D.bg[i];pbox.style.background=D.bg[i];
+  pbox.innerHTML=D.plush[i]?`<img class="plush" alt="Plush of Weird Cat #${i}" src="${D.plush[i]}">`:`<div class="wait">Plush #${i}<br>being made</div>`;
+  info.textContent=`Weird Cat #${i} · package weird-cats-nft-${i}.zip`;setMode(mode)}
+function setMode(k){mode=k;clearInterval(timer);for(const b of states.children)b.setAttribute('aria-pressed',+b.dataset.k===(k<0?0:k));
+  if(k<=0){mode=-1;frame(0,6);return}
+  const [,row,n]=ROWS[k];let c=0;frame(row,0);timer=setInterval(()=>{c=(c+1)%n;frame(row,c)},row==0?260:130)}
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)pick(+b.dataset.id)});
+states.addEventListener('click',e=>{const b=e.target.closest('.st');if(b)setMode(+b.dataset.k)});
+let idle;
+function onMove(x,y){if(mode!==-1)return;const r=pet.getBoundingClientRect();const dx=x-(r.left+r.width/2),dy=y-(r.top+r.height*.42);
+  clearTimeout(idle);idle=setTimeout(()=>frame(0,6),2600);
+  if(Math.hypot(dx,dy)<24)return frame(0,6);
+  const d=Math.round(((Math.atan2(dx,-dy)+Math.PI*2)%(Math.PI*2))/(Math.PI*2/16))%16;frame(d<8?9:10,d%8)}
+addEventListener('pointermove',e=>onMove(e.clientX,e.clientY),{passive:true});
+addEventListener('pointerdown',e=>onMove(e.clientX,e.clientY),{passive:true});
+pick(cur);
+}
+</script>
+</body></html>
