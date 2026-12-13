@@ -3,3 +3,7 @@ Thumbs.db
 *.log
 .tmp/
 .install-test*/
+tools/giphy-*/a/
+tools/giphy-*/frames/
+tools/giphy-*/out/
+tools/giphy-*/pal.png
