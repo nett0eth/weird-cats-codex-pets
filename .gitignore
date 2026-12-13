@@ -7,3 +7,4 @@ tools/giphy-*/a/
 tools/giphy-*/frames/
 tools/giphy-*/out/
 tools/giphy-*/pal.png
+__pycache__/
