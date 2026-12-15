@@ -1,0 +1,7 @@
+$imagegen Skip reading skill files, do not save files, just generate ONE image.
+
+SQUARE (1:1) retro PIXEL ART sprite on a fully TRANSPARENT background (alpha): ONE ROULETTE WHEEL seen EXACTLY TOP-DOWN (from directly above), a PERFECT CIRCLE filling about 92 percent of the image, perfectly centred. Same pixel size, black outlines and flat-colour style as the second attached image (style only). The first attached image only shows what the wheel is (it is squashed there; draw it as a perfect circle from above).
+From outside to inside: a thick polished WOODEN RIM (warm brown, a lighter highlight ring); then a ring of exactly 37 equal POCKETS like a European roulette wheel: exactly ONE GREEN pocket, and the other 36 alternate RED and BLACK all the way round (going clockwise from the green pocket: red, black, red, black ...), separated by thin shiny GOLD frets; the pocket ring is wide and clearly readable; then a smaller wooden cone, and in the very centre a shiny GOLD TURRET with four short gold spokes (a cross). The green pocket sits at the TOP (12 o'clock).
+NO numbers on the pockets. Crisp chunky pixels, FLAT colours, no blur, no shadow outside the circle, nothing outside the circle (fully transparent corners).
+
+STRICT: absolutely NO purple, NO violet, NO lavender, NO magenta, NO pink anywhere. NO text, NO letters, NO numbers, NO digits, NO logos, NO ball, NO chips, NO characters.

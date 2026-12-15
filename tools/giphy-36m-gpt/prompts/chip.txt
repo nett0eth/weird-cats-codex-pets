@@ -1,0 +1,8 @@
+$imagegen Skip reading skill files, do not save files, just generate ONE image.
+
+WIDE LANDSCAPE (3:2) retro PIXEL ART sprite sheet on a fully TRANSPARENT background (alpha). Same pixel size, thick black outlines and flat-colour style as the attached image (style only, do not copy its scene). Sprites seen perfectly straight from the front, well separated, nothing touching.
+LEFT two thirds: ONE BIG GOLD CASINO CHIP seen face-on, a perfect circle about 85 percent of the sheet height: a dark outline, a rich shiny GOLD face, around the edge 8 evenly spaced cream-white rectangular EDGE INSERTS, then an inner ring line in darker gold, and a large EMPTY smooth flat lighter-gold CENTRE disc (code will write a number there - keep it completely empty). A small pixel highlight at the top left of the rim.
+RIGHT third: ONE small shiny white ROULETTE BALL (a pixel circle, light grey shading at the bottom right, a white highlight at the top left, black outline), about 12 percent of the sheet height.
+Crisp chunky pixels, FLAT colours, no smooth gradients, no blur, no shadows on the background.
+
+STRICT: absolutely NO purple, NO violet, NO lavender, NO magenta, NO pink anywhere. NO text, NO letters, NO numbers, NO digits, NO logos, NO symbols, NO characters.
