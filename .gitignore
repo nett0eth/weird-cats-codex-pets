@@ -3,3 +3,10 @@ Thumbs.db
 *.log
 .tmp/
 .install-test*/
+
+# milestone GIF build artifacts
+tools/giphy-*/a/
+tools/giphy-*/frames/
+tools/giphy-*/out/
+tools/giphy-*/pal.png
+__pycache__/
