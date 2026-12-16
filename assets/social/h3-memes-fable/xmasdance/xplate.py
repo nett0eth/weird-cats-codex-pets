@@ -48,7 +48,7 @@ for y in range(fy0,FL,8):
 d.rectangle([fx0-6,fy0-10,fx1+6,fy0],fill=(240,234,220)); d.rectangle([fx0-6,fy0-10,fx1+6,fy0],outline=(20,20,26))
 d.rectangle([fx0+22,fy0+34,fx1-22,FL],fill=(14,14,20)); d.rectangle([fx0+22,fy0+34,fx1-22,FL],outline=(20,20,26))
 # fire
-for (cx,h,c) in ((196,44,(230,80,30)),(212,54,(240,110,30)),(204,36,(250,190,50)),(214,26,(255,236,150))):
+for (cx,h,c) in ((196,20,(230,80,30)),(212,24,(240,110,30)),(204,16,(250,190,50)),(214,11,(255,236,150))):
     d.polygon([(cx-12,FL-2),(cx-6,FL-h//2),(cx,FL-h),(cx+7,FL-h//2),(cx+12,FL-2)],fill=c)
 d.rectangle([186,FL-6,232,FL-2],fill=(70,40,24))
 # stockings

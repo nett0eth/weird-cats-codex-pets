@@ -6,7 +6,7 @@ plate=Image.open(sys.argv[1]).convert('RGB').resize((W,H),Image.LANCZOS)
 takes=sys.argv[2:4]; out=sys.argv[4]; nmax=int(sys.argv[5]) if len(sys.argv)>5 else 10**9
 FW,FH=736,1280
 # layout: (scale, center x, feet y)
-LAY=[(760,300,1700),(760,780,1700)]
+LAY=[(700,285,1750),(700,800,1750)]
 ORDER=[0,1]
 def reader(p):
     return subprocess.Popen(['ffmpeg','-v','error','-i',p,'-f','rawvideo','-pix_fmt','rgb24','-'],stdout=subprocess.PIPE)
