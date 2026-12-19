@@ -22,7 +22,7 @@ add(intro,riser(tb(4)),tb(8),.5)
 for k in range(8): add(intro,SN,tb(11+k/8),.25+k*.06)
 # --- main groove
 groove(tb(12),tb(48),True,LEAD if False else None)
-groove(tb(52),tb(60),True,LEAD)
+groove(tb(52),tb(68),True,LEAD)
 # lead from beat 24 to 48
 for (bt,m,L) in LEAD:
     for rep in (24,32,40):
@@ -48,10 +48,11 @@ for b in (40,42,44): add(fx,boom(),tb(b),.55); add(fx,crash(),tb(b),.25)
 add(fx,ding(76,79),tb(48.2),.3)
 add(fx,boom(),tb(50),1.0)
 add(fx,boom(),tb(52),.9); add(fx,crash(),tb(52),.5)
-add(fx,crash(),tb(60),.6); add(fx,boom(),tb(60),.6)
+add(fx,crash(),tb(60),.5); add(fx,boom(),tb(60),.8); add(fx,ding(84,88),tb(60.5),.3)
+add(fx,crash(),tb(68),.6); add(fx,boom(),tb(68),.6)
 # end: last chord ring
 for m in CH[0]:
-    x=sq(hz(m),2.0,.25)*env(2.0,.005,.6); add(mus,x,tb(60),.10)
+    x=sq(hz(m),2.0,.25)*env(2.0,.005,.6); add(mus,x,tb(68),.10)
 mix=intro+drums*.85+mus+fx+dr
 # sidechain-ish duck after kicks in main
 duck=np.ones(n)

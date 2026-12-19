@@ -1,7 +1,7 @@
 import numpy as np, json
 from scipy import signal
 from scipy.io import wavfile
-SR=44100; BPM=140; B=60/BPM; DUR=27.6; n=int(SR*DUR)
+SR=44100; BPM=140; B=60/BPM; DUR=31.0; n=int(SR*DUR)
 rng=np.random.default_rng(7)
 def buf(): return np.zeros(n)
 def add(dst,x,t,g=1.0):

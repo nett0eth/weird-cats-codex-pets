@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 W, H, FPS = 1920, 1080, 30
 BPM = 140; B = 60 / BPM
-END_BEAT = 60; TAIL = 1.8
+END_BEAT = 68; TAIL = 1.8
 DUR = END_BEAT * B + TAIL
 NF = int(DUR * FPS)
 A = '/home/user/cv/a/reveal-1011/'
@@ -338,19 +338,21 @@ def render(fi):
         fr.paste(CHAR + (255,), (0, 0, W, H))
         lg = logo(980); fr.alpha_composite(lg, ((W - lg.width)//2, 70))
         px = 400; gap = 40; x0 = (W - (4*px + 3*gap))//2; y0 = 330
-        v = (bt - 52) / 6
+        v = (bt - 52) / 13
         p = path([(-100, 900), (300, 820), (900, 260), (1500, 860), (1800, 300), (1300, 160), (2100, -100)], v)
-        live = bt < 58.5
+        live = bt < 66.5
         d = ImageDraw.Draw(fr)
         for k, tid in enumerate(END4):
             x = x0 + k*(px + gap)
             d.rectangle([x-6, y0-6, x+px+5, y0+px+5], fill=(255, 255, 255, 255))
             fr.paste(bgcol(tid) + (255,), (x, y0, x+px, y0+px))
             scene_tile(fr, tid, px, x, y0, p if live else None, 'end%d' % k, dead=30)
-        slam(fr, 'THEY LOOK BACK', 72, W/2, 840, t - tb(52.3))
-        slam(fr, 'WEIRDCATS.XYZ', 56, W/2, 960, t - tb(54), col=(179, 250, 3))
+        slam(fr, 'THEY LOOK BACK', 72, W/2, 840, t - tb(52.3), dur=tb(7.7))
+        slam(fr, 'WEIRDCATS.XYZ', 56, W/2, 960, t - tb(54), col=(179, 250, 3), dur=tb(5.9))
+        slam(fr, 'MINT IS OPEN', 80, W/2, 835, t - tb(60))
+        slam(fr, 'OPENSEA.IO/COLLECTION/WEIRDCATS-NFT', 40, W/2, 960, t - tb(60.5), col=(179, 250, 3))
         if live: cursor(fr, *p, s=5)
-        shake = t - tb(52)
+        shake = t - tb(52) if bt < 60 else t - tb(60)
         fo = t - (DUR - 0.7)
         if fo > 0: fr.alpha_composite(Image.new('RGBA', (W, H), (0, 0, 0, int(255*min(1, fo/0.6)))))
     # shake on cuts
