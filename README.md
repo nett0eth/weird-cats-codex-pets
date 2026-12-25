@@ -2,7 +2,7 @@
 
 A pixel Weird Cat that lives on your mouse pointer, all over your computer. Free, for Windows and Mac.
 
-It follows the pointer, walks, runs, sits, falls asleep when you stop, slaps when you click, rolls when you scroll and gets dizzy when you shake the mouse.
+It follows the pointer, walks, runs, sits, falls asleep when you stop, slaps when you click, rolls when you scroll and gets dizzy when you shake the mouse. Leave it alone for a bit and each cat does its own trick.
 
 **Download:** [latest release](https://github.com/nett0eth/weird-cursor/releases/latest) · made by [Weird Cats](https://weirdcats.xyz)
 
@@ -25,7 +25,7 @@ Click the cat icon next to the clock (Windows) or in the menu bar (Mac):
 
 ## Is it safe?
 
-The whole app is in this repository: about 300 lines in `src/`. It reads the pointer position and, if you turn it on, mouse clicks and scrolling, only to animate the cat. It does not read the keyboard, does not send anything over the internet, and needs no wallet. The only network call is the update check against this repository's releases (Windows).
+The whole app is in this repository: about 330 lines of code in `src/`. It reads the pointer position and, if you turn it on, mouse clicks and scrolling, only to animate the cat. It does not read the keyboard, does not send anything over the internet, and needs no wallet. The only network call is the update check against this repository's releases (Windows).
 
 The cat is drawn in a tiny transparent window that ignores the mouse, so it never gets in the way of your clicks.
 
@@ -43,9 +43,9 @@ Installers for both systems are built by GitHub Actions when a `v*` tag is pushe
 
 The cat's brain (`src/cat.js`) talks to the art through `src/art.js`, so the art can change without touching the app:
 
-- `src/art/pack.json` lists the cats and picks the engine.
-- Engine `rig`: `src/art/rig.js` draws the cat from a small skeleton.
-- Engine `sheet`: one PNG sprite sheet per cat, see [SHEETS.md](SHEETS.md).
+- `src/art/pack.json` lists the cats and their clips; `src/art/*.png` are the sprite sheets (one per cat). Format in [SHEETS.md](SHEETS.md).
+- `npm run icons` remakes the app and tray icons from the first cat.
+- `art.js` also has a `rig` engine that draws a cat from a skeleton script instead of sheets.
 
 Then bump the version in `package.json`, push a tag, and the new installers come out on their own.
 

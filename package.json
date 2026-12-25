@@ -9,8 +9,7 @@
   "main": "src/main.js",
   "scripts": {
     "start": "electron .",
-    "sync-art": "node scripts/sync-art.js",
-    "icons": "node scripts/make-icons.js",
+    "icons": "python3 scripts/make_icons.py",
     "dist": "electron-builder",
     "dist:win": "electron-builder --win",
     "dist:mac": "electron-builder --mac"

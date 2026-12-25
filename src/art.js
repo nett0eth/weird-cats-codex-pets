@@ -2,6 +2,7 @@
    swapped without touching the app:
 
      art.W, art.H        frame size in art pixels
+     art.base            extra scale so every art pack starts at a similar cat size
      art.GX, art.GY      the cat's feet inside the frame (anchor)
      art.dur(clip)       clip length in seconds
      art.loop(clip)      true if the clip repeats
@@ -22,7 +23,7 @@ window.loadArt = async function loadArt(pack) {
     const R = window.WCRig, rr = R.renderer();
     let from = null, cur = null, last = null, blend = 1;
     return {
-      pack, W: R.PW, H: R.PH, GX: R.GX, GY: R.GY, yawFor: R.yawFor,
+      pack, base: pack.baseScale || 1, W: R.PW, H: R.PH, GX: R.GX, GY: R.GY, yawFor: R.yawFor,
       dur: c => R.C[c].dur, loop: c => !!R.C[c].loop, has: c => !!R.C[c],
       draw(cat, clip, t, yaw, dt = 16) {
         if (clip !== last) { from = cur; blend = from ? 0 : 1; last = clip; }
@@ -44,7 +45,7 @@ window.loadArt = async function loadArt(pack) {
     const g = out.getContext('2d'); g.imageSmoothingEnabled = false;
     const dur = c => clips[c].frames / clips[c].fps;
     return {
-      pack, W, H, GX, GY, yawFor,
+      pack, base: pack.baseScale || 1, W, H, GX, GY, yawFor,
       dur, loop: c => !!clips[c].loop, has: c => !!clips[c],
       draw(cat, clip, t, yaw) {
         const C = clips[clip] || clips.idle, n = C.frames;

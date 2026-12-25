@@ -34,5 +34,7 @@ Put one PNG per cat in `src/art/` and describe them in `src/art/pack.json`:
 - Every sheet uses the same grid: frames go left to right, clips go top to bottom.
 - `anchor` is where the cat's feet are inside one frame. The cat's feet sit just below the mouse pointer.
 - `dirs`: leave it out (or `2`) when the art faces right; the app mirrors it for left. Use `8` when a clip has 8 rows, one per direction, in this order: down, down-right, right, up-right, up, up-left, left, down-left.
-- Only `idle` and `walk` are required. A missing clip is skipped (no paw, no roll, and so on).
+- `baseScale` (optional) shrinks big art to cursor size; the Medium size is 1.5 × baseScale.
+- An optional `signature` clip is each cat's own trick, played once after the cat has been idle for a while.
+- Only `idle` and `walk` are required. `rightPaw` falls back to `leftPaw`. A missing clip is skipped (no paw, no roll, and so on).
 - Keep the pixel art crisp: the app scales it with nearest-neighbour, never smooths it.

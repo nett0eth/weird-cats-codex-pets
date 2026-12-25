@@ -9,7 +9,7 @@
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
   let skin = cats.includes(S.cat) ? S.cat : cats[0];
-  const SC = S.scale || 1.5;
+  const SC = (S.scale || 1.5) * A.base;
   let displays = S.displays || [];
   D.size(A.W * SC, A.H * SC);
 
@@ -19,7 +19,7 @@
 
   const OFF = 30; // the cat sits just below the pointer tip
   const P = { x: S.pointer.x, y: S.pointer.y };
-  const c = { x: P.x, y: P.y + OFF, yaw: A.yawFor(-1, 1), clip: 'idle', t: 0, act: null, then: null, idle: 0 };
+  const c = { x: P.x, y: P.y + OFF, yaw: A.yawFor(-1, 1), clip: 'idle', t: 0, act: null, then: null, idle: 0, sigAt: 10000, sigDone: false };
 
   // keep the cat's feet on a screen even when the pointer is at the bottom edge
   function target() {
@@ -42,7 +42,8 @@
     if (flips.length >= 6 && c.act !== 'spinFall') { flips = []; play('spinFall'); }
     else if (flips.length === 3 && !c.act) play('purrTurn');
   });
-  D.on('click', b => act(b === 'right' ? 'rightPaw' : b === 'middle' ? 'bothPaws' : 'leftPaw'));
+  const paw = n => A.has(n) ? n : 'leftPaw';
+  D.on('click', b => act(b === 'right' ? paw('rightPaw') : b === 'middle' ? paw('bothPaws') : 'leftPaw'));
   D.on('wheel', () => { if (c.act !== 'roll' && !sleeping()) play('roll'); if (c.act === 'roll') c.rollUntil = now() + 400; });
   D.on('settings', s => { if (cats.includes(s.cat) && s.cat !== skin) { skin = s.cat; play('meow'); } });
   D.on('displays', d => { displays = d; });
@@ -64,11 +65,12 @@
         c.yaw += clamp(df, -0.012 * dt, 0.012 * dt);
         const clip = run && A.has('run') ? 'run' : 'walk';
         c.clip = clip;
-        c.t += mv / (run ? 52 : 34) * A.dur(clip) - dt / 1000; c.idle = 0;
+        c.t += mv / (run ? 52 : 34) * A.dur(clip) - dt / 1000; c.idle = 0; c.sigDone = false; c.sigAt = 8000 + Math.random() * 10000;
       } else {
         c.idle += dt;
         if (c.idle > 900) { const f = A.yawFor(Math.sin(c.yaw) >= 0 ? 1 : -1, 1), df = Math.atan2(Math.sin(f - c.yaw), Math.cos(f - c.yaw)); if (Math.cos(df) < 0.75) c.yaw += clamp(df, -0.004 * dt, 0.004 * dt); }
         if (c.idle > 25000) play('lieDown', 'sleep');
+        else if (c.idle > c.sigAt && !c.sigDone && A.has('signature')) { c.sigDone = true; play('signature'); c.idle = c.sigAt + 1; }
         else { const want = c.idle > 6000 && A.has('sit') ? 'sit' : 'idle'; if (c.clip !== want) { c.clip = want; c.t = 0; } }
       }
     } else if (c.clip === 'sleep' && Math.hypot(T.x - c.x, T.y - c.y) > 120) play('wakeUp');
@@ -80,7 +82,7 @@
     update(dt);
     const wx = Math.round(c.x - A.GX * SC), wy = Math.round(c.y - A.GY * SC);
     if (wx !== px || wy !== py) { px = wx; py = wy; D.place(wx, wy); }
-    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.imageSmoothingEnabled = false;
+    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.imageSmoothingEnabled = SC * dpr < 1; // big art shrinks smoothly, small art stays crisp
     const canvas = A.draw(skin, c.clip, c.t, c.yaw, dt);
     g.drawImage(canvas, 0, 0, cv.width, cv.height);
     requestAnimationFrame(frame);
