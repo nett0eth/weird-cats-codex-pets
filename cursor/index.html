@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" class="play">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weird Cursor</title>
+<meta name="claude:search" content="Weird Cursor is a playground where a pixel-art Weird Cat replaces your mouse pointer. Move, click, drag a yarn ball, scroll to make it roll, shake the mouse to make it dizzy, or let it nap. Pick any of 24 Weird Cats; a dark arcade-style page with a move list at the bottom.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c0d0f;--panel:#16181c;--line:#2a2d33;--ink:#f4f4f0;--dim:#a3a6ad;--pink:#ff3fa4;--cyan:#3ee6ff;--yellow:#ffe14a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Space Grotesk",system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;user-select:none;-webkit-user-select:none;touch-action:none}
+body:before{content:"";position:fixed;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:32px 32px;pointer-events:none}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;padding:0}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+header{position:relative;z-index:3;display:flex;align-items:center;gap:16px;padding:16px 24px;flex-wrap:wrap}
+h1{margin:0;font:400 28px/1.05 Silkscreen,monospace;letter-spacing:0}
+h1 b{color:var(--pink);font-weight:400}
+.tag{color:var(--dim);font-size:15px;margin:2px 0 0}
+.tools{display:flex;gap:8px;margin-left:auto;align-items:center}
+.seg{display:flex;background:var(--panel);border:2px solid var(--line);padding:3px;gap:2px}
+.seg button{height:38px;min-width:38px;padding:0 10px;font:400 13px Silkscreen,monospace;color:var(--dim)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#sound{height:44px;padding:0 14px;background:var(--panel);border:2px solid var(--line);font:400 13px Silkscreen,monospace;color:var(--dim)}
+#sound[aria-pressed=true]{color:var(--yellow);border-color:var(--yellow)}
+#cats{position:relative;z-index:3;display:flex;gap:6px;overflow-x:auto;padding:4px 24px 10px;scrollbar-width:none}
+#cats::-webkit-scrollbar{display:none}
+#cats,#moves{touch-action:pan-x}
+#cats button{flex:none;width:56px;height:60px;background:var(--panel);border:2px solid var(--line);position:relative;overflow:hidden}
+#cats button i{position:absolute;left:50%;top:50%;width:96px;height:104px;margin:-52px 0 0 -48px;transform:scale(.6);image-rendering:pixelated;background-repeat:no-repeat}
+#cats button[aria-pressed=true]{border-color:var(--cyan);background:#0f2a30}
+#cats button:hover{border-color:var(--dim)}
+#name{position:fixed;left:24px;top:50%;transform:translateY(-50%);z-index:1;font:400 clamp(40px,9vw,120px)/0.95 Silkscreen,monospace;color:#ffffff0d;pointer-events:none;white-space:nowrap}
+#hint{position:fixed;left:50%;top:44%;transform:translate(-50%,-50%);z-index:1;text-align:center;color:var(--dim);font-size:17px;pointer-events:none;transition:opacity .4s}
+#hint b{display:block;color:var(--ink);font:400 22px Silkscreen,monospace;margin-bottom:6px}
+#type{position:fixed;right:24px;top:132px;z-index:3;width:min(300px,calc(100vw - 48px))}
+#type input{width:100%;height:44px;padding:0 12px;background:var(--panel);border:2px solid var(--line);font-size:16px;user-select:text;-webkit-user-select:text}
+#type input:focus{border-color:var(--cyan);outline:none}
+#moves{position:fixed;left:0;right:0;bottom:0;z-index:3;display:flex;gap:6px;overflow-x:auto;padding:12px 24px 18px;scrollbar-width:none;background:linear-gradient(transparent,var(--bg) 30%)}
+#moves::-webkit-scrollbar{display:none}
+#moves button{flex:1 0 96px;max-width:130px;height:118px;background:var(--panel);border:2px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 6px 8px;position:relative;font-size:13px;line-height:1.15;color:var(--dim);text-align:center}
+#moves button i{position:absolute;left:50%;top:4px;width:96px;height:104px;margin-left:-48px;transform:scale(.62);transform-origin:50% 0;image-rendering:pixelated;background-repeat:no-repeat}
+#moves button span{position:relative;color:var(--ink);font-weight:600}
+#moves button small{position:relative;display:block;font-size:12px;color:var(--dim);margin-top:2px}
+#moves button:hover{border-color:var(--cyan)}
+#moves button.on{border-color:var(--yellow);background:#2a2610}
+@media(max-width:700px){header{padding:12px 16px}h1{font-size:22px}.tag{display:none}#cats{padding:4px 16px 8px}#type{top:auto;bottom:150px;right:16px}#moves{padding:10px 16px 14px}#moves button{flex:0 0 92px}}
+@media(prefers-reduced-motion:reduce){#hint{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Weird <b>Cursor</b></h1>
+    <p class="tag">Your mouse pointer is a Weird Cat now. Play with it.</p>
+  </div>
+  <div class="tools" data-wc-ignore>
+    <div class="seg" role="group" aria-label="Cat size" id="size">
+      <button data-s=".75" aria-pressed="false">S</button>
+      <button data-s="1" aria-pressed="true">M</button>
+      <button data-s="2" aria-pressed="false">L</button>
+    </div>
+    <button id="sound" aria-pressed="true">Sound on</button>
+  </div>
+</header>
+<nav id="cats" aria-label="Pick your cat" data-wc-ignore></nav>
+<div id="name" aria-hidden="true"></div>
+<div id="hint"><b>Move your mouse</b>Click, drag, scroll, shake, or leave it alone for a bit.</div>
+<label id="type" data-wc-ignore><input id="typebox" placeholder="Type here and it opens the laptop" aria-label="Type here"></label>
+<nav id="moves" aria-label="Moves" data-wc-ignore></nav>
+
+<script src="weird-cursor.js"></script>
+<script>
+{
+  const CATS = [{"n":"violet","d":"Violet","box":[11,24,180,197]},{"n":"stereo","d":"Stereo","box":[13,23,178,197]},{"n":"hypno","d":"Hypno","box":[15,23,175,196]}];
+  fetch('cats.json').then(r => r.json()).then(boot).catch(() => boot(CATS));
+
+  function boot(cats) {
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem('weird-cursor') || '{}'); } catch {}
+    const wc = WeirdCursor.create({ base: 'sprites/', cats, cat: saved.cat || 'beanie', size: saved.size || 1, sound: saved.sound !== false, shortcuts: true });
+    const $ = id => document.getElementById(id);
+    const save = () => { try { localStorage.setItem('weird-cursor', JSON.stringify({ cat: wc.cat, size: +document.querySelector('#size [aria-pressed=true]').dataset.s, sound: $('sound').getAttribute('aria-pressed') === 'true' })); } catch {} };
+    const cell = (n, r, c) => `background-image:url(${wc.sprite(n)});background-position:${-c * 96}px ${-r * 104}px`;
+
+    $('cats').innerHTML = cats.map(c => `<button data-n="${c.n}" aria-label="${c.d}" title="${c.d}" aria-pressed="${c.n === wc.cat}"><i style="${cell(c.n, 0, 0)}"></i></button>`).join('');
+    $('cats').addEventListener('click', e => { const b = e.target.closest('button'); if (b) wc.setCat(b.dataset.n); });
+
+    const MOVES = [
+      ['move', 'Move', 'mouse', 9, 3, null],
+      ['click', 'Click', 'left button', 4, 2, 'click'],
+      ['right', 'Right click', 'meow.txt', 5, 0, 'right'],
+      ['middle', 'Middle click', 'sparkle', 8, 4, 'middle'],
+      ['yarn', 'Drag', 'yarn ball  Y', 3, 2, 'yarn'],
+      ['roll', 'Scroll', 'roll up', 6, 1, 'roll'],
+      ['meow', 'Meow', 'key M', 3, 1, 'meow'],
+      ['shake', 'Shake', 'gentle', 5, 1, 'shake'],
+      ['hardShake', 'Shake hard', 'knockout', 5, 2, 'hardShake'],
+      ['type', 'Type', 'laptop', 7, 2, 'type'],
+      ['nap', 'Rest', 'naps  N', 5, 3, 'nap'],
+      ['next', 'Switch cat', 'key C', 8, 1, 'next'],
+    ];
+    function drawMoves() {
+      $('moves').innerHTML = MOVES.map(([k, t, s, r, c]) => `<button data-k="${k}"><i style="${cell(wc.cat, r, c)}"></i><span>${t}</span><small>${s}</small></button>`).join('');
+    }
+    drawMoves();
+    $('moves').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      const m = MOVES.find(x => x[0] === b.dataset.k);
+      if (m[5]) wc[m[5]]();
+      flash(m[0]);
+    });
+    function flash(k) {
+      const b = $('moves').querySelector(`[data-k="${k}"]`); if (!b) return;
+      b.classList.add('on'); clearTimeout(b._t); b._t = setTimeout(() => b.classList.remove('on'), 700);
+    }
+    ['click', 'right', 'middle', 'yarn', 'roll', 'meow', 'shake', 'hardShake', 'nap'].forEach(k => wc.on(k === 'right' ? 'startle' : k === 'click' ? 'jump' : k === 'middle' ? 'sparkle' : k === 'meow' ? 'meow' : k === 'shake' ? 'dizzy' : k, () => flash(k)));
+    wc.on('cat', () => {
+      document.querySelectorAll('#cats button').forEach(b => b.setAttribute('aria-pressed', b.dataset.n === wc.cat));
+      const cur = cats.find(c => c.n === wc.cat);
+      $('name').textContent = cur.d;
+      drawMoves(); save();
+    });
+    $('name').textContent = (cats.find(c => c.n === wc.cat) || cats[0]).d;
+
+    $('size').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      document.querySelectorAll('#size button').forEach(x => x.setAttribute('aria-pressed', x === b));
+      wc.setSize(+b.dataset.s); save();
+    });
+    document.querySelectorAll('#size button').forEach(x => x.setAttribute('aria-pressed', +x.dataset.s === (saved.size || 1)));
+    $('sound').addEventListener('click', () => {
+      const on = $('sound').getAttribute('aria-pressed') !== 'true';
+      $('sound').setAttribute('aria-pressed', on); $('sound').textContent = on ? 'Sound on' : 'Sound off';
+      wc.setSound(on); save();
+    });
+    if (saved.sound === false) { $('sound').setAttribute('aria-pressed', 'false'); $('sound').textContent = 'Sound off'; }
+
+    let hinted = false;
+    addEventListener('pointermove', () => { if (!hinted) { hinted = true; setTimeout(() => $('hint').style.opacity = 0, 2500); } }, { passive: true });
+  }
+}
+</script>
+</body>
+</html>
