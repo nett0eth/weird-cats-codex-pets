@@ -140,7 +140,6 @@ app.whenReady().then(() => {
   if (isMac && app.dock) app.dock.hide();
   loadSettings();
   if (!CATS.some(([id]) => id === settings.cat)) settings.cat = CATS[0][0];
-  if (app.isPackaged && !settings.firstRunDone) { app.setLoginItemSettings({ openAtLogin: true }); settings.firstRunDone = true; saveSettings(); }
   tray = new Tray(trayIcon());
   tray.setToolTip('Weird Cursor');
   buildMenu();

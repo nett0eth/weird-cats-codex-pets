@@ -20,7 +20,7 @@ Click the cat icon next to the clock (Windows) or in the menu bar (Mac):
 - **Size:** Small, Medium, Large, Huge
 - **React to clicks and scroll**
 - **Hide the cat**
-- **Start with my computer** (on by default)
+- **Start with my computer** (off by default: the app only starts with your computer if you turn this on)
 - **Check for updates**, **Quit**
 
 ## Is it safe?
