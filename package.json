@@ -1,0 +1,60 @@
+{
+  "name": "weird-cursor",
+  "productName": "Weird Cursor",
+  "version": "0.1.0",
+  "description": "A pixel Weird Cat that lives on your mouse pointer.",
+  "homepage": "https://weirdcats.xyz",
+  "author": "Weird Cats",
+  "license": "MIT",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "sync-art": "node scripts/sync-art.js",
+    "icons": "node scripts/make-icons.js",
+    "dist": "electron-builder",
+    "dist:win": "electron-builder --win",
+    "dist:mac": "electron-builder --mac"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11",
+    "uiohook-napi": "^1.5.5"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "xyz.weirdcats.cursor",
+    "npmRebuild": false,
+    "productName": "Weird Cursor",
+    "copyright": "Code MIT. Weird Cats art (c) Weird Cats, all rights reserved.",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": ["src/**/*", "LICENSE", "ART-LICENSE.md", "package.json"],
+    "asarUnpack": ["node_modules/uiohook-napi/**"],
+    "publish": [{ "provider": "github", "releaseType": "release" }],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64", "arm64"] }],
+      "icon": "build/icon.png",
+      "artifactName": "Weird-Cursor-Setup-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "runAfterFinish": true,
+      "createDesktopShortcut": false,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Weird Cursor"
+    },
+    "mac": {
+      "target": [{ "target": "dmg", "arch": ["universal"] }],
+      "icon": "build/icon.png",
+      "category": "public.app-category.entertainment",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "extendInfo": { "LSUIElement": true },
+      "artifactName": "Weird-Cursor-${version}-mac.${ext}"
+    },
+    "dmg": { "title": "Weird Cursor" },
+    "linux": { "target": ["AppImage"], "icon": "build/icon.png", "category": "Utility" }
+  }
+}

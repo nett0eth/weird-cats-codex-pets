@@ -1,0 +1,9 @@
+{
+  "engine": "rig",
+  "script": "rig.js",
+  "cats": [
+    { "id": "beanie", "name": "Beanie" },
+    { "id": "rusty", "name": "Rusty" },
+    { "id": "glitch", "name": "Glitch" }
+  ]
+}
