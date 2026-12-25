@@ -17,15 +17,18 @@
   function fit() { dpr = devicePixelRatio || 1; cv.width = Math.round(A.W * SC * dpr); cv.height = Math.round(A.H * SC * dpr); }
   fit(); addEventListener('resize', fit);
 
-  const OFF = 30; // the cat sits just below the pointer tip
+  // the real mouse pointer always stays visible and leads; the cat walks up and stops beside it,
+  // on the side it came from and down on the "floor" (same rule as weirdcats.xyz/cursor)
+  const K = SC / 0.75, SIDE = 36 * K, DOWN = 52 * K;
   const P = { x: S.pointer.x, y: S.pointer.y };
-  const c = { x: P.x, y: P.y + OFF, yaw: A.yawFor(-1, 1), clip: 'idle', t: 0, act: null, then: null, idle: 0, sigAt: 10000, sigDone: false };
+  const c = { x: P.x - SIDE, y: P.y + DOWN, side: -1, yaw: A.yawFor(-1, 1), clip: 'idle', t: 0, act: null, then: null, idle: 0, sigAt: 10000, sigDone: false };
 
   // keep the cat's feet on a screen even when the pointer is at the bottom edge
   function target() {
     const d = displays.find(b => P.x >= b.x && P.x < b.x + b.width && P.y >= b.y && P.y < b.y + b.height);
-    const ty = P.y + OFF;
-    return { x: P.x, y: d ? Math.min(ty, d.y + d.height - 6 * SC) : ty };
+    const sd = c.x < P.x - 4 ? -1 : c.x > P.x + 4 ? 1 : (c.side || -1); c.side = sd;
+    const ty = P.y + DOWN;
+    return { x: P.x + sd * SIDE, y: d ? Math.min(ty, d.y + d.height - 6 * SC) : ty };
   }
 
   function play(name, then) { if (!A.has(name)) return; c.clip = name; c.t = 0; c.act = name; c.then = then || null; c.idle = 0; }

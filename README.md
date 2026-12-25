@@ -2,7 +2,7 @@
 
 A pixel Weird Cat that lives on your mouse pointer, all over your computer. Free, for Windows and Mac.
 
-It follows the pointer, walks, runs, sits, falls asleep when you stop, slaps when you click, rolls when you scroll and gets dizzy when you shake the mouse. Leave it alone for a bit and each cat does its own trick.
+Your normal pointer stays as it is; the cat follows it around and stops right beside it. It walks, runs, sits, falls asleep when you stop, slaps when you click, rolls when you scroll and gets dizzy when you shake the mouse. Leave it alone for a bit and each cat does its own trick.
 
 **Download:** [latest release](https://github.com/nett0eth/weird-cursor/releases/latest) · made by [Weird Cats](https://weirdcats.xyz)
 
