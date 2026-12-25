@@ -5,6 +5,7 @@ name: Build
 on:
   push:
     tags: ['v*']
+    branches: ['claude/**']
   workflow_dispatch:
 
 permissions:
