@@ -30,7 +30,8 @@
   }
 
   // cat picker
-  const SK = ['beanie', 'rusty', 'lucky', 'tux', 'stereo', 'hypno', 'glitch'];
+  const SK = ['beanie', 'rusty', 'glitch'];   // launch cats (GPT art); lucky, tux, stereo, hypno come later
+  if (!SK.includes(st.skin)) st.skin = 'beanie';
   const nextSkin = () => SK[(SK.indexOf(st.skin) + 1) % SK.length];
   $('cats').innerHTML = SK.map(s => `<button data-s="${s}" aria-label="${R.SKINS[s].name}" title="${R.SKINS[s].name}" aria-pressed="${s === st.skin}"><canvas width="112" height="104"></canvas></button>`).join('');
   $('cats').querySelectorAll('button').forEach(b => thumb(b.querySelector('canvas'), 'sit', 0.7, 0.5, b.dataset.s));
@@ -39,7 +40,7 @@
     if (s === st.skin) return;
     st.skin = s; save();
     $('cats').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === s));
-    drawMoves(); sheetDirty = true; if (view === 'sheet') drawSheet(); drawGet();
+    drawMoves(); sheetDirty = true; if (view === 'sheet') drawSheet(); drawGet(); dispatchEvent(new Event('wcskin'));
     if (game) game.poof();
   }
 
@@ -492,6 +493,7 @@
   const stage = $('stage'), sg = stage.getContext('2d');
   const big = R.renderer();
   const chips = () => $('clips').innerHTML = [...R.CLIPS, R.SIG[st.skin]].map(k => `<button class="chip" data-c="${k}" aria-pressed="${k === M.clip}">${R.LABEL[k]}</button>`).join('');
+  chips(); addEventListener('wcskin', chips);
   $('clips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; M.clip = b.dataset.c; M.t = 0; $('clips').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
   pad($('mpad'), 6, yaw => { M.dir = yaw; });
   $('pp').addEventListener('click', () => { M.play = !M.play; $('pp').textContent = M.play ? 'Pause' : 'Play'; });

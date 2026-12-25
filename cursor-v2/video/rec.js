@@ -38,14 +38,14 @@ const { chromium } = require('playwright'); const fs = require('fs');
   for (let i = 0; i < 9; i++) { await glide(i % 2 ? 400 : 660, 470 + (i % 3) * 6, 0.033, false); if (i === 3) await p.evaluate(() => { if (__cat.act !== 'spinFall') __game.hard(); }); }
   sfx('crash'); await glide(530, 470, 0.2); await wait(3.0);
   // F: switch cats
-  caption('7 WEIRD CATS', 4.4);
-  for (const s of ['rusty', 'lucky', 'tux', 'stereo', 'hypno', 'glitch', 'beanie']) {
-    const c = await box(`#cats [data-s="${s}"]`); await p.mouse.click(c.x, c.y); sfx('poof'); await wait(0.05); await p.mouse.move(360, 300); mx = 360; my = 300; await wait(0.5);
+  caption('3 WEIRD CATS', 2.4);
+  for (const s of ['rusty', 'glitch', 'beanie']) {
+    const c = await box(`#cats [data-s="${s}"]`); await p.mouse.click(c.x, c.y); sfx('poof'); await wait(0.05); await p.mouse.move(360, 300); mx = 360; my = 300; await wait(0.75);
   }
   await glide(540, 470, 0.5); await wait(0.4);
   // G: sprite sheet
   const ts = await box('nav.tabs a[href="#sheet"]'); await p.mouse.click(ts.x, ts.y); sfx('tick');
-  caption('16 MOVES', 1.6, 'x 8 DIRECTIONS'); await wait(1.6);
+  caption('15 MOVES', 1.6, 'x 8 DIRECTIONS'); await wait(1.6);
   for (let i = 0; i < 20; i++) { await p.mouse.wheel(0, 40); await shot(); }
   await wait(0.5);
   const card = await box('.card[data-c="spinFall"]'); await p.mouse.click(card.x, card.y); sfx('tick');
@@ -53,8 +53,7 @@ const { chromium } = require('playwright'); const fs = require('fs');
   // H: mechanism
   const tm = await box('nav.tabs a[href="#mechanism"]'); await p.mouse.click(tm.x, tm.y); sfx('tick');
   const ch = await box('#clips [data-c="purrTurn"]'); await p.mouse.click(ch.x, ch.y);
-  const bo = await box('#bones'); await p.mouse.click(bo.x, bo.y);
-  caption('A REAL SKELETON', 1.8, 'KIND OF'); await wait(1.9);
+  caption('PIXEL BY PIXEL', 1.8, 'FRAME BY FRAME'); await wait(1.9);
   const cr = await box('#clips [data-c="roll"]'); await p.mouse.click(cr.x, cr.y); await wait(1.4);
   // I: rest
   const tp = await box('nav.tabs a[href="#play"]'); await p.mouse.click(tp.x, tp.y); await wait(0.15); mx = tp.x; my = tp.y; await glide(360, 330, 0.5, true, true); await wait(1.4);

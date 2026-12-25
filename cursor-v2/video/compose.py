@@ -33,10 +33,10 @@ def slam(base, txt, size, cx, cy, age, fill=(255, 255, 255), font=F_ANTON, dur=N
     if a < 1: t = t.copy(); t.putalpha(t.getchannel('A').point(lambda v: int(v * a)))
     base.alpha_composite(t, (round(cx - t.width / 2 + sh), round(cy - t.height / 2)))
 def sprite(name, scale):
-    im = Image.open(f'/tmp/vid/spr_{name}.png').convert('RGBA'); return im.resize((im.width * scale, im.height * scale), Image.NEAREST)
+    im = Image.open(f'/tmp/vid/spr2_{name}.png').convert('RGBA'); k = scale / 2.5; return im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
 BG = (12, 13, 15, 255)
 big = sprite('beanie', 5)
-cats = [sprite(s, 2) for s in ['beanie', 'rusty', 'lucky', 'tux', 'stereo', 'hypno', 'glitch']]
+cats = [sprite(s, 3) for s in ['beanie', 'rusty', 'glitch']]
 def intro(t):
     im = Image.new('RGBA', (W, H), BG)
     bob = round(math.sin(t * 5) * 4)
@@ -46,14 +46,14 @@ def intro(t):
     im.alpha_composite(LOGO_CARD); return im
 def outro(t):
     im = Image.new('RGBA', (W, H), BG)
-    n = len(cats); span = 150
+    n = len(cats); span = 300
     for i, c in enumerate(cats):
         ap = t - 0.12 * i
         if ap < 0: continue
         dy = round(max(0, 1 - ap / 0.25) * -60)
-        im.alpha_composite(c, (round(W / 2 + (i - (n - 1) / 2) * span - 56 * 2), 420 - 82 * 2 + dy + 40))
+        im.alpha_composite(c, (round(W / 2 + (i - (n - 1) / 2) * span - 56 * 3), 420 - 82 * 3 + dy + 60))
     slam(im, 'WEIRD CURSOR', 150, W / 2, 640, t - 0.9)
-    slam(im, '7 CATS. 16 MOVES. 0 PRODUCTIVITY.', 46, W / 2, 770, t - 1.6, fill=(255, 225, 74))
+    slam(im, '3 CATS. 15 MOVES. 0 PRODUCTIVITY.', 46, W / 2, 770, t - 1.6, fill=(255, 225, 74))
     if t > 2.2:
         bl = logo.resize((lw * 2, logo.height * 2), Image.NEAREST); a = min(1, (t - 2.2) / 0.3)
         bl = bl.copy(); bl.putalpha(bl.getchannel('A').point(lambda v: int(v * a)))
