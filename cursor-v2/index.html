@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weird Cursor</title>
+<meta name="claude:search" content="Weird Cursor turns your mouse pointer into a pixel-art Weird Cat that walks, runs, swats, meows, rolls, naps and falls over when you shake it. Three tabs: a playground with twelve moves, the full sprite sheet in eight directions, and the skeleton mechanism with frame-by-frame controls.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#e8e8e5;--panel:#f6f6f3;--line:#d2d2ce;--ink:#0c0d0f;--dim:#5a5c61;--pink:#ff3fa4;--cyan:#3ee6ff;--yellow:#ffe14a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Space Grotesk",system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
+body:before{content:"";position:fixed;inset:0;background-image:linear-gradient(#0000000a 1px,transparent 1px),linear-gradient(90deg,#0000000a 1px,transparent 1px);background-size:32px 32px;pointer-events:none}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;padding:0}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:14px;padding:14px 22px;flex-wrap:wrap}
+h1{margin:0;font:400 24px/1 Silkscreen,monospace}
+h1 b{color:var(--pink);font-weight:400}
+.tabs{display:flex;gap:4px;background:var(--panel);border:2px solid var(--line);padding:3px;margin-left:auto}
+.tabs a{display:flex;align-items:center;height:38px;padding:0 14px;color:var(--dim);text-decoration:none;font-size:15px}
+.tabs a[aria-current]{background:var(--ink);color:var(--bg);font-weight:700}
+.icon{height:44px;padding:0 12px;background:var(--panel);border:2px solid var(--line);font:400 12px Silkscreen,monospace;color:var(--dim)}
+.icon[aria-pressed=true]{color:#0c0d0f;border-color:#0c0d0f;background:var(--yellow)}
+.cats{display:flex;gap:4px}
+.cats button{width:44px;height:44px;background:var(--panel);border:2px solid var(--line);display:grid;place-items:center}
+.cats button[aria-pressed=true]{border-color:#0c0d0f;box-shadow:inset 0 0 0 2px var(--cyan)}
+.cats canvas{width:40px;height:37px;image-rendering:pixelated}
+section{position:fixed;inset:0;display:none}
+section.on{display:block}
+/* playground */
+#cv{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:15}
+#play{cursor:none}
+#play *{cursor:none}
+#moves{position:fixed;left:0;right:0;bottom:0;z-index:12;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:10px 22px 16px;max-width:1100px;margin:0 auto}
+#moves button{height:96px;background:var(--panel);border:2px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:7px;position:relative;font-size:13px;color:var(--ink);font-weight:600}
+#moves canvas{position:absolute;top:4px;left:50%;width:72px;height:67px;margin-left:-36px;image-rendering:pixelated;pointer-events:none}
+#moves button span{position:relative}
+#moves button.on{border-color:#0c0d0f;background:#fff3b0}
+#hint{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);text-align:center;color:var(--dim);pointer-events:none;transition:opacity .5s;z-index:2}
+#hint b{display:block;color:var(--ink);font:400 20px Silkscreen,monospace;margin-bottom:6px}
+.file{position:fixed;z-index:11;width:84px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0;font-size:13px;color:var(--ink)}
+.file i{width:40px;height:50px;background:#fff;box-shadow:0 1px 3px #0003;position:relative;clip-path:polygon(0 0,72% 0,100% 22%,100% 100%,0 100%);display:block}
+.file i:after{content:"TXT";position:absolute;bottom:6px;left:0;right:0;text-align:center;font:400 9px Silkscreen,monospace;color:#0c0d0f}
+.file span{padding:0 4px}
+.file.sel span{background:#2f7bff;color:#fff}
+.menu{position:fixed;z-index:30;min-width:200px;background:#f6f6f3;border:1px solid #c9c9c5;box-shadow:0 12px 30px #0008;padding:5px;font-size:14px}
+.menu button{display:block;width:100%;text-align:left;padding:7px 10px;min-height:34px}
+.menu button:hover{background:#2f7bff;color:#fff}
+.menu hr{border:0;border-top:1px solid #d2d2ce;margin:4px 6px}
+.win{position:fixed;z-index:25;width:300px;background:#f6f6f3;border:1px solid #c9c9c5;box-shadow:0 18px 40px #0009;font-size:14px}
+.win .bar{height:30px;display:flex;align-items:center;gap:6px;padding:0 10px;border-bottom:1px solid #d2d2ce;color:var(--dim)}
+.win .bar b{width:12px;height:12px;border-radius:50%;background:#ff5f57;display:inline-block}
+.win .bar b+b{background:#febc2e}.win .bar b+b+b{background:#28c840}
+.win .bar span{margin:0 auto;padding-right:40px}
+.win pre{margin:0;padding:14px;font:14px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap}
+.win dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:0;padding:14px}
+.win dt{color:var(--dim);text-align:right}.win dd{margin:0}
+#vol{position:fixed;left:24px;top:50%;width:14px;height:180px;margin-top:-90px;background:var(--panel);border:2px solid var(--line);z-index:12;opacity:0;transition:opacity .2s;pointer-events:none}
+#vol i{position:absolute;left:0;right:0;bottom:0;background:var(--pink)}
+#vol.on{opacity:1}
+/* sheet + mechanism */
+.page{position:absolute;inset:76px 0 0;overflow:auto;padding:10px 22px 40px;user-select:text}
+.bar2{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.pad{display:grid;grid-template-columns:repeat(3,40px);gap:3px}
+.pad button{height:40px;background:var(--panel);border:2px solid var(--line);font-size:16px;color:var(--dim)}
+.pad button[aria-pressed=true]{background:var(--yellow);color:#0c0d0f;border-color:#0c0d0f}
+.pad .c{visibility:hidden}
+.chip{height:40px;padding:0 12px;background:var(--panel);border:2px solid var(--line);font-size:14px;color:var(--dim)}
+.chip[aria-pressed=true]{background:var(--yellow);color:#0c0d0f;border-color:#0c0d0f;font-weight:700}
+#sheetwrap .row{display:flex;align-items:center;gap:0;margin-bottom:2px}
+#sheetwrap h3{margin:14px 0 4px;font:400 13px Silkscreen,monospace;color:var(--dim)}
+#sheetwrap canvas{image-rendering:pixelated;display:block;background:#0000000a;margin-bottom:2px}
+.mech{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;align-items:start;max-width:1200px;margin:0 auto}
+#stage{width:100%;aspect-ratio:112/104;image-rendering:pixelated;background:radial-gradient(ellipse at 50% 80%,#fff,transparent 60%)}
+.clips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
+#scrub{width:100%;accent-color:var(--yellow);height:30px}
+.note{color:var(--dim);font-size:14px;margin:6px 0 0}
+@media(max-width:820px){#moves{grid-template-columns:repeat(4,minmax(0,1fr));padding:8px 12px 12px}#moves button{height:84px;font-size:12px}#moves canvas{width:60px;height:56px;margin-left:-30px}.mech{grid-template-columns:1fr}header{padding:10px 12px}h1{font-size:19px}.page{inset:120px 0 0}}
+@media(prefers-reduced-motion:reduce){#hint,#vol{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Weird <b>Cursor</b></h1>
+  <div class="cats" id="cats" aria-label="Cat"></div>
+  <button class="icon" id="sound" aria-pressed="true">Sound on</button>
+  <nav class="tabs"><a href="#play">Playground</a><a href="#sheet">Sprite sheet</a><a href="#mechanism">Mechanism</a></nav>
+</header>
+
+<section id="play">
+  <div id="hint"><b>Move your mouse</b>Click, right click, drag the yarn, scroll, shake, or leave it alone.</div>
+  <div id="vol"><i></i></div>
+  <nav id="moves" aria-label="Moves"></nav>
+</section>
+<canvas id="cv"></canvas>
+
+<section id="sheet"><div class="page">
+  <div class="bar2">
+    <div class="pad" id="spad"></div>
+    <button class="chip" id="alldirs" aria-pressed="false">All 8 directions</button>
+    <p class="note">10 frames a second. Every frame is drawn from the same skeleton, then cleaned into pixels.</p>
+  </div>
+  <div id="sheetwrap"></div>
+</div></section>
+
+<section id="mechanism"><div class="page">
+  <div class="mech">
+    <canvas id="stage" width="672" height="624"></canvas>
+    <div>
+      <div class="clips" id="clips"></div>
+      <div class="bar2"><div class="pad" id="mpad"></div>
+        <div>
+          <div class="ctl"><button class="chip" id="prev" aria-label="Previous frame">◀</button><button class="chip" id="pp" aria-label="Play or pause">Pause</button><button class="chip" id="next" aria-label="Next frame">▶</button><span id="fr" class="note"></span></div>
+          <div class="ctl" id="speeds"><button class="chip" data-s=".25">0.25x</button><button class="chip" data-s=".5">0.5x</button><button class="chip" data-s="1" aria-pressed="true">1x</button><button class="chip" id="bones" aria-pressed="false">Show bones</button></div>
+        </div>
+      </div>
+      <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Scrub">
+      <p class="note">A small 3D skeleton (spine, neck, head, four legs with knees, a ten-bone tail) is posed, turned to one of eight directions, projected, and snapped to the Weird Cats palette with the black outline and the red, blue and green glitch edge.</p>
+    </div>
+  </div>
+</div></section>
+
+<script src="rig.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
