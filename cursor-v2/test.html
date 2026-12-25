@@ -1,0 +1,7 @@
+<!DOCTYPE html><html><body style="margin:0;background:#cfcfcf"><canvas id=c></canvas><script src="rig.js"></script><script>
+const R=WCRig, rr=R.renderer(), q=new URLSearchParams(location.search);
+const skin=q.get('skin')||'beanie', dir=+(q.get('dir')||0.785), clips=(q.get('clips')||R.CLIPS.join(',')).split(','), N=+(q.get('n')||8), S=3;
+const c=document.getElementById('c'); c.width=N*R.PW*S; c.height=clips.length*R.PH*S; const g=c.getContext('2d'); g.imageSmoothingEnabled=false;
+clips.forEach((cl,row)=>{const d=R.C[cl].dur; for(let i=0;i<N;i++){const p=R.sample(cl,d*i/N + (R.C[cl].loop?0:d/N)); const {canvas}=rr.draw(p,skin,dir); g.drawImage(canvas,i*R.PW*S,row*R.PH*S,R.PW*S,R.PH*S);} g.fillStyle='#000';g.font='14px sans-serif';g.fillText(cl,4,row*R.PH*S+14);});
+document.title='done';
+</script></body></html>

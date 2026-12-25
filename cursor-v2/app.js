@@ -30,7 +30,8 @@
   }
 
   // cat picker
-  const SK = ['beanie', 'rusty'];
+  const SK = ['beanie', 'rusty', 'lucky', 'tux', 'stereo', 'hypno', 'glitch'];
+  const nextSkin = () => SK[(SK.indexOf(st.skin) + 1) % SK.length];
   $('cats').innerHTML = SK.map(s => `<button data-s="${s}" aria-label="${R.SKINS[s].name}" title="${R.SKINS[s].name}" aria-pressed="${s === st.skin}"><canvas width="112" height="104"></canvas></button>`).join('');
   $('cats').querySelectorAll('button').forEach(b => thumb(b.querySelector('canvas'), 'sit', 0.7, 0.5, b.dataset.s));
   $('cats').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setSkin(b.dataset.s); });
@@ -103,7 +104,7 @@
   ];
   function drawMoves() {
     $('moves').innerHTML = MOVES.map(([k, t]) => `<button data-k="${k}"><canvas width="112" height="104"></canvas><span>${t}</span></button>`).join('');
-    $('moves').querySelectorAll('button').forEach((b, i) => { const m = MOVES[i]; thumb(b.querySelector('canvas'), m[2], m[3], 0.6, m[0] === 'switch' ? SK.find(s => s !== st.skin) : st.skin); });
+    $('moves').querySelectorAll('button').forEach((b, i) => { const m = MOVES[i]; thumb(b.querySelector('canvas'), m[2], m[3], 0.6, m[0] === 'switch' ? nextSkin() : st.skin); });
   }
   drawMoves();
   function flash(k) { const b = $('moves').querySelector(`[data-k="${k}"]`); if (!b) return; b.classList.add('on'); clearTimeout(b._t); b._t = setTimeout(() => b.classList.remove('on'), 800); }
@@ -111,10 +112,9 @@
   const P = { x: 0, y: 0, seen: false, touch: false, last: now() };
   const yarn = { x: 0, y: 0, vx: 0, vy: 0, held: false, ang: 0, touched: -1e9 };
   const parts = [];
-  let bubble = null;
 
   const game = (() => {
-    const c = { x: 0, y: 0, yaw: 0.4, clip: 'idle', t: 0, act: null, then: null, until: 0, from: null, blend: 1, idle: 0, pose: R.rest(), sleeping: false, napAt: null, swat: 0 };
+    const c = { x: 0, y: 0, yaw: R.yawFor(-1, 1), clip: 'idle', t: 0, act: null, then: null, until: 0, from: null, blend: 1, idle: 0, pose: R.rest(), sleeping: false, napAt: null, swat: 0 };
     function setClip(name, t = 0) {
       if (c.clip === name) return;
       c.from = c.pose; c.blend = 0; c.clip = name; c.t = t;
@@ -137,11 +137,11 @@
       c, play, busy,
       poof() { burst(c.x, c.y - 40, 16, 'poof'); blip(440, 0.12, 'triangle', 0.08); },
       paw(which) { if (wakeIfNeeded()) return; play(which === 'l' ? 'leftPaw' : which === 'r' ? 'rightPaw' : 'bothPaws'); setTimeout(() => blip(which === 'b' ? 200 : 300, 0.08, 'square', 0.07), 330); flash(which === 'l' ? 'left' : which === 'r' ? 'right' : 'middle'); },
-      meow() { if (wakeIfNeeded()) return; play('meow'); setTimeout(() => { meowSound(0.95 + Math.random() * 0.2); bubble = { t0: now(), text: st.vol > 0.75 ? 'MEOW!' : st.vol < 0.3 ? 'mew' : 'meow' }; }, 120); flash('volume'); },
-      load() { play('loading', { ms: 2600 }); flash('load'); },
+      meow() { if (wakeIfNeeded()) return; play('meow'); setTimeout(() => meowSound(0.95 + Math.random() * 0.2), 120); flash('volume'); },
+      load() { c.loadUntil = now() + 2600; flash('load'); },
       roll() { if (c.act !== 'roll') play('roll', { ms: 380 }); else c.until = now() + 380; flash('scroll'); },
       gentle() { play('purrTurn'); purr(); flash('gentle'); },
-      hard() { play('spinFall', { then: 'wakeUp' }); blip(160, 0.3, 'sawtooth', 0.07); setTimeout(() => { meowSound(1.35); blip(110, 0.1, 'square', 0.08); burst(c.x, c.y, 8, 'dust'); }, 1050); flash('hard'); },
+      hard() { play('spinFall'); blip(160, 0.3, 'sawtooth', 0.07); setTimeout(() => { meowSound(1.35); blip(110, 0.1, 'square', 0.08); burst(c.x, c.y, 8, 'dust'); }, 1050); flash('hard'); },
       rest() { play('lieDown', { then: 'sleep' }); c.napAt = { x: P.x, y: P.y }; c.sleeping = true; flash('rest'); },
       stretch() { play('stretch'); },
     };
@@ -163,7 +163,7 @@
     const t = now(), dt = Math.max(1, t - lastMoveT), vx = (e.clientX - P.x) / dt;
     P.touch = e.pointerType === 'touch';
     P.x = e.clientX; P.y = e.clientY; lastMoveT = t;
-    if (!P.seen) { P.seen = true; c.x = P.x; c.y = P.y + 34; $('hint').style.opacity = 0; }
+    if (!P.seen) { P.seen = true; c.x = P.x; c.y = P.y + 8; $('hint').style.opacity = 0; }
     if (c.napAt && Math.hypot(P.x - c.napAt.x, P.y - c.napAt.y) > 90) c.napAt = null;
     if (!c.napAt) P.last = t;
     if (yarn.held) { yarn.vx = (P.x - yarn.x) / dt; yarn.vy = (P.y - yarn.y) / dt; yarn.x = P.x; yarn.y = P.y; yarn.ang += yarn.vx * dt * 0.05; yarn.touched = t; }
@@ -181,16 +181,16 @@
     if (view !== 'play') return;
     audio();
     P.x = e.clientX; P.y = e.clientY; P.touch = e.pointerType === 'touch';
-    if (!P.seen) { P.seen = true; c.x = P.x; c.y = P.y + 34; }
+    if (!P.seen) { P.seen = true; c.x = P.x; c.y = P.y + 8; }
     if (!e.target.closest('.menu')) closeMenu();
     if (isUI(e.target)) return;
     if (e.button === 0 && Math.hypot(P.x - yarn.x, P.y - yarn.y) < 26) { yarn.held = true; yarn.touched = now(); flash('yarn'); return; }
     downAt = { x: P.x, y: P.y };
-    if (e.button === 1) { e.preventDefault(); game.paw('b'); }
+    if (e.button === 1) { e.preventDefault(); game.paw('b'); if (Math.hypot(P.x - yarn.x, P.y - yarn.y) < 60) { const a = Math.atan2(yarn.y - c.y, yarn.x - c.x); setTimeout(() => { yarn.vx = Math.cos(a) * 1.6; yarn.vy = Math.sin(a) * 1.6; yarn.touched = now(); }, 300); } }
   });
   addEventListener('pointerup', e => {
     if (view !== 'play') return;
-    if (yarn.held) { yarn.held = false; yarn.vx = clamp(yarn.vx, -2.4, 2.4); yarn.vy = clamp(yarn.vy, -2.4, 2.4); yarn.touched = now(); }
+    if (yarn.held) { yarn.held = false; yarn.vx = clamp(yarn.vx, -1.2, 1.2); yarn.vy = clamp(yarn.vy, -1.2, 1.2); yarn.touched = now(); }
     else if (downAt && e.button === 0) game.paw('l');
     downAt = null;
   });
@@ -224,20 +224,20 @@
     else if (k === 'left') game.paw('l');
     else if (k === 'right') game.paw('r');
     else if (k === 'middle') game.paw('b');
-    else if (k === 'yarn') { flash('yarn'); yarn.x = c.x - 40; yarn.y = c.y - 60; yarn.vx = (Math.random() < 0.5 ? -1 : 1) * 1.6; yarn.vy = -0.8; yarn.touched = now(); }
+    else if (k === 'yarn') { flash('yarn'); yarn.x = c.x - 40; yarn.y = c.y - 60; yarn.vx = (Math.random() < 0.5 ? -1 : 1) * 0.9; yarn.vy = (Math.random() - 0.5) * 0.6; yarn.touched = now(); }
     else if (k === 'load') game.load();
     else if (k === 'scroll') { game.play('roll', { ms: 1400 }); flash('scroll'); }
     else if (k === 'volume') { setVol(st.vol >= 1 ? 0.3 : st.vol + 0.3); game.meow(); }
     else if (k === 'gentle') game.gentle();
     else if (k === 'hard') game.hard();
     else if (k === 'rest') game.rest();
-    else if (k === 'switch') { setSkin(SK.find(s => s !== st.skin)); flash('switch'); }
+    else if (k === 'switch') { setSkin(nextSkin()); flash('switch'); }
   });
   let demoTarget = null;
 
   // meow.txt desktop files
   let files = [{ name: 'meow.txt', x: 0, y: 0 }];
-  const FILE_TEXT = 'meow\nmeow meow\n\nmeow?\n\n(yarn)';
+  const FILE_TEXT = 'To do:\n1. Nap\n2. Catch the yarn\n3. Nap again';
   function renderFiles() {
     document.querySelectorAll('.file').forEach(f => f.remove());
     files.forEach((f, i) => {
@@ -257,7 +257,7 @@
     closeMenu();
     const f = files[+fileEl.dataset.i];
     menuEl = document.createElement('div'); menuEl.className = 'menu';
-    menuEl.innerHTML = '<button data-a="open">Open</button><hr><button data-a="dup">Duplicate</button><button data-a="info">Get Info</button><hr><button data-a="trash">Move to Trash</button>';
+    menuEl.innerHTML = '<button data-a="open">Open</button><button>Open With &#9656;</button><hr><button data-a="trash">Move to Trash</button><hr><button data-a="info">Get Info</button><button>Rename</button><button>Compress &ldquo;' + f.name + '&rdquo;</button><button data-a="dup">Duplicate</button><button>Make Alias</button><button>Quick Look</button><hr><button>Copy</button><button>Share&hellip;</button><hr><div class="tags"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#ffd422"></i><i style="background:#28c840"></i><i style="background:#3ee6ff"></i><i style="background:#8d8f96"></i></div><button>Tags&hellip;</button><hr><button>Quick Actions &#9656;</button><button>Services &#9656;</button>';
     document.body.append(menuEl);
     const r = menuEl.getBoundingClientRect();
     menuEl.style.left = Math.min(x, innerWidth - r.width - 8) + 'px'; menuEl.style.top = Math.min(y, innerHeight - r.height - 8) + 'px';
@@ -299,25 +299,27 @@
     // yarn physics
     if (!yarn.held) {
       const r = 12, floor = floorY();
-      yarn.vy += 0.0024 * dt; yarn.x += yarn.vx * dt; yarn.y += yarn.vy * dt;
-      if (yarn.y > floor) { yarn.y = floor; yarn.vy *= -0.4; yarn.vx *= 0.92; if (Math.abs(yarn.vy) < 0.08) yarn.vy = 0; }
+      yarn.x += yarn.vx * dt; yarn.y += yarn.vy * dt;
+      const fr = Math.pow(0.994, dt); yarn.vx *= fr; yarn.vy *= fr;
+      if (yarn.y > floor) { yarn.y = floor; yarn.vy = -Math.abs(yarn.vy) * 0.6; }
+      if (yarn.y < r + 60) { yarn.y = r + 60; yarn.vy = Math.abs(yarn.vy) * 0.6; }
       if (yarn.x < r) { yarn.x = r; yarn.vx = Math.abs(yarn.vx) * 0.7; }
       if (yarn.x > W - r) { yarn.x = W - r; yarn.vx = -Math.abs(yarn.vx) * 0.7; }
-      if (yarn.y >= floor - 1) yarn.vx *= Math.pow(0.995, dt);
       yarn.ang += yarn.vx * dt * 0.05;
     }
+    if (!yarn.placed) { const f = floorY(); if (f > 200) { yarn.placed = true; placeYarn(); } }
     const yarnLive = yarn.held || t - yarn.touched < 6000;
 
     // target
     let T = null;
     if (demoTarget && t < demoTarget.until) T = demoTarget;
     else if (yarnLive) T = { x: yarn.x + (yarn.x < c.x ? 26 : -26), y: yarn.y + 12 };
-    else if (P.seen) T = { x: P.x, y: P.y + (P.touch ? -10 : 34) };
+    else if (P.seen) T = { x: P.x, y: P.y + (P.touch ? -10 : 8) };
 
     c.t += dt / 1000;
     if (c.act && !game.busy()) {
       const next = c.then; c.act = null; c.then = null;
-      if (next === 'sleep') { c.sleeping = true; game.play('sleep', { ms: 1e9 }); }
+      if (next === 'sleep') { c.sleeping = true; game.play('sleep', { ms: 1e9 }); flash('rest'); }
       else if (next) game.play(next);
     }
     if (c.act) {
@@ -335,19 +337,20 @@
         const clip = run ? 'run' : 'walk';
         if (c.clip !== clip) { const keep = c.t; c.from = c.pose; c.blend = 0; c.clip = clip; c.t = keep; }
         c.t += mv / (run ? 52 : 34) * R.C[clip].dur - dt / 1000;
-        c.idle = 0;
+        c.idle = 0; flash('move');
       } else {
         c.idle += dt;
+        if (c.idle > 900) { const front = R.yawFor(Math.sin(c.yaw) >= 0 ? 1 : -1, 1), df = Math.atan2(Math.sin(front - c.yaw), Math.cos(front - c.yaw)); if (Math.cos(df) < 0.75) c.yaw += clamp(df, -0.004 * dt, 0.004 * dt); }
         let want = 'idle';
         if (c.idle > 6000) want = 'sit';
         if (c.idle > 22000 || c.napAt) { game.play('lieDown', { then: 'sleep' }); c.sleeping = true; }
         else if (c.clip !== want) { c.from = c.pose; c.blend = 0; c.clip = want; c.t = 0; }
         // swat the yarn when close
-        if (yarnLive && !yarn.held && Math.hypot(yarn.x - c.x, yarn.y + 12 - c.y) < 50 && Math.hypot(yarn.vx, yarn.vy) < 0.3 && t - c.swat > 900) {
+        if (yarnLive && !yarn.held && Math.hypot(yarn.x - c.x, yarn.y + 12 - c.y) < 50 && Math.hypot(yarn.vx, yarn.vy) < 0.05 && t - c.swat > 900) {
           c.swat = t;
           c.yaw = R.yawFor(yarn.x - c.x, yarn.y + 12 - c.y);
           game.paw(Math.random() < 0.5 ? 'l' : 'r');
-          setTimeout(() => { yarn.vx = Math.sin(c.yaw) * (0.6 + Math.random() * 0.6) + (Math.random() - 0.5) * 0.4; yarn.vy = -0.5; }, 330);
+          setTimeout(() => { yarn.vx = Math.sin(c.yaw) * (0.5 + Math.random() * 0.4) + (Math.random() - 0.5) * 0.3; yarn.vy = Math.cos(c.yaw) * 0.3 + (Math.random() - 0.5) * 0.3; }, 330);
         }
       }
     }
@@ -356,6 +359,8 @@
     if (c.clip === 'sleep' || (c.act && R.C[c.act] && !R.C[c.act].loop && c.t > R.C[c.act].dur && R.C[c.act].hold)) p = R.sample(c.clip, c.clip === 'sleep' ? c.t : R.C[c.clip].dur);
     if (c.blend < 1 && c.from) { c.blend = Math.min(1, c.blend + dt / 200); p = R.mix(c.from, p, ease(c.blend)); }
     p.fx.t = p.fx.t || c.t;
+    p.fx.loud = st.vol;
+    if (c.loadUntil && t < c.loadUntil) { p.fx.spinner = 1; p.fx.t = t / 1000; }
     c.pose = p;
   }
 
@@ -381,24 +386,6 @@
       const z = p.kind === 'poof' ? 8 : 4; g.fillRect(Math.round(p.x), Math.round(p.y), z, z);
     }
     g.globalAlpha = 1;
-    // meow bubble
-    if (bubble) {
-      const e = t - bubble.t0;
-      if (e > 1000) bubble = null;
-      else {
-        const big = bubble.text === 'MEOW!' ? 1.3 : 1;
-        g.font = `${Math.round(16 * big)}px Silkscreen, monospace`;
-        const w = g.measureText(bubble.text).width + 20, h = 30 * big;
-        const x = Math.round(c.x - w / 2 + 10), y = Math.round(c.y - 46 * SC - h - (e < 100 ? (100 - e) / 12 : 0));
-        g.globalAlpha = Math.min(1, (1000 - e) / 150);
-        g.fillStyle = '#0c0d0f'; g.fillRect(x - 3, y - 3, w + 6, h + 6);
-        g.fillStyle = '#f4f4f0'; g.fillRect(x, y, w, h); g.fillRect(x + 14, y + h, 8, 6);
-        g.fillStyle = '#0c0d0f'; g.fillRect(x + 11, y + h + 3, 3, 6); g.fillRect(x + 22, y + h, 3, 6);
-        g.textBaseline = 'middle'; g.fillText(bubble.text, x + 10, y + h / 2 + 1);
-        g.globalAlpha = 1;
-      }
-    }
-    if (P.seen && !P.touch) arrow(P.x, P.y);
   }
   const ARROW = ['1.........', '11........', '121.......', '1221......', '12221.....', '122221....', '1222221...', '12222221..', '122211111.', '1211221...', '11.1221...', '....11....'];
   function arrow(x, y) {
@@ -428,42 +415,68 @@
 
   // ---------- sprite sheet ----------
   let sheetDir = 0, sheetDirty = true, allDirs = false;
-  pad($('spad'), 8, (yaw) => { sheetDir = yaw; drawSheet(); });
-  sheetDir = R.yawFor(1, 1);
+  pad($('spad'), 6, (yaw) => { sheetDir = yaw; drawSheet(); });
+  sheetDir = R.yawFor(-1, 1);
   $('alldirs').addEventListener('click', () => { allDirs = !allDirs; $('alldirs').setAttribute('aria-pressed', allDirs); drawSheet(); });
   const FPS = 10;
-  function framesOf(clip) { const C = R.C[clip]; return Math.min(24, Math.max(4, Math.round(C.dur * FPS))); }
+  function framesOf(clip) { return R.C[clip].frames; }
+  let sheetClip = null, sheetTimer = null;
+  function cellCanvas(clip, frames, yaw, S) {
+    const CX = 12, CY = 6, CW2 = 88, CH2 = 92, C = R.C[clip];
+    const cvs = document.createElement('canvas'); cvs.width = frames.length * CW2 * S; cvs.height = CH2 * S;
+    const gg = cvs.getContext('2d'); gg.imageSmoothingEnabled = false;
+    frames.forEach((i, k) => {
+      const tt = C.loop ? C.dur * i / C.frames : C.dur * (i + 1) / C.frames;
+      const { canvas } = small.draw(R.sample(clip, tt), st.skin, yaw);
+      gg.drawImage(canvas, CX, CY, CW2, CH2, k * CW2 * S, 0, CW2 * S, CH2 * S);
+    });
+    cvs.dataset.n = frames.length; return cvs;
+  }
   function drawSheet() {
-    sheetDirty = false;
+    sheetDirty = false; clearInterval(sheetTimer);
     const wrap = $('sheetwrap'); wrap.innerHTML = '';
-    const dirs = allDirs ? R.DIRS.map(d => [d[0], d[1]]) : [['', sheetDir]];
-    const S = allDirs ? 1 : 2;
-    for (const clip of R.CLIPS) {
-      const h = document.createElement('h3'); h.textContent = R.LABEL[clip] + '  ·  ' + framesOf(clip) + ' frames'; wrap.append(h);
-      for (const [dn, yaw] of dirs) {
-        const n = framesOf(clip), cvs = document.createElement('canvas');
-        const CX = 12, CY = 6, CW2 = 88, CH2 = 92;
-        cvs.width = n * CW2 * S; cvs.height = CH2 * S; cvs.style.width = cvs.width + 'px';
-        const gg = cvs.getContext('2d'); gg.imageSmoothingEnabled = false;
-        for (let i = 0; i < n; i++) {
-          const C = R.C[clip], tt = C.loop ? C.dur * i / n : C.dur * (i + 1) / n;
-          const { canvas } = small.draw(R.sample(clip, tt), st.skin, yaw);
-          gg.drawImage(canvas, CX, CY, CW2, CH2, i * CW2 * S, 0, CW2 * S, CH2 * S);
-        }
-        wrap.append(cvs);
+    if (!sheetClip) {
+      // overview: 2 columns, 4 sample frames per clip, the playing frame gets the yellow marker
+      wrap.className = 'grid2';
+      for (const clip of R.CLIPS) {
+        const n = R.C[clip].frames, pick = [0, 1, 2, 3].map(k => Math.floor(k * n / 4));
+        const card = document.createElement('button'); card.className = 'card'; card.dataset.c = clip;
+        card.innerHTML = `<h3>${R.LABEL[clip]}<small>${n} frames</small></h3>`;
+        const row = document.createElement('div'); row.className = 'strip';
+        const cv = cellCanvas(clip, pick, sheetDir, 1); row.append(cv);
+        const mk = document.createElement('b'); mk.className = 'mark'; row.append(mk);
+        card.append(row); wrap.append(card);
       }
+      let k = 0;
+      sheetTimer = setInterval(() => { k = (k + 1) % 4; wrap.querySelectorAll('.mark').forEach(m => m.style.left = (k * 25) + '%'); }, 350);
+    } else {
+      wrap.className = 'detail';
+      const clip = sheetClip, n = R.C[clip].frames;
+      const top = document.createElement('div'); top.className = 'dhead';
+      top.innerHTML = `<button class="chip" id="backall">&larr; All animations</button><h3>${R.LABEL[clip]}<small>${n} frames &middot; ${R.C[clip].loop ? 'loop' : 'one-shot'}</small></h3>`;
+      wrap.append(top);
+      const dirs = allDirs ? R.DIRS.map(d => d[1]) : [sheetDir];
+      for (const yaw of dirs) {
+        const g4 = document.createElement('div'); g4.className = 'grid4';
+        for (let i = 0; i < n; i++) { const cell = document.createElement('div'); cell.append(cellCanvas(clip, [i], yaw, allDirs ? 1 : 2)); cell.insertAdjacentHTML('beforeend', `<span>${i + 1}</span>`); g4.append(cell); }
+        wrap.append(g4);
+      }
+      let k = 0; const cells = () => wrap.querySelectorAll('.grid4 > div');
+      sheetTimer = setInterval(() => { const cs = cells(); cs.forEach(c => c.classList.remove('on')); for (let d = 0; d < dirs.length; d++) cs[d * n + k]?.classList.add('on'); k = (k + 1) % n; }, R.C[clip].dur / n * 1000);
+      $('backall').onclick = () => { sheetClip = null; drawSheet(); };
     }
   }
+  $('sheetwrap').addEventListener('click', e => { const b = e.target.closest('.card'); if (b) { sheetClip = b.dataset.c; drawSheet(); scrollTo(0, 0); } });
 
   // ---------- mechanism ----------
-  const M = { clip: 'walk', dir: R.yawFor(1, 1), t: 0, play: true, speed: 1, bones: false };
+  const M = { clip: 'walk', dir: R.yawFor(-1, 1), t: 0, play: true, speed: 1, bones: false };
   const stage = $('stage'), sg = stage.getContext('2d');
   const big = R.renderer();
   $('clips').innerHTML = R.CLIPS.map(k => `<button class="chip" data-c="${k}" aria-pressed="${k === M.clip}">${R.LABEL[k]}</button>`).join('');
   $('clips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; M.clip = b.dataset.c; M.t = 0; $('clips').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
-  pad($('mpad'), 8, yaw => { M.dir = yaw; });
+  pad($('mpad'), 6, yaw => { M.dir = yaw; });
   $('pp').addEventListener('click', () => { M.play = !M.play; $('pp').textContent = M.play ? 'Pause' : 'Play'; });
-  const stepF = k => { M.play = false; $('pp').textContent = 'Play'; const C = R.C[M.clip]; M.t = clamp(Math.round(M.t * FPS) / FPS + k / FPS, 0, C.dur - 1e-6); if (C.loop) M.t = (M.t + C.dur) % C.dur; };
+  const stepF = k => { M.play = false; $('pp').textContent = 'Play'; const C = R.C[M.clip], fd = C.dur / C.frames; M.t = clamp(Math.round(M.t / fd) * fd + k * fd, 0, C.dur - 1e-6); if (C.loop) M.t = (M.t + C.dur) % C.dur; };
   $('prev').addEventListener('click', () => stepF(-1)); $('next').addEventListener('click', () => stepF(1));
   $('speeds').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
@@ -488,7 +501,7 @@
       });
     }
     const n = framesOf(M.clip);
-    $('fr').textContent = `Frame ${Math.min(n, Math.floor(tt * FPS) + 1)} of ${n}`;
+    $('fr').textContent = `Frame ${Math.min(n, Math.floor(tt / R.C[M.clip].dur * n) + 1)} of ${n}`;
     if (M.play) $('scrub').value = Math.round(tt / C.dur * 1000);
   }
 

@@ -27,6 +27,37 @@
       eyes: ['#ffd422', '#3a1608'], pupil: '#3a1608', mouth: '#3a1608', mouthStyle: 'stitch', eyeStyle: ['spiral', 'x'],
       outline: '#1c0d05', inner: '#7a2e10',
     },
+    lucky: {
+      name: 'Lucky', body: '#f7f1e8', far: '#d9d0c4', belly: null, ear: '#f7f1e8', earIn: '#ffb3c7', earR: '#f08a24',
+      patch: { col: '#f08a24', lat: 0.55, lon: -0.7, r: 4.6 }, tailCol: '#f7f1e8', tailTip: '#f08a24',
+      collar: '#15151a', studs: '#ffffff', tongue: true,
+      eyes: ['#ffd422', '#15151a'], pupil: '#15151a', mouth: '#15151a', mouthStyle: 'cat', eyeStyle: ['round', 'star'],
+      outline: '#141414', inner: '#7a2e3a',
+    },
+    tux: {
+      name: 'Tux', body: '#121216', far: '#2a2a31', belly: '#f7f5f0', muzzle: '#f7f5f0', ear: '#121216', earIn: '#ff9fb8', paw: '#f7f5f0', pawFar: '#d8d4cc',
+      tongue: true,
+      eyes: ['#3ee6ff', '#f7f5f0'], pupil: '#121216', mouth: '#121216', mouthStyle: 'cat', eyeStyle: ['round', 'closed'],
+      outline: '#000000', inner: '#7a2e3a',
+    },
+    stereo: {
+      name: 'Stereo', body: '#f2dcc0', far: '#d8bf9f', belly: null, muzzle: '#7a4a32', ear: '#7a4a32', earIn: '#5a3222', paw: '#7a4a32', pawFar: '#5f3825', tailCol: '#7a4a32',
+      glasses: ['#ffffff', '#38c6ff', '#ff3b3b'],
+      eyes: ['#38c6ff', '#ff3b3b'], pupil: '#2a1a12', mouth: '#2a1a12', mouthStyle: 'cat', eyeStyle: ['glasses', 'glasses'],
+      outline: '#1d120c', inner: '#5a2030',
+    },
+    hypno: {
+      name: 'Hypno', body: '#6c6d74', far: '#55565c', belly: null, stripe: '#48494f', ear: '#6c6d74', earIn: '#ff9fb8',
+      tongue: true, drool: '#6fd84a', lid: '#6c6d74',
+      eyes: ['#3ee6ff', '#ff5fb4'], pupil: '#1d1d22', mouth: '#1d1d22', mouthStyle: 'cat', eyeStyle: ['sleepy', 'spiral'],
+      outline: '#101014', inner: '#7a2e3a',
+    },
+    glitch: {
+      name: 'Glitch', body: '#f7f1e8', far: '#d9d0c4', belly: null, ear: '#f7f1e8', earIn: '#ffb3c7', tailCol: '#f7f1e8', tailTip: '#ffffff',
+      collar: '#15151a', studs: '#ffffff',
+      eyes: ['#3ee6ff', '#15151a'], pupil: '#15151a', mouth: '#15151a', mouthStyle: 'stitch', eyeStyle: ['spiral', 'x'],
+      outline: '#141414', inner: '#7a2e3a',
+    },
   };
   const FRINGE = { red: [255, 43, 43], blue: [47, 91, 255], green: [43, 217, 79] };
   const hex = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
@@ -41,7 +72,7 @@
       tail: { up: 0.95, curl: 0.22, side: 0, sideCurl: 0, wave: 0.12, phase: 0 },
       eyes: { open: 1, look: 0, lookY: 0, happy: 0, dizzy: 0 },
       mouth: 0,
-      fx: { zzz: 0, hearts: 0, stars: 0, spinner: 0, meow: 0, purr: 0, hitL: 0, hitR: 0, t: 0 },
+      fx: { zzz: 0, hearts: 0, stars: 0, spinner: 0, meow: 0, purr: 0, hitL: 0, hitR: 0, t: 0, loud: 1 },
     };
   }
   const ANG = new Set(['yaw', 'phase']);
@@ -63,126 +94,136 @@
   const make = o => set(rest(), o || {});
 
   // stock poses
-  const SIT = { back: 0.62, front: -0.05, legs: [{ s: 0.1 }, { s: 0.1 }, { s: 0.3 }, { s: 0.3 }], tail: { up: -0.15, curl: 0.05, side: 0.9, sideCurl: 0.45, wave: 0.05 } };
+  const SIT = { back: 0.75, front: -0.2, legs: [{ s: 0.1 }, { s: 0.1 }, { s: 0.3 }, { s: 0.3 }], tail: { up: -0.15, curl: 0.05, side: 0.9, sideCurl: 0.45, wave: 0.05 } };
   const LIE = { back: 0.66, front: 0.62, head: { pitch: -0.12 }, legs: [{ s: 0.2 }, { s: 0.2 }, { s: 0.2 }, { s: 0.2 }], tail: { up: -0.25, curl: 0, side: 1.0, sideCurl: 0.3, wave: 0.04 } };
-  const SLEEP = { back: 0.7, front: 0.68, head: { pitch: -0.3, yaw: 0.7, roll: 0.35 }, eyes: { open: 0 }, legs: [{ s: 0.25 }, { s: 0.25 }, { s: 0.2 }, { s: 0.2 }], tail: { up: -0.25, curl: 0, side: 1.5, sideCurl: 0.38, wave: 0.02 } };
+  const SLEEP = { back: 0.7, front: 0.68, head: { pitch: -0.08, yaw: 0.25, roll: 0.1 }, eyes: { open: 0 }, legs: [{ s: 0.25 }, { s: 0.25 }, { s: 0.2 }, { s: 0.2 }], tail: { up: -0.25, curl: 0, side: 1.5, sideCurl: 0.38, wave: 0.02 } };
+  const CROUCH = { front: 0.3, back: 0.35, head: { pitch: -0.1 } };
 
   // ---------- clips ----------
-  // f(t, p) mutates pose p (from rest()) at time t (seconds since clip start)
+  // f(t, p) mutates pose p (from rest()) at time t (seconds since clip start). frames = sprite sheet frame count.
   const C = {};
-  C.idle = { dur: 2.4, loop: true, f(t, p) {
+  C.idle = { dur: 2.4, frames: 24, loop: true, f(t, p) {
     const k = t / 2.4 * TAU;
     p.breath = sin(k * 2) * 0.5 + 0.5;
     p.tail.wave = 0.18; p.tail.phase = k;
     p.head.yaw = sin(k) * 0.12; p.head.pitch = sin(k * 2) * 0.03;
     if (t % 2.4 > 1.9 && t % 2.4 < 2.05) p.eyes.open = 0.1;
   } };
-  C.walk = { dur: 0.8, loop: true, f(t, p) {
-    const k = t / 0.8 * TAU;
-    [0, PI, PI, 0].forEach((ph, i) => { p.legs[i].s = sin(k + ph) * 0.75; p.legs[i].l = max(0, cos(k + ph)) * 2.2; });
-    p.lift = abs(sin(k)) * 0.8; p.head.pitch = sin(k * 2) * 0.04;
-    p.tail.wave = 0.3; p.tail.phase = k; p.tail.up = 0.85;
+  C.walk = { dur: 0.65, frames: 16, loop: true, f(t, p) {
+    const k = t / 0.65 * TAU;
+    [0, PI, PI, 0].forEach((ph, i) => { p.legs[i].s = sin(k + ph) * 1.1; p.legs[i].l = max(0, cos(k + ph)) * 3.5; });
+    p.lift = abs(sin(k)) * 0.9; p.head.pitch = sin(k * 2) * 0.04;
+    p.tail.wave = 0.3; p.tail.phase = k; p.tail.up = 1.0; p.tail.curl = 0.3;
   } };
-  C.run = { dur: 0.48, loop: true, f(t, p) {
-    const k = t / 0.48 * TAU;
-    const fr = sin(k), bk = sin(k + 2.4);
-    p.legs[0].s = fr * 1.25; p.legs[1].s = sin(k + 0.4) * 1.25;
-    p.legs[2].s = bk * 1.3; p.legs[3].s = sin(k + 2.8) * 1.3;
-    p.legs.forEach((l, i) => { l.l = max(0, cos(k + [0, 0.4, 2.4, 2.8][i])) * 3; });
-    p.lift = max(0, sin(k + 1.2)) * 3.2;
-    p.front = -sin(k) * 0.12; p.back = sin(k) * 0.12;
-    p.head.pitch = -0.1 + sin(k) * 0.06;
-    p.tail.up = 0.35; p.tail.curl = 0.12; p.tail.wave = 0.35; p.tail.phase = k;
+  C.run = { dur: 0.4, frames: 12, loop: true, f(t, p) {
+    const k = t / 0.4 * TAU;
+    p.legs[0].s = sin(k) * 1.4; p.legs[1].s = sin(k + 0.4) * 1.4;
+    p.legs[2].s = sin(k + 2.4) * 1.4; p.legs[3].s = sin(k + 2.8) * 1.4;
+    p.legs.forEach((l, i) => { l.l = max(0, cos(k + [0, 0.4, 2.4, 2.8][i])) * 3.6; });
+    p.lift = max(0, sin(k + 1.2)) * 3.6;
+    p.front = -sin(k) * 0.3; p.back = sin(k) * 0.3;
+    p.head.pitch = -0.12 + sin(k) * 0.06;
+    p.tail.up = 0.15; p.tail.curl = 0; p.tail.wave = 0.25; p.tail.phase = k;
   } };
-  C.sit = { dur: 0.7, loop: false, hold: true, f(t, p) {
-    const e = easeOut(t / 0.55);
-    set(p, mix(rest(), make(SIT), e));
-    p.tail.phase = t * 2; p.tail.wave = 0.06;
+  C.sit = { dur: 3.5, frames: 32, loop: false, hold: true, f(t, p) {
+    set(p, mix(rest(), make(SIT), easeOut(t / 0.6)));
+    p.tail.phase = t * 2.2; p.tail.wave = t > 0.6 ? 0.1 + 0.12 * max(0, sin((t - 1.6) * 3)) : 0.05;
+    if ((t > 1.4 && t < 1.55) || (t > 2.9 && t < 3.05)) p.eyes.open = 0.1;
+    p.head.yaw = t > 0.6 ? sin((t - 0.6) * 1.3) * 0.15 : 0;
   } };
-  C.loading = { dur: 1.2, loop: true, f(t, p) {
+  C.loading = { dur: 1.6, frames: 16, loop: true, f(t, p) {
     set(p, make(SIT));
-    const a = t / 1.2 * TAU;
-    p.fx.spinner = 1; p.fx.t = a;
-    p.head.yaw = sin(a) * 0.55; p.head.pitch = 0.18 + cos(a) * 0.08;
-    p.eyes.look = sin(a) * 0.8; p.eyes.lookY = -0.6;
+    const a = t / 1.6 * TAU;
+    p.fx.spinner = 1; p.fx.t = t;
+    p.head.pitch = 0.12; p.eyes.lookY = -1; p.eyes.look = sin(a) * 0.3;
     p.tail.phase = a; p.tail.wave = 0.08;
   } };
-  C.lieDown = { dur: 0.9, loop: false, hold: true, f(t, p) {
-    const a = easeOut(t / 0.45), b = easeOut((t - 0.3) / 0.5);
+  C.lieDown = { dur: 1.6, frames: 16, loop: false, hold: true, f(t, p) {
+    const a = easeOut(t / 0.45), b = easeOut((t - 0.4) / 0.5), c = easeOut((t - 1.0) / 0.5);
     set(p, mix(rest(), make(SIT), a));
-    if (t > 0.3) set(p, mix(make(SIT), make(LIE), b));
+    if (t > 0.4) set(p, mix(make(SIT), make(LIE), b));
+    if (t > 1.0) set(p, mix(make(LIE), make(SLEEP), c));
   } };
-  C.sleep = { dur: 2.8, loop: true, f(t, p) {
+  C.sleep = { dur: 2.8, frames: 16, loop: true, f(t, p) {
     set(p, make(SLEEP));
     const k = t / 2.8 * TAU;
     p.breath = sin(k) * 0.5 + 0.5; p.lift = sin(k) * 0.3;
     p.fx.zzz = 1; p.fx.t = t;
   } };
-  C.wakeUp = { dur: 1.5, loop: false, f(t, p) {
-    const a = easeOut(t / 0.35), b = easeOut((t - 0.35) / 0.45), c = easeOut((t - 0.85) / 0.6);
+  const BOW = { back: 0.05, front: 0.55, legs: [{ s: 0.9 }, { s: 0.9 }, { s: -0.3 }, { s: -0.3 }], head: { pitch: 0.2 }, tail: { up: 1.3, curl: 0.15 } };
+  C.wakeUp = { dur: 1.6, frames: 16, loop: false, f(t, p) {
+    const a = easeOut(t / 0.4), b = easeOut((t - 0.4) / 0.45), c = easeOut((t - 1.0) / 0.55);
     set(p, mix(make(SLEEP), make(LIE), a));
-    p.eyes.open = t < 0.25 ? 0 : t < 0.35 ? 0.4 : 1;
-    if (t > 0.35) { set(p, mix(make(LIE), make({ back: 0.05, front: 0.55, legs: [{ s: 0.9 }, { s: 0.9 }, { s: -0.3 }, { s: -0.3 }], head: { pitch: 0.2 }, tail: { up: 1.3, curl: 0.15 } }), b)); p.mouth = sin(clamp((t - 0.4) / 0.4, 0, 1) * PI) * 0.8; p.eyes.happy = p.mouth > 0.3 ? 1 : 0; }
-    if (t > 0.85) set(p, mix(make({ back: 0.05, front: 0.55, legs: [{ s: 0.9 }, { s: 0.9 }, { s: -0.3 }, { s: -0.3 }], head: { pitch: 0.2 }, tail: { up: 1.3, curl: 0.15 } }), rest(), c));
+    p.eyes.open = t < 0.25 ? 0 : 1;
+    if (t > 0.4) set(p, mix(make(LIE), make(BOW), b));
+    if (t > 1.0) { set(p, mix(make(BOW), rest(), c)); if (t > 1.3) p.eyes.open = 0.45; }
   } };
   function paw(t, p, which) {
-    set(p, make({ back: 0.45, front: 0.1 }));
-    const up = sin(clamp(t / 0.32, 0, 1) * PI / 2), down = clamp((t - 0.32) / 0.12, 0, 1), back = easeOut((t - 0.5) / 0.3);
-    const legs = which === 'both' ? [0, 1] : [which === 'left' ? 0 : 1];
+    const both = which === 'both', D = both ? 0.6 : 0.5;
+    const wind = easeOut(t / (both ? 0.2 : 0.15)), hitT = both ? 0.2 : 0.15, hit = clamp((t - hitT) / 0.08, 0, 1), rec = easeOut((t - hitT - 0.12) / (D - hitT - 0.12));
+    const legs = both ? [0, 1] : [which === 'left' ? 0 : 1];
+    // windup: rear back, paw(s) up to head height
+    p.front = lerp(lerp(0, both ? -0.9 : -0.25, wind), 0.3, hit) * (1 - rec);
+    p.back = (both ? 0.3 : 0.1) * (1 - rec);
+    p.lift = (both ? 3 * wind * (1 - hit) : 0);
+    p.head.pitch = lerp(lerp(0, 0.2, wind), -0.4, hit) * (1 - rec);
     for (const i of legs) {
       const l = p.legs[i];
-      l.r = up * (1 - back); l.l = (up * 6 - down * 6) * (1 - back); l.s = 0.4 * up * (1 - back);
+      l.r = lerp(1.6 * wind, 1.2, hit) * (1 - rec);
+      l.l = lerp(11 * wind, 0, hit) * (1 - rec);
+      if (both) l.o = (i === 0 ? 3 : -3) * wind * (1 - hit);
     }
-    if (which === 'both') { p.back = 0.55; p.front = lerp(0.1, -0.45, up * (1 - down)) ; }
-    p.head.pitch = -0.25 * up * (1 - back); p.eyes.look = which === 'left' ? 0.5 : which === 'right' ? -0.5 : 0; p.eyes.lookY = 0.8;
-    if (down > 0 && back < 1) { if (which !== 'right') p.fx.hitL = 1 - back; if (which !== 'left') p.fx.hitR = 1 - back; }
-    p.tail.up = 0.6; p.tail.wave = 0.35; p.tail.phase = t * 9;
+    p.eyes.lookY = 0.8 * (1 - rec); p.eyes.look = which === 'left' ? 0.4 : which === 'right' ? -0.4 : 0;
+    if (hit > 0 && rec < 1) { const k = 1 - rec; if (which !== 'right') p.fx.hitL = k; if (which !== 'left') p.fx.hitR = k; }
+    p.tail.up = 1.0; p.tail.wave = 0.35; p.tail.phase = t * 12;
   }
-  C.leftPaw = { dur: 0.85, loop: false, f(t, p) { paw(t, p, 'left'); } };
-  C.rightPaw = { dur: 0.85, loop: false, f(t, p) { paw(t, p, 'right'); } };
-  C.bothPaws = { dur: 0.95, loop: false, f(t, p) { paw(t, p, 'both'); } };
-  C.spinFall = { dur: 2.2, loop: false, hold: true, f(t, p) {
+  C.leftPaw = { dur: 0.5, frames: 16, loop: false, f(t, p) { paw(t, p, 'left'); } };
+  C.rightPaw = { dur: 0.5, frames: 16, loop: false, f(t, p) { paw(t, p, 'right'); } };
+  C.bothPaws = { dur: 0.6, frames: 20, loop: false, f(t, p) { paw(t, p, 'both'); } };
+  C.spinFall = { dur: 2.6, frames: 32, loop: false, f(t, p) {
     const s = clamp(t / 1.0, 0, 1);
     p.yaw = s * s * TAU * 2;
     p.legs.forEach((l, i) => { l.s = sin(t * 30 + i) * 0.3 * s; });
-    p.tail.up = 0.2; p.tail.wave = 0.5; p.tail.phase = t * 14;
+    p.tail.up = 0.3; p.tail.wave = 0.5; p.tail.phase = t * 14;
     p.eyes.dizzy = s; p.head.roll = sin(t * 12) * 0.2 * s;
     if (t > 1.0) {
-      const f = easeOut((t - 1.0) / 0.35);
-      p.yaw = TAU * 2 + f * 0.6;
-      p.roll = f * PI / 2 * (1 + sin(clamp((t - 1.35) / 0.3, 0, 1) * PI) * 0.12);
-      p.lift = f * 1.5;
-      p.legs.forEach((l, i) => { l.s = (i < 2 ? 0.5 : -0.4) * f; l.r = 0.2 * f; });
-      p.tail.up = 0; p.tail.wave = 0.08; p.tail.side = 0.6;
-      p.head.pitch = -0.2 * f; p.head.roll = 0;
-      p.fx.stars = 1; p.fx.t = t;
+      const f = easeOut((t - 1.0) / 0.3), r = easeOut((t - 2.1) / 0.45);
+      const on = f * (1 - r);
+      p.yaw = TAU * 2 + 0.5 * f;
+      p.roll = PI * 0.95 * on + sin(clamp((t - 1.3) / 0.25, 0, 1) * PI) * 0.15 * (1 - r);
+      p.front = 0.45 * on + CROUCH.front * r; p.back = 0.45 * on + CROUCH.back * r;
+      p.lift = 2.5 * on;
+      p.legs.forEach((l, i) => { l.s = sin(t * 3 + i) * 0.12 * on; l.l = 0; l.r = 0; });
+      p.tail.up = 0; p.tail.curl = 0; p.tail.wave = 0.05 + 0.2 * r; p.tail.side = 0.3 * on;
+      p.head.pitch = 1.1 * on - 0.1 * r; p.head.roll = 0;
+      p.eyes.dizzy = t < 2.1 ? 1 : 0; p.eyes.open = t >= 2.1 ? 0.45 : 1;
+      if (t < 2.1) { p.fx.stars = 1; p.fx.t = t; }
     }
   } };
-  C.purrTurn = { dur: 2.0, loop: false, f(t, p) {
-    const s = ease(t / 2.0);
+  C.purrTurn = { dur: 2.3, frames: 40, loop: false, f(t, p) {
+    const s = ease(t / 2.3);
     p.yaw = s * TAU;
-    [0, PI, PI, 0].forEach((ph, i) => { const k = t * 9 + ph; p.legs[i].s = sin(k) * 0.35 * sin(s * PI); p.legs[i].l = max(0, cos(k)) * 1.4 * sin(s * PI); });
+    [0, PI, PI, 0].forEach((ph, i) => { const k = t * 9 + ph; p.legs[i].s = sin(k) * 0.35 * sin(s * PI); p.legs[i].l = max(0, cos(k)) * 1.6 * sin(s * PI); });
     p.eyes.happy = 1; p.tail.up = 1.45; p.tail.curl = 0.35; p.tail.wave = 0.22; p.tail.phase = t * 6;
     p.head.roll = sin(t * 4) * 0.15; p.shiver = 1;
     p.fx.hearts = 1; p.fx.purr = 1; p.fx.t = t;
   } };
-  C.stretch = { dur: 1.8, loop: false, f(t, p) {
-    const a = easeOut(t / 0.5), hold = t > 0.5 && t < 1.2, b = easeOut((t - 1.2) / 0.5);
-    const st = make({ front: 0.62, back: -0.08, legs: [{ s: 1.25, r: 0.25 }, { s: 1.25, r: 0.25 }, { s: -0.35 }, { s: -0.35 }], head: { pitch: 0.35 }, tail: { up: 1.45, curl: 0.1, wave: 0.05 }, eyes: { happy: 1 }, mouth: 0.9 });
+  C.stretch = { dur: 2.2, frames: 24, loop: false, f(t, p) {
+    const a = easeOut(t / 0.45), b = easeOut((t - 1.75) / 0.45);
+    const st = make({ front: 0.62, back: -0.08, legs: [{ s: 1.25, r: 0.25 }, { s: 1.25, r: 0.25 }, { s: -0.35 }, { s: -0.35 }], head: { pitch: 0.35 }, tail: { up: 1.45, curl: 0.1, wave: 0.05 } });
     set(p, mix(rest(), st, a));
-    if (hold) { p.mouth = 0.9; p.eyes.happy = 1; }
-    if (t > 1.2) set(p, mix(st, rest(), b));
+    if (t > 1.45 && t < 1.85) p.eyes.happy = 1;
+    if (t > 1.75) set(p, mix(st, rest(), b));
   } };
-  C.meow = { dur: 1.1, loop: false, f(t, p) {
-    set(p, make(SIT));
-    const m = sin(clamp((t - 0.12) / 0.6, 0, 1) * PI);
-    p.mouth = m; p.head.pitch = 0.35 * m; p.eyes.happy = m > 0.4 ? 1 : 0;
-    p.tail.up = 0.3; p.tail.wave = 0.2; p.tail.phase = t * 8;
-    p.fx.meow = m > 0.15 ? 1 : 0; p.fx.t = t;
+  C.meow = { dur: 1.0, frames: 28, loop: false, f(t, p) {
+    const m = sin(clamp((t - 0.08) / 0.7, 0, 1) * PI);
+    p.mouth = m; p.head.pitch = 0.5 * m; p.eyes.happy = m > 0.35 ? 1 : 0;
+    p.tail.up = 1.1; p.tail.wave = 0.2; p.tail.phase = t * 8;
+    p.fx.meow = m > 0.12 ? min(1, m * 1.6) : 0; p.fx.t = t;
   } };
-  C.roll = { dur: 0.9, loop: true, f(t, p) {
-    set(p, make({ back: 0.45, front: 0.45, len: 0.75, head: { pitch: -0.9 }, eyes: { open: 0 }, legs: [{ s: -0.3, l: 4 }, { s: -0.3, l: 4 }, { s: 0.6, l: 4 }, { s: 0.6, l: 4 }], tail: { up: -1.2, curl: -0.6, side: 0, sideCurl: 0.5, wave: 0 } }));
-    p.tumble = t / 0.9 * TAU; p.lift = 3;
+  C.roll = { dur: 0.7, frames: 12, loop: true, f(t, p) {
+    set(p, make({ back: 0.6, front: 0.6, len: 0.9, head: { pitch: -1.3 }, eyes: { open: 0 }, legs: [{ s: -0.3, l: 4 }, { s: -0.3, l: 4 }, { s: 0.6, l: 4 }, { s: 0.6, l: 4 }], tail: { up: -1.2, curl: -0.6, side: 0, sideCurl: 0.5, wave: 0 } }));
+    p.tumble = t / 0.7 * TAU; p.lift = 2.2;
   } };
   const CLIPS = ['idle', 'walk', 'run', 'sit', 'loading', 'lieDown', 'sleep', 'wakeUp', 'leftPaw', 'rightPaw', 'bothPaws', 'spinFall', 'purrTurn', 'stretch', 'meow', 'roll'];
   const LABEL = { idle: 'Idle', walk: 'Walk', run: 'Run', sit: 'Sit', loading: 'Loading', lieDown: 'Lie down', sleep: 'Sleep', wakeUp: 'Wake up', leftPaw: 'Left paw', rightPaw: 'Right paw', bothPaws: 'Both paws', spinFall: 'Spin and fall', purrTurn: 'Purr and turn', stretch: 'Stretch', meow: 'Meow', roll: 'Roll' };
@@ -214,7 +255,7 @@
     const bl = 5.5 * (1 - (pose.len || 0));
     const chest = V(0, hC + breath * 0.35, bl), pelvis = V(0, hP, -bl);
     // body space -> world space
-    const tumblePivot = V(0, 8, 0), rollPivot = V(0, 6, 0);
+    const tumblePivot = V(0, 5, 0), rollPivot = V(0, 6, 0);
     const shiver = pose.shiver ? sin(pose.fx.t * 60) * 0.25 : 0;
     function W(p) {
       let q = p;
@@ -259,10 +300,10 @@
       const bend = sqrt(max(0, (LL / 2) ** 2 - (dist / 2) ** 2));
       const knee = add(vlerp(A, paw, 0.5), mul(front ? V(0, 0.2, -1) : V(0, 0.35, 1), bend));
       const wFar = Wv(V(attach[i].x, 0, 0)).z < 0;
-      const col = wFar ? S.far : S.body;
+      const col = wFar ? S.far : S.body, pc = S.paw ? (wFar ? S.pawFar || S.paw : S.paw) : col;
       cap(A, knee, front ? 3.0 : 3.5, 2.4, col, wFar ? -2 : 0);
-      cap(knee, paw, 2.3, 1.9, col, wFar ? -2 : 0.2);
-      ball(add(paw, V(0, 0.4, 0.6)), 2.3, col, 'paw', wFar ? -2 : 0.3);
+      cap(knee, paw, 2.3, 1.9, S.paw && front ? pc : col, wFar ? -2 : 0.2);
+      ball(add(paw, V(0, 0.4, 0.6)), 2.3, pc, 'paw', wFar ? -2 : 0.3);
       bones.push([W(A), W(knee)], [W(knee), W(paw)]);
     }
 
@@ -283,7 +324,7 @@
       }
       for (let i = 0; i < n; i++) {
         const r1 = lerp(2.1, 1.3, i / n), r2 = lerp(2.1, 1.3, (i + 1) / n);
-        const col = S.stripe && i % 3 === 1 ? S.stripe : S.body;
+        const col = S.tailTip && i >= n - 2 ? S.tailTip : S.stripe && i % 3 === 1 ? S.stripe : (S.tailCol || S.body);
         cap(pts[i], pts[i + 1], r1, r2, col, -0.4);
         bones.push([W(pts[i]), W(pts[i + 1])]);
       }
@@ -313,12 +354,30 @@
         const a = i / 16 * TAU, b = (i + 1) / 16 * TAU;
         cap(add(cN, V(cos(a) * 4.7, 0.4 * sin(a), sin(a) * 4.7)), add(cN, V(cos(b) * 4.7, 0.4 * sin(b), sin(b) * 4.7)), 0.9, 0.9, S.collar, 0.2);
       }
-      ball(add(cN, V(0, -1.4, 5)), 1.3, S.tag, 'tag', 0.6);
+      if (S.tag) ball(add(cN, V(0, -1.4, 5)), 1.3, S.tag, 'tag', 0.6);
+      if (S.studs) for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; if (Wv(V(cos(a), 0, sin(a))).z > 0.1) ball(add(cN, V(cos(a) * 5.1, 0.4 * sin(a), sin(a) * 5.1)), 0.55, S.studs, 'stud', 0.5); }
     }
     // muzzle
-    if (S.belly) {
+    const muz = S.muzzle || S.belly;
+    if (S.patch) {
+      const { lat, lon, r: pr, col } = S.patch;
+      if (vis(lat, lon) > -0.3) { const q = P(onHead(lat, lon, R * 0.62)); shapes.push({ k: 'ball', x: q.x, y: q.y, r: pr * K * clamp(vis(lat, lon) + 0.6, 0.4, 1), col, d: hq.d + 0.3 }); }
+    }
+    if (muz) {
       const lat = -0.48, lon = 0;
-      if (vis(lat, lon) > -0.1) { const q = P(onHead(lat, lon, R * 0.8)); shapes.push({ k: 'ball', x: q.x, y: q.y, r: 2.9 * K, col: S.belly, d: hq.d + 0.4 }); }
+      if (vis(lat, lon) > -0.1) { const q = P(onHead(lat, lon, R * 0.8)); shapes.push({ k: 'ball', x: q.x, y: q.y, r: 2.9 * K, col: muz, d: hq.d + 0.4 }); }
+    }
+    if (!S.hat && S.ear) {
+      for (const sd of [1, -1]) {
+        const lon = 0.62 * sd, front = dot(norm(0.75, lon), VIEW);
+        const b1 = P(onHead(0.42, lon - 0.38)), b2 = P(onHead(0.42, lon + 0.38)), tip = P(onHead(1.2, lon * 1.15, R * 1.75));
+        const ec = sd === -1 && S.earR ? S.earR : S.ear;
+        shapes.push({ k: 'hull', pts: [[b1.x, b1.y], [tip.x, tip.y], [b2.x, b2.y]], col: ec, d: hq.d + (front > 0.15 ? 0.25 : -0.5) });
+        if (front > 0.2 && S.earIn) {
+          const i1 = P(onHead(0.5, lon - 0.2, R * 1.05)), i2 = P(onHead(0.5, lon + 0.2, R * 1.05)), it = P(onHead(1.08, lon * 1.1, R * 1.45));
+          shapes.push({ k: 'hull', pts: [[i1.x, i1.y], [it.x, it.y], [i2.x, i2.y]], col: S.earIn, d: hq.d + 0.27 });
+        }
+      }
     }
     // eyes
     const E = pose.eyes;
@@ -333,8 +392,8 @@
       if (v > 0.15) { const q = P(onHead(lat, 0)); face.push({ k: 'mouth', x: q.x, y: q.y, sq: clamp(v * 1.2, 0.35, 1) * K, d: hq.d + 0.6 }); }
     }
     // beanie: spherical cap, tilted a bit back
-    {
-      const tilt = -0.12, latRim = 0.3, RH = R * 1.05;
+    if (S.hat) {
+      const tilt = -0.25, latRim = 0.5, RH = R * 0.98;
       const hu = add(mul(u, cos(tilt)), mul(f, sin(tilt))), hf = add(mul(f, cos(tilt)), mul(u, -sin(tilt)));
       const on = (lat, lon, rad) => add(hw, add(add(mul(hf, cos(lat) * cos(lon) * rad), mul(r, cos(lat) * sin(lon) * rad)), mul(hu, sin(lat) * rad)));
       const nr = (lat, lon) => add(add(mul(hf, cos(lat) * cos(lon)), mul(r, cos(lat) * sin(lon))), mul(hu, sin(lat)));
@@ -435,7 +494,7 @@
     return { draw, canvas: out, W: PW, H: PH, GX, GY };
   }
   function palette(S) {
-    const list = [S.body, S.far, S.belly, S.stripe, S.hat, S.hatDark, S.hatLight, S.collar, S.tag, S.eyes[0], S.eyes[1], S.pupil, S.mouth, S.outline, S.inner, '#ffffff', '#ff8fc0'].filter(Boolean);
+    const list = [S.body, S.far, S.belly, S.muzzle, S.stripe, S.hat, S.hatDark, S.hatLight, S.collar, S.tag, S.studs, S.ear, S.earIn, S.earR, S.paw, S.pawFar, S.tailCol, S.tailTip, S.patch && S.patch.col, S.drool, ...(S.glasses || []), S.eyes[0], S.eyes[1], S.pupil, S.mouth, S.outline, S.inner, '#ffffff', '#ff8fc0'].filter(Boolean);
     return [...new Set(list)].map(hex);
   }
 
@@ -468,6 +527,20 @@
       g.beginPath(); g.ellipse(x, y, w, h * 0.8, 0, 0, TAU); g.stroke(); g.fillStyle = S.pupil; px(g, x - 0.5, y - 0.5, 2, 2);
       return;
     }
+    if (style === 'glasses') {
+      const G = S.glasses;
+      g.fillStyle = G[0]; g.fillRect(Math.round(x - w - 1), Math.round(y - 2.5), Math.round(w * 2 + 2), 5);
+      g.fillStyle = i === 0 ? G[1] : G[2]; g.fillRect(Math.round(x - w + 0.5), Math.round(y - 1.5), Math.max(1, Math.round(w * 2 - 1)), 3);
+      return;
+    }
+    if (style === 'closed') { g.fillStyle = S.pupil; px(g, x - w, y, Math.round(w * 2), 1); px(g, x - w, y - 1, 1, 1); return; }
+    if (style === 'star') { g.fillStyle = col; px(g, x - 0.5, y - 3, 1, 2); px(g, x - 2.5, y - 1, 5, 1); px(g, x - 1.5, y, 3, 1); px(g, x - 2, y + 1, 1, 2); px(g, x + 1, y + 1, 1, 2); px(g, x - 0.5, y - 1, 1, 2); return; }
+    if (style === 'round') {
+      g.fillStyle = col; g.beginPath(); g.ellipse(x, y, w, h, 0, 0, TAU); g.fill();
+      g.fillStyle = S.pupil; px(g, x - 1 + E.look * 1.2 * s.sq / 1.4, y - 1 + (E.lookY || 0) * 0.8, 2, 3);
+      g.fillStyle = '#ffffff'; px(g, x - w * 0.5, y - h * 0.55);
+      return;
+    }
     if (style === 'x') {
       g.fillStyle = col;
       for (let k = -2; k <= 2; k++) { px(g, x + k * s.sq * 0.8 - 0.5, y + k - 0.5, 2, 1); px(g, x + k * s.sq * 0.8 - 0.5, y - k - 0.5, 2, 1); }
@@ -483,7 +556,7 @@
     // sleepy lid (Beanie)
     g.fillStyle = S.pupil;
     px(g, x - 1 + E.look * 1.2 * s.sq / 1.4, y - 0.5 + (E.lookY || 0) * 0.8, 2, 3);
-    g.fillStyle = S.body;
+    g.fillStyle = S.lid || S.body;
     const lid = h * 0.8 * E.open;
     g.fillRect(x - w - 1, y - h - 1, w * 2 + 2, (h + 1) + (h * 0.15) - lid + 0.6);
   }
@@ -495,6 +568,7 @@
       return;
     }
     g.fillStyle = S.mouth;
+    if (S.mouthStyle === 'cat') { px(g, x - w, y - 1); px(g, x - w / 2, y); px(g, x, y - 1); px(g, x + w / 2, y); px(g, x + w, y - 1); if (S.tongue) { g.fillStyle = '#ff6f9f'; px(g, x - 0.5, y + 1, 2, 2); } if (S.drool) { g.fillStyle = S.drool; px(g, x + w * 0.6, y + 1, 1, 3); } return; }
     if (S.mouthStyle === 'zig') { px(g, x - w, y - 1); px(g, x - w / 2, y); px(g, x, y - 1); px(g, x + w / 2, y); px(g, x + w, y - 1); }
     else { g.fillRect(Math.round(x - w), Math.round(y), Math.round(w * 2), 1); for (let k = -1; k <= 1; k++) px(g, x + k * w * 0.7, y - 1, 1, 3); }
   }
@@ -506,6 +580,13 @@
   function stamp(g, map, x, y, col, k = 1) {
     g.fillStyle = col;
     for (let r = 0; r < map.length; r++) for (let c = 0; c < map[r].length; c++) if (map[r][c] === '#') g.fillRect(Math.round(x) + c * k, Math.round(y) + r * k, k, k);
+  }
+
+  const FONT = { M: ['10001', '11011', '10101', '10001', '10001'], E: ['111', '100', '110', '100', '111'], O: ['111', '101', '101', '101', '111'], W: ['10001', '10001', '10101', '11011', '10001'], '!': ['1', '1', '1', '0', '1'], m: ['00000', '00000', '11110', '10101', '10101'], e: ['000', '010', '101', '110', '011'], w: ['00000', '00000', '10001', '10101', '01010'] };
+  const textW = s => [...s].reduce((a, c) => a + (FONT[c] ? FONT[c][0].length + 1 : 3), -1);
+  function pixText(g, s, x, y, k, col) {
+    g.fillStyle = col;
+    for (const c of s) { const f = FONT[c]; if (!f) { x += 3 * k; continue; } f.forEach((row, r) => [...row].forEach((v, i) => { if (v === '1') g.fillRect(x + i * k, y + r * k, k, k); })); x += (f[0].length + 1) * k; }
   }
   function fx(g, pose, m, S) {
     const F = pose.fx, t = F.t || 0, h = m.head;
@@ -525,11 +606,36 @@
       g.globalAlpha = 0.6 + 0.4 * sin(a * 2);
       stamp(g, STAR, hx + cos(a) * 11 - 2, hy - 8 + sin(a) * 3.5 - 2, i % 2 ? '#ffe14a' : '#3ee6ff');
     }
-    if (F.spinner) for (let i = 0; i < 8; i++) {
-      const a = (F.t || 0) * 1 + i / 8 * TAU;
-      g.globalAlpha = 0.25 + 0.75 * ((i / 8));
-      g.fillStyle = '#ffe14a';
-      g.fillRect(Math.round(GX + cos(a) * 22) - 1, Math.round(GY - 14 + sin(a) * 9) - 1, 3, 3);
+    if (F.spinner) {
+      const sx = hx, sy = hy - m.R * 0.55;
+      for (let i = 0; i < 8; i++) {
+        const a = i / 8 * TAU, on = ((Math.floor(t * 10) - i) % 8 + 8) % 8;
+        g.globalAlpha = 1 - on / 9;
+        g.fillStyle = '#ffffff';
+        g.fillRect(Math.round(sx + cos(a) * 4), Math.round(sy + sin(a) * 4), 1, 1);
+        g.fillRect(Math.round(sx + cos(a) * 5.5), Math.round(sy + sin(a) * 5.5), 1, 1);
+      }
+      g.globalAlpha = 1;
+    }
+    if (F.purr) {
+      g.fillStyle = '#5a5c61';
+      const k = Math.floor(t * 8) % 2;
+      for (const side of [-1, 1]) for (let j = 0; j < 2; j++) {
+        const x = GX + side * (16 + j * 3 + k), y0 = GY - 18;
+        for (let y = 0; y < 8 - j * 2; y++) g.fillRect(x + (y === 0 || y === 7 - j * 2 ? -side : 0), y0 + y + j, 1, 1);
+      }
+    }
+    if (F.meow) {
+      const loud = F.loud == null ? 1 : F.loud, txt = loud > 0.75 ? 'MEOW!' : loud < 0.3 ? 'mew' : 'MEOW';
+      const k = loud > 0.75 ? 2 : 1;
+      const w = textW(txt) * k + 6, h = 5 * k + 6;
+      const bx = Math.round(hx - w / 2 - 4), by = Math.round(hy - m.R - h - 8);
+      g.globalAlpha = Math.min(1, F.meow * 1.5);
+      g.fillStyle = '#0c0d0f'; g.fillRect(bx - 1, by - 1, w + 2, h + 2);
+      g.fillStyle = '#ffffff'; g.fillRect(bx, by, w, h);
+      g.fillStyle = '#0c0d0f'; g.fillRect(bx + w / 2 + 2, by + h + 2, 2, 2); g.fillRect(bx + w / 2 + 4, by + h + 5, 1, 1);
+      pixText(g, txt, bx + 3, by + 3, k, '#0c0d0f');
+      g.globalAlpha = 1;
     }
     if (F.hitL || F.hitR) {
       g.globalAlpha = 1; g.fillStyle = '#ffe14a';

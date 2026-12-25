@@ -72,7 +72,23 @@ section.on{display:block}
 .chip{height:40px;padding:0 12px;background:var(--panel);border:2px solid var(--line);font-size:14px;color:var(--dim)}
 .chip[aria-pressed=true]{background:var(--yellow);color:#0c0d0f;border-color:#0c0d0f;font-weight:700}
 #sheetwrap .row{display:flex;align-items:center;gap:0;margin-bottom:2px}
-#sheetwrap h3{margin:14px 0 4px;font:400 13px Silkscreen,monospace;color:var(--dim)}
+#sheetwrap h3{margin:4px 0 8px;font:400 13px Silkscreen,monospace;color:var(--ink);display:flex;justify-content:space-between;gap:12px}
+#sheetwrap h3 small{font:400 12px 'Space Grotesk',sans-serif;color:var(--dim)}
+#sheetwrap.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#sheetwrap .card{all:unset;cursor:pointer;background:var(--panel);border:2px solid var(--line);padding:12px;display:block}
+#sheetwrap .card:hover{border-color:var(--ink)}
+#sheetwrap .strip{position:relative}
+#sheetwrap .strip canvas{width:100%;height:auto;background:none}
+#sheetwrap .mark{position:absolute;bottom:4px;left:0;width:25%;height:8px;display:block;transition:none}
+#sheetwrap .mark::after{content:'';position:absolute;left:25%;right:25%;top:0;bottom:0;border-radius:50%;background:var(--yellow)}
+#sheetwrap .dhead{display:flex;gap:16px;align-items:center;margin-bottom:12px}
+#sheetwrap .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:18px}
+#sheetwrap .grid4>div{background:var(--panel);border:2px solid var(--line);position:relative;padding:6px}
+#sheetwrap .grid4>div.on{border-color:var(--ink);box-shadow:inset 0 -10px 0 -4px var(--yellow)}
+#sheetwrap .grid4 canvas{width:100%;height:auto;margin:0;background:none}
+#sheetwrap .grid4 span{position:absolute;top:4px;left:6px;font:400 11px Silkscreen,monospace;color:var(--dim)}
+.menu .tags{display:flex;gap:6px;padding:6px 10px}.menu .tags i{width:12px;height:12px;border-radius:50%;display:block}
+@media (max-width:760px){#sheetwrap.grid2{grid-template-columns:1fr}#sheetwrap .grid4{grid-template-columns:repeat(2,1fr)}}
 #sheetwrap canvas{image-rendering:pixelated;display:block;background:#0000000a;margin-bottom:2px}
 .mech{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;align-items:start;max-width:1200px;margin:0 auto}
 #stage{width:100%;aspect-ratio:112/104;image-rendering:pixelated;background:radial-gradient(ellipse at 50% 80%,#fff,transparent 60%)}

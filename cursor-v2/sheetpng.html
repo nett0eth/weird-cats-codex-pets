@@ -1,0 +1,13 @@
+<!DOCTYPE html><html><body><canvas id=c></canvas><script src="rig.js"></script><script>
+const R=WCRig, rr=R.renderer(), skin=new URLSearchParams(location.search).get('skin')||'beanie';
+const CX=12,CY=6,CW=88,CH=92, FPS=10, LW=120;
+const fr=c=>R.C[c].frames;
+const maxN=Math.max(...R.CLIPS.map(fr));
+const c=document.getElementById('c'); c.width=LW+maxN*CW; c.height=R.CLIPS.length*8*CH;
+const g=c.getContext('2d'); g.imageSmoothingEnabled=false; g.font='12px sans-serif'; g.fillStyle='#000';
+let row=0;
+for(const cl of R.CLIPS){ for(const [dn,yaw] of R.DIRS){ const n=fr(cl);
+  g.fillStyle='#000'; g.fillText(R.LABEL[cl]+' '+dn,4,row*CH+CH/2);
+  for(let i=0;i<n;i++){const C=R.C[cl],tt=C.loop?C.dur*i/n:C.dur*(i+1)/n; const {canvas}=rr.draw(R.sample(cl,tt),skin,yaw); g.drawImage(canvas,CX,CY,CW,CH,LW+i*CW,row*CH,CW,CH);} row++; } }
+window.png=c.toDataURL('image/png');
+</script></body></html>
