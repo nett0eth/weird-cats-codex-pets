@@ -26,7 +26,7 @@
     const p = R.sample(clip, t);
     const { canvas: c } = small.draw(p, skin || st.skin, dir);
     const g = canvas.getContext('2d'); g.imageSmoothingEnabled = false;
-    g.clearRect(0, 0, canvas.width, canvas.height); g.drawImage(c, 20, 26, 72, 67, 0, 0, canvas.width, canvas.height);
+    g.clearRect(0, 0, canvas.width, canvas.height); const kk = c._k || 1; g.imageSmoothingEnabled = kk > 1; g.drawImage(c, 20 * kk, 26 * kk, 72 * kk, 67 * kk, 0, 0, canvas.width, canvas.height);
   }
 
   // cat picker
@@ -120,6 +120,7 @@
     $('moves').querySelectorAll('button').forEach((b, i) => { const m = MOVES[i]; thumb(b.querySelector('canvas'), m[2] === 'SIG' ? R.SIG[st.skin] : m[2], m[3], 0.6, m[0] === 'switch' ? nextSkin() : st.skin); });
   }
   drawMoves();
+  addEventListener('wcsheets', () => { $('cats').querySelectorAll('button').forEach(b => thumb(b.querySelector('canvas'), 'sit', 0.7, 0.5, b.dataset.s)); drawMoves(); try { drawSheet(); } catch (e) {} });
   function flash(k) { const b = $('moves').querySelector(`[data-k="${k}"]`); if (!b) return; b.classList.add('on'); clearTimeout(b._t); b._t = setTimeout(() => b.classList.remove('on'), 800); }
 
   const P = { x: 0, y: 0, seen: false, touch: false, last: now() };
@@ -390,7 +391,9 @@
     if (P.seen) {
       const { canvas } = rr.draw(c.pose, st.skin, c.yaw);
       const x = Math.round(c.x - R.GX * SC), y = Math.round(c.y - R.GY * SC);
+      g.imageSmoothingEnabled = !!canvas._k; g.imageSmoothingQuality = 'high';
       g.drawImage(canvas, x, y, R.PW * SC, R.PH * SC);
+      g.imageSmoothingEnabled = false;
       SPR.x = x; SPR.y = y;
     }
     // particles
@@ -435,16 +438,16 @@
   sheetDir = R.yawFor(-1, 1);
   $('alldirs').addEventListener('click', () => { allDirs = !allDirs; $('alldirs').setAttribute('aria-pressed', allDirs); drawSheet(); });
   const FPS = 10;
-  function framesOf(clip) { return R.C[clip].frames; }
+  function framesOf(clip) { return R.hasSheet && R.hasSheet(st.skin) ? 8 : R.C[clip].frames; }
   let sheetClip = null, sheetTimer = null;
   function cellCanvas(clip, frames, yaw, S) {
     const CX = 12, CY = 6, CW2 = 88, CH2 = 92, C = R.C[clip];
     const cvs = document.createElement('canvas'); cvs.width = frames.length * CW2 * S; cvs.height = CH2 * S;
     const gg = cvs.getContext('2d'); gg.imageSmoothingEnabled = false;
     frames.forEach((i, k) => {
-      const tt = C.loop ? C.dur * i / C.frames : C.dur * (i + 1) / C.frames;
+      const nf = framesOf(clip), tt = C.loop ? C.dur * i / nf : C.dur * (i + 0.5) / nf;
       const { canvas } = small.draw(R.sample(clip, tt), st.skin, yaw);
-      gg.drawImage(canvas, CX, CY, CW2, CH2, k * CW2 * S, 0, CW2 * S, CH2 * S);
+      const kk = canvas._k || 1; gg.imageSmoothingEnabled = kk > 1; gg.drawImage(canvas, CX * kk, CY * kk, CW2 * kk, CH2 * kk, k * CW2 * S, 0, CW2 * S, CH2 * S);
     });
     cvs.dataset.n = frames.length; return cvs;
   }
@@ -455,7 +458,7 @@
       // overview: 2 columns, 4 sample frames per clip, the playing frame gets the yellow marker
       wrap.className = 'grid2';
       for (const clip of [...R.CLIPS, R.SIG[st.skin]]) {
-        const n = R.C[clip].frames, pick = [0, 1, 2, 3].map(k => Math.floor(k * n / 4));
+        const n = framesOf(clip), pick = [0, 1, 2, 3].map(k => Math.floor(k * n / 4));
         const card = document.createElement('button'); card.className = 'card'; card.dataset.c = clip;
         card.innerHTML = `<h3>${R.LABEL[clip]}<small>${n} frames</small></h3>`;
         const row = document.createElement('div'); row.className = 'strip';
@@ -467,7 +470,7 @@
       sheetTimer = setInterval(() => { k = (k + 1) % 4; wrap.querySelectorAll('.mark').forEach(m => m.style.left = (k * 25) + '%'); }, 350);
     } else {
       wrap.className = 'detail';
-      const clip = sheetClip, n = R.C[clip].frames;
+      const clip = sheetClip, n = framesOf(clip);
       const top = document.createElement('div'); top.className = 'dhead';
       top.innerHTML = `<button class="chip" id="backall">&larr; All animations</button><h3>${R.LABEL[clip]}<small>${n} frames &middot; ${R.C[clip].loop ? 'loop' : 'one-shot'}</small></h3>`;
       wrap.append(top);
@@ -492,7 +495,7 @@
   $('clips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; M.clip = b.dataset.c; M.t = 0; $('clips').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
   pad($('mpad'), 6, yaw => { M.dir = yaw; });
   $('pp').addEventListener('click', () => { M.play = !M.play; $('pp').textContent = M.play ? 'Pause' : 'Play'; });
-  const stepF = k => { M.play = false; $('pp').textContent = 'Play'; const C = R.C[M.clip], fd = C.dur / C.frames; M.t = clamp(Math.round(M.t / fd) * fd + k * fd, 0, C.dur - 1e-6); if (C.loop) M.t = (M.t + C.dur) % C.dur; };
+  const stepF = k => { M.play = false; $('pp').textContent = 'Play'; const C = R.C[M.clip], fd = C.dur / framesOf(M.clip); M.t = clamp(Math.round(M.t / fd) * fd + k * fd, 0, C.dur - 1e-6); if (C.loop) M.t = (M.t + C.dur) % C.dur; };
   $('prev').addEventListener('click', () => stepF(-1)); $('next').addEventListener('click', () => stepF(1));
   $('speeds').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
@@ -506,7 +509,7 @@
     const tt = Math.min(M.t, C.dur);
     const { canvas, model } = big.draw(R.sample(M.clip, tt), st.skin, M.dir);
     const k = stage.width / R.PW;
-    sg.imageSmoothingEnabled = false; sg.clearRect(0, 0, stage.width, stage.height);
+    sg.imageSmoothingEnabled = !!canvas._k; sg.clearRect(0, 0, stage.width, stage.height);
     sg.drawImage(canvas, 0, 0, stage.width, stage.height);
     if (M.bones) {
       sg.lineWidth = 3;

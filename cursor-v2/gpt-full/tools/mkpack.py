@@ -38,9 +38,14 @@ def clean(cell):
     bg=bg|(light&nb)
   rgba=np.dstack([a.astype(np.uint8),np.where(bg,0,255).astype(np.uint8)])
   return rgba
+SCALE=1.0
+TARGET=120
 def frames(path,flip=False):
   im=Image.open(path).convert('RGB').resize((1024,512),Image.NEAREST)
   fr=[clean(im.crop(((i%4)*CELL,(i//4)*CELL,(i%4+1)*CELL,(i//4+1)*CELL))) for i in range(8)]
+  if abs(SCALE-1)>0.04:
+    fr=[np.array(Image.fromarray(f).resize((round(CELL*SCALE),)*2,Image.LANCZOS)) for f in fr]
+    for f in fr: f[:,:,3]=np.where(f[:,:,3]>=128,255,0)
   if flip: fr=[f[:,::-1] for f in fr]
   bots=[];cxs=[]
   for f in fr:
@@ -71,5 +76,10 @@ def build(cat):
 cats=sys.argv[1:]
 clips=None
 for c in cats:
-  POCKET=(c!='glitch'); clips=build(c); print(c,'ok')
+  POCKET=(c!='glitch'); SCALE=1.0
+  hs=[]
+  for f in frames(f'{SRC}{c}-idle-s.png'):
+    ys=np.nonzero(np.array(f)[:,:,3])[0]; hs.append(ys.max()-ys.min())
+  SCALE=TARGET/float(np.median(hs)); print(c,'scale',round(SCALE,3))
+  clips=build(c); print(c,'ok')
 json.dump({'engine':'sheet','frameW':FW,'frameH':FH,'anchor':[AX,AY],'cats':[{'id':c,'name':c.capitalize(),'sheet':c+'.png','signature':SIG[c]} for c in cats],'clips':clips},open(OUT+'pack.json','w'),indent=1)
