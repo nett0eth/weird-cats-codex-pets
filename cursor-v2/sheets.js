@@ -6,7 +6,8 @@
   const K = 2.5;                                   // sheet px per rig px
   const CW = Math.round(R.PW * K), CH = Math.round(R.PH * K);
   const AXR = R.GX * K, AYR = R.GY * K;
-  const BASE = (document.currentScript && document.currentScript.dataset.art) || 'art/';
+  const CS = document.currentScript;
+  const BASE = (CS && CS.dataset.art) || (CS && CS.src ? new URL('art/', CS.src).href : 'art/');
   const S = { pack: null, img: {} };
   const MAP = { loading: 'sit', stretch: 'wakeUp', rightPaw: 'leftPaw' };
   fetch(BASE + 'pack.json').then(r => r.json()).then(p => {

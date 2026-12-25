@@ -68,7 +68,7 @@
     const t = now(), dt = Math.min(40, t - last); last = t;
     update(dt);
     g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H); g.imageSmoothingEnabled = false;
-    if (c.seen) { const { canvas } = rr.draw(c.pose, skin, c.yaw); g.drawImage(canvas, Math.round(c.x - R.GX * SC), Math.round(c.y - R.GY * SC), R.PW * SC, R.PH * SC); }
+    if (c.seen) { const { canvas } = rr.draw(c.pose, skin, c.yaw); g.imageSmoothingEnabled = !!canvas._k; g.imageSmoothingQuality = "high"; g.drawImage(canvas, Math.round(c.x - R.GX * SC), Math.round(c.y - R.GY * SC), R.PW * SC, R.PH * SC); }
     requestAnimationFrame(frame);
   }
   function start() { if (reduce) return; fit(); addEventListener('resize', fit); document.body.append(cv); requestAnimationFrame(frame); }

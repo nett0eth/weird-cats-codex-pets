@@ -760,6 +760,67 @@
 
   window.WCRig = { SIG, rest, make, mix, set, sample, CLIPS, LABEL, C, SKINS, renderer, build, yawFor, DIRS, PW, PH, GX, GY, TAU };
 })();
+// GPT sprite sheets for the launch cats (Beanie, Rusty, Glitch).
+// Wraps WCRig so the rest of the page keeps working: sample()/mix() tag the pose with its clip and time,
+// and renderer().draw() paints the matching sheet frame instead of the rig when the cat has a sheet.
+(function () {
+  const R = window.WCRig;
+  const K = 2.5;                                   // sheet px per rig px
+  const CW = Math.round(R.PW * K), CH = Math.round(R.PH * K);
+  const AXR = R.GX * K, AYR = R.GY * K;
+  const CS = document.currentScript;
+  const BASE = (CS && CS.dataset.art) || (CS && CS.src ? new URL('art/', CS.src).href : 'art/');
+  const S = { pack: null, img: {} };
+  const MAP = { loading: 'sit', stretch: 'wakeUp', rightPaw: 'leftPaw' };
+  fetch(BASE + 'pack.json').then(r => r.json()).then(p => {
+    S.pack = p;
+    for (const c of p.cats) { const im = new Image(); im.onload = () => { S.img[c.id] = im; dispatchEvent(new Event('wcsheets')); }; im.src = BASE + c.sheet; }
+  }).catch(() => {});
+
+  const sample0 = R.sample, mix0 = R.mix;
+  const tag = (p, clip, t) => { Object.defineProperty(p, '_clip', { value: clip, enumerable: false, writable: true, configurable: true }); Object.defineProperty(p, '_t', { value: t, enumerable: false, writable: true, configurable: true }); return p; };
+  R.sample = function (clip, t) { return tag(sample0(clip, t), clip, t); };
+  R.mix = function (a, b, k) { const s = k < 0.5 ? a : b; return tag(mix0(a, b, k), s._clip, s._t); };
+  R.hasSheet = skin => !!S.img[skin];
+
+  function dirIndex(yaw) {
+    let best = 0, bd = 9;
+    R.DIRS.forEach(([, y], i) => { const d = Math.abs(Math.atan2(Math.sin(yaw - y), Math.cos(yaw - y))); if (d < bd) { bd = d; best = i; } });
+    return best;
+  }
+  const renderer0 = R.renderer;
+  R.renderer = function () {
+    const rig = renderer0();
+    const out = document.createElement('canvas'); out.width = CW; out.height = CH; out._k = K;
+    const g = out.getContext('2d');
+    function draw(pose, skin, dir, opt) {
+      const im = S.img[skin], P = S.pack;
+      if (!im || !P || !pose || !pose._clip) return rig.draw(pose, skin, dir, opt);
+      let name = MAP[pose._clip] || pose._clip;
+      if (name === R.SIG[skin]) name = 'signature';
+      const cl = P.clips[name] || P.clips.idle;
+      const C = R.C[pose._clip] || R.C.idle, dur = C.dur || 1, n = cl.frames;
+      let f = Math.floor((pose._t / dur) * n + 1e-6);
+      f = C.loop || cl.loop ? ((f % n) + n) % n : Math.max(0, Math.min(n - 1, f));
+      const di = dirIndex(dir);
+      let row = cl.row, flip = false;
+      if (cl.dirs === 8) row += di; else flip = di >= 5;           // NW, W, SW face left
+      if (pose._clip === 'rightPaw') flip = !flip;
+      const fw = P.frameW, fh = P.frameH, [ax, ay] = P.anchor;
+      g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, CW, CH);
+      g.imageSmoothingEnabled = false;
+      if (flip) { g.translate(CW, 0); g.scale(-1, 1); }
+      g.drawImage(im, f * fw, row * fh, fw, fh, Math.round(AXR - ax), Math.round(AYR - ay), fw, fh);
+      g.setTransform(1, 0, 0, 1, 0, 0);
+      if (pose.fx && pose.fx.spinner) {          // non-blocking "loading" spinner above the head
+        const t = pose.fx.t || 0, cx = CW / 2, cy = AYR - 150;
+        for (let i = 0; i < 8; i++) { const a = t * 6 + i * Math.PI / 4; g.fillStyle = `rgba(30,30,30,${0.25 + 0.75 * i / 8})`; g.fillRect(Math.round(cx + Math.cos(a) * 12) - 3, Math.round(cy + Math.sin(a) * 12) - 3, 6, 6); }
+      }
+      return { canvas: out, model: { bones: [] } };
+    }
+    return { draw };
+  };
+})();
 /* Weird Cursor embed: a pixel Weird Cat follows the pointer on any page.
    Usage: <script src="weird-cursor.js" data-cat="beanie" data-scale="2" defer></script>
    Needs rig.js loaded first (the build script joins both into weird-cursor.js).
@@ -830,7 +891,7 @@
     const t = now(), dt = Math.min(40, t - last); last = t;
     update(dt);
     g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H); g.imageSmoothingEnabled = false;
-    if (c.seen) { const { canvas } = rr.draw(c.pose, skin, c.yaw); g.drawImage(canvas, Math.round(c.x - R.GX * SC), Math.round(c.y - R.GY * SC), R.PW * SC, R.PH * SC); }
+    if (c.seen) { const { canvas } = rr.draw(c.pose, skin, c.yaw); g.imageSmoothingEnabled = !!canvas._k; g.imageSmoothingQuality = "high"; g.drawImage(canvas, Math.round(c.x - R.GX * SC), Math.round(c.y - R.GY * SC), R.PW * SC, R.PH * SC); }
     requestAnimationFrame(frame);
   }
   function start() { if (reduce) return; fit(); addEventListener('resize', fit); document.body.append(cv); requestAnimationFrame(frame); }
