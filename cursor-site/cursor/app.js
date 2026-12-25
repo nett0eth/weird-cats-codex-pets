@@ -179,7 +179,7 @@
     const t = now(), dt = Math.max(1, t - lastMoveT), vx = (e.clientX - P.x) / dt;
     P.touch = e.pointerType === 'touch';
     P.x = e.clientX; P.y = e.clientY; lastMoveT = t;
-    if (!P.seen) { P.seen = true; c.x = P.x; c.y = P.y + 8; $('hint').style.opacity = 0; }
+    if (!P.seen) { P.seen = true; c.x = P.x - 36; c.y = P.y + 52; $('hint').style.opacity = 0; }
     if (c.napAt && Math.hypot(P.x - c.napAt.x, P.y - c.napAt.y) > 90) c.napAt = null;
     if (!c.napAt) P.last = t;
     if (yarn.held) { yarn.vx = (P.x - yarn.x) / dt; yarn.vy = (P.y - yarn.y) / dt; yarn.x = P.x; yarn.y = P.y; yarn.ang += yarn.vx * dt * 0.05; yarn.touched = t; }
@@ -332,7 +332,11 @@
     let T = null;
     if (demoTarget && t < demoTarget.until) T = demoTarget;
     else if (yarnLive) T = { x: yarn.x + (yarn.x < c.x ? 26 : -26), y: yarn.y + 12 };
-    else if (P.seen) T = { x: P.x, y: P.y + (P.touch ? -10 : 8) };
+    else if (P.seen) {
+      // the mouse pointer leads, the cat follows and stops beside it (on the side it came from)
+      if (P.touch) T = { x: P.x, y: P.y - 10 };
+      else { const sd = c.x < P.x - 4 ? -1 : c.x > P.x + 4 ? 1 : (c.side || -1); c.side = sd; T = { x: P.x + sd * 36, y: P.y + 52 }; }
+    }
 
     c.t += dt / 1000;
     if (c.act && !game.busy()) {

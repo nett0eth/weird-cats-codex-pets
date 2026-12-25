@@ -35,8 +35,7 @@ section{position:fixed;inset:0;display:none}
 section.on{display:block}
 /* playground */
 #cv{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:15}
-#play{cursor:none}
-#play *{cursor:none}
+#play{cursor:default}
 #moves{position:fixed;left:0;right:0;bottom:0;z-index:12;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:10px 22px 16px;max-width:1100px;margin:0 auto}
 #moves button{height:96px;background:#141a24;border:2px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:7px;position:relative;font-size:13px;color:var(--ink);font-weight:600}
 #moves canvas{position:absolute;top:4px;left:50%;width:72px;height:67px;margin-left:-36px;image-rendering:pixelated;pointer-events:none}
@@ -175,6 +174,6 @@ section.on{display:block}
 
 <script src="rig.js"></script>
 <script src="sheets.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
