@@ -146,7 +146,7 @@
       stretch() { play('stretch'); },
     };
   })();
-  const c = game.c;
+  const c = game.c; window.__cat = c; window.__game = game;
 
   function burst(x, y, n, kind) {
     for (let i = 0; i < n; i++) {
@@ -174,7 +174,7 @@
     }
     flips = flips.filter(f => t - f < 900);
     if (flips.length >= 5 && peak > 3) { flips = []; peak = 0; if (c.act !== 'spinFall') game.hard(); }
-    else if (flips.length >= 3 && !game.busy()) { flips = []; game.gentle(); }
+    else if (flips.length >= 3 && peak <= 3 && !game.busy()) { flips = []; game.gentle(); }
     if (t - (flips[flips.length - 1] || 0) > 900) peak = 0;
   }, { passive: true });
   addEventListener('pointerdown', e => {
