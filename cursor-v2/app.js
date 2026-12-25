@@ -39,7 +39,7 @@
     if (s === st.skin) return;
     st.skin = s; save();
     $('cats').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === s));
-    drawMoves(); sheetDirty = true; if (view === 'sheet') drawSheet();
+    drawMoves(); sheetDirty = true; if (view === 'sheet') drawSheet(); drawGet();
     if (game) game.poof();
   }
 
@@ -77,11 +77,24 @@
   $('sound').setAttribute('aria-pressed', st.sound); $('sound').textContent = st.sound ? 'Sound on' : 'Sound off';
   $('sound').addEventListener('click', () => { st.sound = !st.sound; save(); $('sound').setAttribute('aria-pressed', st.sound); $('sound').textContent = st.sound ? 'Sound on' : 'Sound off'; if (st.sound) audio(); });
 
+  // ---------- get it ----------
+  const BASE = 'https://weirdcats.xyz/cursor/';
+  function drawGet() {
+    const s = st.skin, N = R.SKINS[s].name;
+    $('dlwin').href = 'cursors/weird-cursor-' + s + '-windows.zip';
+    $('dlmac').href = 'cursors/weird-cursor-' + s + '.cape';
+    $('get').querySelectorAll('.cn').forEach(e => e.textContent = 'Weird Cursor ' + N);
+    $('snip').textContent = `<script src="${BASE}weird-cursor.js" data-cat="${s}" defer></` + 'script>';
+    $('prevs').innerHTML = SK.map(k => `<img src="cursors/preview-${k}.png" alt="${R.SKINS[k].name} cursor" title="${R.SKINS[k].name}">`).join('');
+  }
+  $('copy').addEventListener('click', () => { navigator.clipboard?.writeText($('snip').textContent); $('copy').textContent = 'Copied'; setTimeout(() => $('copy').textContent = 'Copy', 1200); });
+
   // ---------- views ----------
   let view = 'play';
   function route() {
     const h = location.hash.slice(1);
-    view = h === 'sheet' || h === 'mechanism' ? h : 'play';
+    view = h === 'sheet' || h === 'mechanism' || h === 'get' ? h : 'play';
+    if (view === 'get') drawGet();
     document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === view));
     document.querySelectorAll('.tabs a').forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + view));
     $('cv').style.display = view === 'play' ? '' : 'none';

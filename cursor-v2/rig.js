@@ -29,7 +29,7 @@
     },
     lucky: {
       name: 'Lucky', body: '#f7f1e8', far: '#d9d0c4', belly: null, ear: '#f7f1e8', earIn: '#ffb3c7', earR: '#f08a24',
-      patch: { col: '#f08a24', lat: 0.55, lon: -0.7, r: 4.6 }, tailCol: '#f7f1e8', tailTip: '#f08a24',
+      patch: { col: '#f08a24', lat: 0.62, lon: -0.9, r: 5.2 }, tailCol: '#f7f1e8', tailTip: '#f08a24',
       collar: '#15151a', studs: '#ffffff', tongue: true,
       eyes: ['#ffd422', '#15151a'], pupil: '#15151a', mouth: '#15151a', mouthStyle: 'cat', eyeStyle: ['round', 'star'],
       outline: '#141414', inner: '#7a2e3a',
@@ -94,7 +94,7 @@
   const make = o => set(rest(), o || {});
 
   // stock poses
-  const SIT = { back: 0.75, front: -0.2, legs: [{ s: 0.1 }, { s: 0.1 }, { s: 0.3 }, { s: 0.3 }], tail: { up: -0.15, curl: 0.05, side: 0.9, sideCurl: 0.45, wave: 0.05 } };
+  const SIT = { back: 0.75, front: -0.2, legs: [{ s: 0.1 }, { s: 0.1 }, { s: 0.3 }, { s: 0.3 }], tail: { up: -0.08, curl: 0, side: 1.35, sideCurl: 0.06, wave: 0.05 } };
   const LIE = { back: 0.66, front: 0.62, head: { pitch: -0.12 }, legs: [{ s: 0.2 }, { s: 0.2 }, { s: 0.2 }, { s: 0.2 }], tail: { up: -0.25, curl: 0, side: 1.0, sideCurl: 0.3, wave: 0.04 } };
   const SLEEP = { back: 0.7, front: 0.68, head: { pitch: -0.08, yaw: 0.25, roll: 0.1 }, eyes: { open: 0 }, legs: [{ s: 0.25 }, { s: 0.25 }, { s: 0.2 }, { s: 0.2 }], tail: { up: -0.25, curl: 0, side: 1.5, sideCurl: 0.38, wave: 0.02 } };
   const CROUCH = { front: 0.3, back: 0.35, head: { pitch: -0.1 } };
@@ -166,11 +166,11 @@
     p.front = lerp(lerp(0, both ? -0.9 : -0.25, wind), 0.3, hit) * (1 - rec);
     p.back = (both ? 0.3 : 0.1) * (1 - rec);
     p.lift = (both ? 3 * wind * (1 - hit) : 0);
-    p.head.pitch = lerp(lerp(0, 0.2, wind), -0.4, hit) * (1 - rec);
+    p.head.pitch = lerp(lerp(0, -0.2, wind), 0.12, hit) * (1 - rec);
     for (const i of legs) {
       const l = p.legs[i];
-      l.r = lerp(1.6 * wind, 1.2, hit) * (1 - rec);
-      l.l = lerp(11 * wind, 0, hit) * (1 - rec);
+      l.r = lerp(2.3 * wind, 1.5, hit) * (1 - rec);
+      l.l = lerp(9 * wind, 0, hit) * (1 - rec);
       if (both) l.o = (i === 0 ? 3 : -3) * wind * (1 - hit);
     }
     p.eyes.lookY = 0.8 * (1 - rec); p.eyes.look = which === 'left' ? 0.4 : which === 'right' ? -0.4 : 0;
@@ -251,8 +251,8 @@
     const S = skin;
     const yaw = (dir || 0) + pose.yaw;
     const breath = pose.breath || 0;
-    const hC = 10.5 * (1 - pose.front), hP = 9.8 * (1 - pose.back);
-    const bl = 5.5 * (1 - (pose.len || 0));
+    const hC = 7.6 * (1 - pose.front), hP = 7.1 * (1 - pose.back);
+    const bl = 4.4 * (1 - (pose.len || 0));
     const chest = V(0, hC + breath * 0.35, bl), pelvis = V(0, hP, -bl);
     // body space -> world space
     const tumblePivot = V(0, 5, 0), rollPivot = V(0, 6, 0);
@@ -271,9 +271,9 @@
     const cap = (a, b, r1, r2, col, bias = 0) => { const wa = W(a), wb = W(b), qa = P(wa), qb = P(wb); shapes.push({ k: 'cap', a: qa, b: qb, r1: r1 * K, r2: r2 * K, col, d: (qa.d + qb.d) / 2 + bias }); };
 
     // torso
-    ball(chest, 6.4 + breath * 0.25, S.body, 'chest');
-    ball(pelvis, 6.1, S.body, 'pelvis');
-    cap(chest, pelvis, 6.2, 5.9, S.body);
+    ball(chest, 5.5 + breath * 0.25, S.body, 'chest');
+    ball(pelvis, 5.4, S.body, 'pelvis');
+    cap(chest, pelvis, 5.3, 5.2, S.body);
     if (S.belly) ball(add(chest, V(0, -1.6, 3.4)), 4.2, S.belly, 'belly', 0.6);
     if (S.stripe) {
       for (const z of [-3.5, 0, 3.5]) {
@@ -284,8 +284,8 @@
     bones.push([W(chest), W(pelvis)]);
 
     // legs: FL FR BL BR (cat's left = +x when facing the viewer)
-    const LL = 8;
-    const attach = [V(3.7, -1.5, 1.5), V(-3.7, -1.5, 1.5), V(3.9, -1.2, -1.5), V(-3.9, -1.2, -1.5)];
+    const LL = 6;
+    const attach = [V(3.2, -1.4, 1.3), V(-3.2, -1.4, 1.3), V(3.4, -1.1, -1.3), V(-3.4, -1.1, -1.3)];
     for (let i = 0; i < 4; i++) {
       const front = i < 2, l = pose.legs[i];
       const A = add(front ? chest : pelvis, attach[i]);
@@ -300,19 +300,20 @@
       const bend = sqrt(max(0, (LL / 2) ** 2 - (dist / 2) ** 2));
       const knee = add(vlerp(A, paw, 0.5), mul(front ? V(0, 0.2, -1) : V(0, 0.35, 1), bend));
       const wFar = Wv(V(attach[i].x, 0, 0)).z < 0;
-      const col = wFar ? S.far : S.body, pc = S.paw ? (wFar ? S.pawFar || S.paw : S.paw) : col;
-      cap(A, knee, front ? 3.0 : 3.5, 2.4, col, wFar ? -2 : 0);
+      const up = l.l + l.r * 6 > 4;
+      const col = wFar ? S.far : S.body, pc = S.paw ? (wFar ? S.pawFar || S.paw : S.paw) : (up ? S.far : col);
+      cap(A, knee, front ? 2.7 : 3.2, 2.3, col, wFar ? -2 : 0);
       cap(knee, paw, 2.3, 1.9, S.paw && front ? pc : col, wFar ? -2 : 0.2);
-      ball(add(paw, V(0, 0.4, 0.6)), 2.3, pc, 'paw', wFar ? -2 : 0.3);
+      ball(add(paw, V(0, 0.5, 0.6)), 2.5, pc, 'paw', wFar ? -2 : 0.3);
       bones.push([W(A), W(knee)], [W(knee), W(paw)]);
     }
 
     // tail
     {
       const T = pose.tail;
-      let p = add(pelvis, V(0, 2.5, -5));
+      let p = add(pelvis, V(0, 2.2, -4.4));
       let pitch = T.up, yawT = T.side;
-      const n = 10, seg = 2.5;
+      const n = 10, seg = 2.75;
       const pts = [p];
       for (let i = 0; i < n; i++) {
         const w = T.wave * sin(T.phase - i * 0.55);
@@ -323,7 +324,7 @@
         pitch += T.curl; yawT += T.sideCurl;
       }
       for (let i = 0; i < n; i++) {
-        const r1 = lerp(2.1, 1.3, i / n), r2 = lerp(2.1, 1.3, (i + 1) / n);
+        const r1 = lerp(1.6, 0.95, i / n), r2 = lerp(1.6, 0.95, (i + 1) / n);
         const col = S.tailTip && i >= n - 2 ? S.tailTip : S.stripe && i % 3 === 1 ? S.stripe : (S.tailCol || S.body);
         cap(pts[i], pts[i + 1], r1, r2, col, -0.4);
         bones.push([W(pts[i]), W(pts[i + 1])]);
@@ -332,13 +333,13 @@
 
     // neck + head
     const H = pose.head;
-    const neck = add(chest, V(0, 3.5, 2.2));
+    const neck = add(chest, V(0, 2.6, 2.0));
     const look = clamp(-sin(yaw) * 0.75, -0.75, 0.75) * (cos(yaw) > -0.2 ? 1 : 0.4);
     const hy = H.yaw + look;
     const hdir = v => Wv(rY(rX(rZ(v, H.roll), H.pitch), hy));
-    let headC = add(neck, rY(rX(V(0, 6, 2.4), H.pitch), hy));
+    let headC = add(neck, rY(rX(V(0, 6.8, 2.2), H.pitch), hy));
     cap(chest, neck, 4.6, 4.2, S.body);
-    const R = 9.6;
+    const R = 10.9;
     const hw = ball(headC, R, S.body, 'head');
     bones.push([W(chest), W(neck)], [W(neck), hw]);
     const hq = P(hw);
@@ -369,12 +370,12 @@
     }
     if (!S.hat && S.ear) {
       for (const sd of [1, -1]) {
-        const lon = 0.62 * sd, front = dot(norm(0.75, lon), VIEW);
-        const b1 = P(onHead(0.42, lon - 0.38)), b2 = P(onHead(0.42, lon + 0.38)), tip = P(onHead(1.2, lon * 1.15, R * 1.75));
+        const lon = 0.6 * sd, front = dot(norm(0.8, lon), VIEW);
+        const b1 = P(onHead(0.55, lon - 0.34)), b2 = P(onHead(0.75, lon + 0.3)), tip = P(onHead(1.05, lon * 1.25, R * 1.85));
         const ec = sd === -1 && S.earR ? S.earR : S.ear;
         shapes.push({ k: 'hull', pts: [[b1.x, b1.y], [tip.x, tip.y], [b2.x, b2.y]], col: ec, d: hq.d + (front > 0.15 ? 0.25 : -0.5) });
         if (front > 0.2 && S.earIn) {
-          const i1 = P(onHead(0.5, lon - 0.2, R * 1.05)), i2 = P(onHead(0.5, lon + 0.2, R * 1.05)), it = P(onHead(1.08, lon * 1.1, R * 1.45));
+          const i1 = P(onHead(0.65, lon - 0.2, R * 1.03)), i2 = P(onHead(0.78, lon + 0.16, R * 1.03)), it = P(onHead(1.02, lon * 1.22, R * 1.6));
           shapes.push({ k: 'hull', pts: [[i1.x, i1.y], [it.x, it.y], [i2.x, i2.y]], col: S.earIn, d: hq.d + 0.27 });
         }
       }
@@ -515,7 +516,7 @@
   function px(g, x, y, w = 1, h = 1) { g.fillRect(Math.round(x), Math.round(y), w, h); }
   function eye(g, s, S, pose) {
     const E = pose.eyes, i = s.i, col = S.eyes[i], style = S.eyeStyle[i];
-    const w = Math.max(1.5, 2.9 * s.sq), h = 3.4, x = s.x, y = s.y;
+    const w = Math.max(1.8, 3.8 * s.sq), h = 4.4, x = s.x, y = s.y;
     if (E.open < 0.3 || (E.happy > 0.5)) {
       g.fillStyle = S.inner;
       if (E.happy > 0.5) { px(g, x - w, y, 1, 1); px(g, x - w + 1, y - 1, Math.max(1, Math.round(w * 2) - 2), 1); px(g, x + w - 1, y, 1, 1); }

@@ -97,6 +97,15 @@ section.on{display:block}
 #scrub{width:100%;accent-color:var(--yellow);height:30px}
 .note{color:var(--dim);font-size:14px;margin:6px 0 0}
 @media(max-width:820px){#moves{grid-template-columns:repeat(4,minmax(0,1fr));padding:8px 12px 12px}#moves button{height:84px;font-size:12px}#moves canvas{width:60px;height:56px;margin-left:-30px}.mech{grid-template-columns:1fr}header{padding:10px 12px}h1{font-size:19px}.page{inset:120px 0 0}}
+#get .get{max-width:1100px;margin:0 auto}
+#get h2{font:400 26px Silkscreen,monospace;margin:10px 0 4px}#get .lead{color:var(--dim);margin:0 0 18px}
+#get .opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#get article{background:var(--panel);border:2px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:8px}
+#get h3{font:400 16px Silkscreen,monospace;margin:0}#get p,#get ol{margin:0;font-size:14px;color:var(--ink)}#get ol{padding-left:18px;color:var(--dim)}
+#get .dl{margin-top:auto;display:block;text-align:center;background:var(--yellow);border:2px solid #0c0d0f;color:#0c0d0f;font-weight:700;padding:10px;text-decoration:none}
+#get pre{white-space:pre-wrap;word-break:break-all;background:#0c0d0f;color:#f4f4f0;padding:10px;font-size:12px;margin:0}
+#get .prev{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}#get .prev img{width:96px;height:96px;image-rendering:pixelated;background:#fff;border:2px solid var(--line)}
+@media(max-width:820px){#get .opts{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){#hint,#vol{transition:none}}
 </style>
 </head>
@@ -105,7 +114,7 @@ section.on{display:block}
   <h1>Weird <b>Cursor</b></h1>
   <div class="cats" id="cats" aria-label="Cat"></div>
   <button class="icon" id="sound" aria-pressed="true">Sound on</button>
-  <nav class="tabs"><a href="#play">Playground</a><a href="#sheet">Sprite sheet</a><a href="#mechanism">Mechanism</a></nav>
+  <nav class="tabs"><a href="#play">Playground</a><a href="#sheet">Sprite sheet</a><a href="#mechanism">Mechanism</a><a href="#get">Get it</a></nav>
 </header>
 
 <section id="play">
@@ -140,6 +149,22 @@ section.on{display:block}
     </div>
   </div>
 </div></section>
+
+<section id="get"><div class="page"><div class="get">
+  <h2>Take a Weird Cat home</h2>
+  <p class="lead">Pick a cat at the top, then choose where it lives.</p>
+  <div class="opts">
+    <article><h3>Windows</h3><p>An animated cursor pack. The cat sits next to your pointer, spins a loading wheel when Windows is busy and slaps links.</p>
+      <ol><li>Download and unzip.</li><li>Right-click <code>install.inf</code>, choose Install.</li><li>Mouse settings, Pointers, pick <b class="cn">Weird Cursor Beanie</b>.</li></ol>
+      <a class="dl" id="dlwin" download>Download for Windows</a></article>
+    <article><h3>Mac</h3><p>A cape file for Mousecape, the free open source cursor app for macOS.</p>
+      <ol><li>Install Mousecape (github.com/alexzielenski/Mousecape).</li><li>Download the cape and drop it on Mousecape.</li><li>Double-click the cape to apply it.</li></ol>
+      <a class="dl" id="dlmac" download>Download for Mac</a></article>
+    <article><h3>Your website</h3><p>One line. The cat follows visitors' pointers, slaps on click, rolls on scroll and naps when they stop.</p>
+      <pre id="snip"></pre><button class="chip" id="copy">Copy</button></article>
+  </div>
+  <div class="prev" id="prevs"></div>
+</div></div></section>
 
 <script src="rig.js"></script>
 <script src="app.js"></script>
