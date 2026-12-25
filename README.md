@@ -8,7 +8,7 @@ It follows the pointer, walks, runs, sits, falls asleep when you stop, slaps whe
 
 ## Install
 
-**Windows:** download `Weird-Cursor-Setup-…-x64.exe` (or `arm64` on ARM laptops) and open it. Windows may say *"Windows protected your PC"* because the app is new and not signed: click **More info → Run anyway**. The cat appears right away and an icon shows up next to the clock.
+**Windows:** download `Weird-Cursor-Setup-…-x64.exe` (it also runs on ARM laptops) and open it. Windows may say *"Windows protected your PC"* because the app is new and not signed: click **More info → Run anyway**. The cat appears right away and an icon shows up next to the clock.
 
 **Mac:** download `Weird-Cursor-…-mac.dmg`, open it and drag Weird Cursor to Applications. The first time, macOS blocks apps that are not from the App Store or a paid Apple developer: open the app once, then go to **System Settings → Privacy & Security** and click **Open Anyway**. To let the cat react to clicks and scrolling, allow Weird Cursor in **Privacy & Security → Accessibility** and turn on *React to clicks and scroll* in its menu.
 
