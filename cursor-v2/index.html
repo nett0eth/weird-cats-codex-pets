@@ -104,6 +104,7 @@ section.on{display:block}
 #get h3{font:400 16px Silkscreen,monospace;margin:0}#get p,#get ol{margin:0;font-size:14px;color:var(--ink)}#get ol{padding-left:18px;color:var(--dim)}
 #get .dl{margin-top:auto;display:block;text-align:center;background:var(--yellow);border:2px solid #0c0d0f;color:#0c0d0f;font-weight:700;padding:10px;text-decoration:none}
 #get pre{white-space:pre-wrap;word-break:break-all;background:#0c0d0f;color:#f4f4f0;padding:10px;font-size:12px;margin:0}
+#get .app{display:flex;gap:16px;align-items:center;justify-content:space-between;background:#0c0d0f;color:#f4f4f0;padding:16px 18px;margin-bottom:14px}#get .app p{color:#c9cacd}#get .app .dl{margin:0;min-width:180px}#get .dl.off{background:#2a2b30;color:#8d8f96;border-color:#2a2b30;pointer-events:none}
 #get .prev{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}#get .prev img{width:96px;height:96px;image-rendering:pixelated;background:#fff;border:2px solid var(--line)}
 @media(max-width:820px){#get .opts{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){#hint,#vol{transition:none}}
@@ -153,6 +154,7 @@ section.on{display:block}
 <section id="get"><div class="page"><div class="get">
   <h2>Take a Weird Cat home</h2>
   <p class="lead">Pick a cat at the top, then choose where it lives.</p>
+  <div class="app"><div><h3>Weird Cursor app</h3><p>The full cat, walking around your whole desktop, for Windows and Mac. Free, with all 7 cats, open source so anyone can check the code.</p></div><a class="dl off" id="dlapp" aria-disabled="true">Coming soon</a></div>
   <div class="opts">
     <article><h3>Windows</h3><p>An animated cursor pack. The cat sits next to your pointer, spins a loading wheel when Windows is busy and slaps links.</p>
       <ol><li>Download and unzip.</li><li>Right-click <code>install.inf</code>, choose Install.</li><li>Mouse settings, Pointers, pick <b class="cn">Weird Cursor Beanie</b>.</li></ol>
