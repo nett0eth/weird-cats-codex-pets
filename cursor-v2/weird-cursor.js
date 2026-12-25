@@ -66,13 +66,13 @@
   const leg = () => ({ s: 0, l: 0, r: 0, o: 0 });
   function rest() {
     return {
-      yaw: 0, tumble: 0, roll: 0, lift: 0, len: 0, front: 0, back: 0, breath: 0, shiver: 0,
+      yaw: 0, tumble: 0, roll: 0, lift: 0, len: 0, front: 0, back: 0, breath: 0, shiver: 0, hatDown: 0,
       head: { yaw: 0, pitch: 0, roll: 0 },
       legs: [leg(), leg(), leg(), leg()],
       tail: { up: 0.95, curl: 0.22, side: 0, sideCurl: 0, wave: 0.12, phase: 0 },
       eyes: { open: 1, look: 0, lookY: 0, happy: 0, dizzy: 0 },
       mouth: 0,
-      fx: { zzz: 0, hearts: 0, stars: 0, spinner: 0, meow: 0, purr: 0, hitL: 0, hitR: 0, t: 0, loud: 1 },
+      fx: { zzz: 0, hearts: 0, stars: 0, spinner: 0, meow: 0, purr: 0, hitL: 0, hitR: 0, t: 0, loud: 1, rings: 0, coin: -1, laptop: 0, notes: 0, cup: -1, glitch: 0, vanish: 0 },
     };
   }
   const ANG = new Set(['yaw', 'phase']);
@@ -225,8 +225,63 @@
     set(p, make({ back: 0.6, front: 0.6, len: 0.9, head: { pitch: -1.3 }, eyes: { open: 0 }, legs: [{ s: -0.3, l: 4 }, { s: -0.3, l: 4 }, { s: 0.6, l: 4 }, { s: 0.6, l: 4 }], tail: { up: -1.2, curl: -0.6, side: 0, sideCurl: 0.5, wave: 0 } }));
     p.tumble = t / 0.7 * TAU; p.lift = 2.2;
   } };
+
+  // ---------- signature moves: one per cat ----------
+  C.hatPull = { dur: 1.9, frames: 24, loop: false, f(t, p) {
+    set(p, SIT);
+    const up = ease((t - 0.1) / 0.35) * (1 - ease((t - 1.45) / 0.3)), down = ease((t - 0.3) / 0.3) * (1 - ease((t - 1.4) / 0.35));
+    for (const i of [0, 1]) { p.legs[i].r = 1.4 * up; p.legs[i].l = 9 * up; p.legs[i].o = (i ? -1 : 1) * 1.5 * up; }
+    p.hatDown = down; p.head.pitch = 0.25 * down; p.shiver = down > 0.9 ? 1 : 0;
+    p.tail.wave = 0.25; p.tail.phase = t * 9; p.fx.t = t;
+  } };
+  C.hypnotize = { dur: 2.2, frames: 28, loop: false, f(t, p) {
+    set(p, SIT);
+    const k = ease(t / 0.3) * (1 - ease((t - 1.9) / 0.3));
+    p.head.roll = sin(t * 7) * 0.22 * k; p.head.yaw = cos(t * 7) * 0.12 * k; p.head.pitch = 0.1 * k;
+    p.tail.up = 0.4; p.tail.wave = 0.45 * k; p.tail.phase = t * 7;
+    p.fx.rings = k; p.fx.t = t;
+  } };
+  C.glitchTp = { dur: 1.6, frames: 24, loop: false, f(t, p) {
+    const g = t < 0.55 ? (sin(t * 40) > 0.3 ? 0.5 : 0.15) * (t / 0.55) : t < 1.1 ? 1 : max(0, 1 - (t - 1.1) / 0.45);
+    p.fx.glitch = g; p.fx.vanish = t > 0.62 && t < 0.86 ? 1 : 0; p.fx.t = t;
+    p.eyes.dizzy = t > 0.9 && t < 1.3 ? 1 : 0; p.shiver = g > 0.4 ? 1 : 0;
+    p.lift = t > 0.86 && t < 1.05 ? 2 * (1 - (t - 0.86) / 0.19) : 0;
+  } };
+  C.coinFlip = { dur: 1.9, frames: 24, loop: false, f(t, p) {
+    set(p, SIT);
+    const flick = ease((t - 0.1) / 0.15) * (1 - ease((t - 0.3) / 0.2)), catchP = ease((t - 1.15) / 0.15) * (1 - ease((t - 1.6) / 0.25));
+    p.legs[1].r = 1.6 * max(flick, catchP); p.legs[1].l = 7 * max(flick, catchP);
+    const c = clamp((t - 0.25) / 1.0, 0, 1);
+    p.fx.coin = t > 0.25 && t < 1.3 ? c : -1;
+    p.head.pitch = -0.45 * sin(c * PI) * (t < 1.3 ? 1 : 0);
+    p.eyes.lookY = -sin(c * PI); p.eyes.happy = t > 1.35 && t < 1.8 ? 1 : 0;
+    p.fx.stars = t > 1.3 && t < 1.8 ? 1 : 0; p.fx.t = t;
+  } };
+  C.typing = { dur: 2.4, frames: 24, loop: true, f(t, p) {
+    set(p, SIT); p.front = 0.25; p.head.pitch = 0.35;
+    const a = sin(t * TAU * 5), b = sin(t * TAU * 5 + PI);
+    p.legs[0].r = 0.9; p.legs[1].r = 0.9; p.legs[0].l = 2 + max(0, a) * 2; p.legs[1].l = 2 + max(0, b) * 2;
+    p.eyes.lookY = 0.7; p.tail.up = 0.6; p.tail.wave = 0.15; p.tail.phase = t * 5;
+    p.fx.laptop = 1; p.fx.t = t;
+  } };
+  C.dance = { dur: 2.0, frames: 24, loop: true, f(t, p) {
+    const b = t / 0.5 * TAU, s = sin(b);
+    p.lift = abs(sin(b / 2 * 2)) * 2.2; p.yaw = s * 0.35; p.head.roll = -s * 0.3; p.head.pitch = 0.1 * abs(s);
+    p.legs[0].l = max(0, s) * 6; p.legs[0].r = max(0, s) * 0.8; p.legs[1].l = max(0, -s) * 6; p.legs[1].r = max(0, -s) * 0.8;
+    p.tail.up = 1.1; p.tail.wave = 0.5; p.tail.phase = t * 9; p.eyes.happy = 1;
+    p.fx.notes = 1; p.fx.t = t;
+  } };
+  C.cupKnock = { dur: 2.2, frames: 28, loop: false, f(t, p) {
+    const reach = ease((t - 0.2) / 0.5) * (1 - ease((t - 0.85) / 0.15)), swipe = clamp((t - 0.8) / 0.12, 0, 1) * (1 - ease((t - 1.05) / 0.3));
+    p.legs[1].r = 1.2 * reach + 2.2 * swipe; p.legs[1].l = 3 * reach + 4 * swipe; p.legs[1].o = -3 * swipe;
+    p.head.pitch = 0.25 * reach; p.eyes.look = -0.5 * reach;
+    const done = ease((t - 1.3) / 0.3); p.head.yaw = 0.5 * done; p.eyes.happy = t > 1.5 ? 1 : 0;
+    p.tail.up = 1.0; p.tail.wave = 0.3; p.tail.phase = t * 6;
+    p.fx.cup = t < 0.85 ? 0 : clamp((t - 0.85) / 0.7, 0, 1); p.fx.t = t;
+  } };
+  const SIG = { beanie: 'hatPull', hypno: 'hypnotize', glitch: 'glitchTp', lucky: 'coinFlip', tux: 'typing', stereo: 'dance', rusty: 'cupKnock' };
   const CLIPS = ['idle', 'walk', 'run', 'sit', 'loading', 'lieDown', 'sleep', 'wakeUp', 'leftPaw', 'rightPaw', 'bothPaws', 'spinFall', 'purrTurn', 'stretch', 'meow', 'roll'];
-  const LABEL = { idle: 'Idle', walk: 'Walk', run: 'Run', sit: 'Sit', loading: 'Loading', lieDown: 'Lie down', sleep: 'Sleep', wakeUp: 'Wake up', leftPaw: 'Left paw', rightPaw: 'Right paw', bothPaws: 'Both paws', spinFall: 'Spin and fall', purrTurn: 'Purr and turn', stretch: 'Stretch', meow: 'Meow', roll: 'Roll' };
+  const LABEL = { idle: 'Idle', walk: 'Walk', run: 'Run', sit: 'Sit', loading: 'Loading', lieDown: 'Lie down', sleep: 'Sleep', wakeUp: 'Wake up', leftPaw: 'Left paw', rightPaw: 'Right paw', bothPaws: 'Both paws', spinFall: 'Spin and fall', purrTurn: 'Purr and turn', stretch: 'Stretch', meow: 'Meow', roll: 'Roll', hatPull: 'Pull the beanie', hypnotize: 'Hypnotize', glitchTp: 'Glitch teleport', coinFlip: 'Coin flip', typing: 'Typing', dance: 'Dance', cupKnock: 'Knock the cup' };
   function sample(name, t) {
     const c = C[name], p = rest();
     let tt = t;
@@ -394,7 +449,7 @@
     }
     // beanie: spherical cap, tilted a bit back
     if (S.hat) {
-      const tilt = -0.25, latRim = 0.5, RH = R * 0.98;
+      const hd = pose.hatDown || 0, tilt = -0.25 - hd * 0.75, latRim = 0.5 - hd * 0.5, RH = R * (0.98 + hd * 0.04);
       const hu = add(mul(u, cos(tilt)), mul(f, sin(tilt))), hf = add(mul(f, cos(tilt)), mul(u, -sin(tilt)));
       const on = (lat, lon, rad) => add(hw, add(add(mul(hf, cos(lat) * cos(lon) * rad), mul(r, cos(lat) * sin(lon) * rad)), mul(hu, sin(lat) * rad)));
       const nr = (lat, lon) => add(add(mul(hf, cos(lat) * cos(lon)), mul(r, cos(lat) * sin(lon))), mul(hu, sin(lat)));
@@ -490,6 +545,14 @@
       g.putImageData(img, 0, 0);
       go.drawImage(cv, 0, 0);
       fx(go, pose, m, S);
+      const F = pose.fx;
+      if (F.vanish) { go.clearRect(0, 0, PW, PH); for (let i = 0; i < 14; i++) { go.fillStyle = ['#ff2b2b', '#2f5bff', '#2bd94f', '#ffffff'][i % 4]; const sd = (Math.floor(F.t * 30) * 7 + i * 13) % 97; go.fillRect(GX - 14 + (sd % 29), GY - 40 + ((sd * 3) % 40), 1 + (i % 3), 1); } }
+      else if (F.glitch > 0.05) {
+        const snap = go.getImageData(0, 0, PW, PH); go.clearRect(0, 0, PW, PH);
+        const tmp = document.createElement('canvas'); tmp.width = PW; tmp.height = PH; tmp.getContext('2d').putImageData(snap, 0, 0);
+        const seed = Math.floor(F.t * 24);
+        for (let y = 0; y < PH; y += 3) { const r = ((seed * 31 + y * 17) % 23) / 23; const dx = r > 1 - F.glitch * 0.6 ? Math.round((r - 0.5) * 12 * F.glitch) : 0; go.drawImage(tmp, 0, y, PW, 3, dx, y, PW, 3); }
+      }
       return { canvas: out, model: m };
     }
     return { draw, canvas: out, W: PW, H: PH, GX, GY };
@@ -517,7 +580,7 @@
   function eye(g, s, S, pose) {
     const E = pose.eyes, i = s.i, col = S.eyes[i], style = S.eyeStyle[i];
     const w = Math.max(1.8, 3.8 * s.sq), h = 4.4, x = s.x, y = s.y;
-    if (E.open < 0.3 || (E.happy > 0.5)) {
+    if (E.open < 0.3 || (E.happy > 0.5 && style !== 'glasses')) {
       g.fillStyle = S.inner;
       if (E.happy > 0.5) { px(g, x - w, y, 1, 1); px(g, x - w + 1, y - 1, Math.max(1, Math.round(w * 2) - 2), 1); px(g, x + w - 1, y, 1, 1); }
       else px(g, x - w, y, Math.round(w * 2), 1);
@@ -577,6 +640,7 @@
   // effects drawn after the pixel cleanup (no outline)
   const HEART = ['.##.##.', '#######', '#######', '.#####.', '..###..', '...#...'];
   const STAR = ['..#..', '.###.', '#####', '.###.', '..#..'];
+  const NOTE = ['..##', '..#.#', '..#..', '###..', '###..'];
   const ZED = ['####', '..#.', '.#..', '####'];
   function stamp(g, map, x, y, col, k = 1) {
     g.fillStyle = col;
@@ -638,6 +702,45 @@
       pixText(g, txt, bx + 3, by + 3, k, '#0c0d0f');
       g.globalAlpha = 1;
     }
+    const fwd2 = { x: sin(m.yaw), y: cos(m.yaw) * SE };
+    if (F.rings) {
+      for (let i = 0; i < 3; i++) {
+        const k = (t * 0.9 + i / 3) % 1, rr = m.R + 2 + k * 16;
+        g.globalAlpha = F.rings * (1 - k); g.strokeStyle = i % 2 ? '#3ee6ff' : '#ff5fb4'; g.lineWidth = 1;
+        g.beginPath(); g.ellipse(Math.round(hx) + 0.5, Math.round(hy) + 0.5, rr, rr * 0.8, 0, 0, TAU); g.stroke();
+      }
+      g.globalAlpha = 1;
+    }
+    if (F.coin >= 0) {
+      const c = F.coin, cx = GX + fwd2.x * 8 - 6, cy = GY - 32 - sin(c * PI) * 30, w = max(1, abs(cos(t * 18)) * 4.5);
+      g.fillStyle = '#7a5a00'; g.fillRect(Math.round(cx - w) - 1, Math.round(cy) - 4, Math.round(w * 2) + 2, 8);
+      g.fillStyle = '#ffd422'; g.fillRect(Math.round(cx - w), Math.round(cy) - 3, Math.round(w * 2), 6);
+      if (w > 2) { g.fillStyle = '#fff4a8'; g.fillRect(Math.round(cx - w + 1), Math.round(cy) - 2, 1, 2); }
+    }
+    if (F.laptop) {
+      const lx = Math.round(GX + fwd2.x * 16 - 9), ly = Math.round(GY + fwd2.y * 16 + 3);
+      g.fillStyle = '#0c0d0f'; g.fillRect(lx - 1, ly - 9, 20, 14);
+      g.fillStyle = '#8d8f96'; g.fillRect(lx, ly - 8, 18, 9);
+      g.fillStyle = '#16171b'; g.fillRect(lx + 1, ly - 7, 16, 7);
+      for (let i = 0; i < 3; i++) { const w = 3 + ((Math.floor(t * 6) + i * 3) % 6) * 2; g.fillStyle = i % 2 ? '#3ee6ff' : '#2bd94f'; g.fillRect(lx + 2, ly - 6 + i * 2, w, 1); }
+      g.fillStyle = '#b9b9b4'; g.fillRect(lx - 1, ly + 1, 20, 2); g.fillStyle = '#0c0d0f'; g.fillRect(lx - 1, ly + 3, 20, 1);
+    }
+    if (F.notes) for (let i = 0; i < 3; i++) {
+      const k = (t * 0.8 + i / 3) % 1;
+      g.globalAlpha = k < 0.2 ? k / 0.2 : 1 - (k - 0.2) / 0.8;
+      stamp(g, NOTE, hx + (i - 1) * 12 + sin(k * 6 + i) * 2, hy - 12 - k * 16, ['#3ee6ff', '#ff3b3b', '#ffe14a'][i]);
+    }
+    g.globalAlpha = 1;
+    if (F.cup >= 0) {
+      const c = F.cup, side = cos(m.yaw) >= 0 ? -1 : 1;
+      const bx = GX + fwd2.x * 13 + side * 9, by = GY + fwd2.y * 13 - 2;
+      const x = bx + side * c * 12, y = by + min(10, c * c * 26 - c * 8), ang = min(1, c * 1.4) * 1.57 * side;
+      g.save(); g.translate(Math.round(x), Math.round(y)); g.rotate(ang);
+      g.fillStyle = '#0c0d0f'; g.fillRect(-4, -10, 9, 11); g.fillStyle = '#f4f4f0'; g.fillRect(-3, -9, 7, 9);
+      g.fillStyle = '#2f7bff'; g.fillRect(-3, -6, 7, 2); g.fillStyle = '#0c0d0f'; g.fillRect(4, -7, 2, 4);
+      g.restore();
+      if (c > 0.6) { g.fillStyle = '#7ec8ff'; for (let i = 0; i < 4; i++) g.fillRect(Math.round(x + side * (i * 3 + 4)), Math.round(by + 12 + (i % 2)), 2, 1); }
+    }
     if (F.hitL || F.hitR) {
       g.globalAlpha = 1; g.fillStyle = '#ffe14a';
       const fwd = { x: sin(m.yaw), y: cos(m.yaw) * SE };
@@ -655,7 +758,7 @@
   const yawFor = (dx, dy) => atan2(dx, dy / SE);
   const DIRS = [['S', 0], ['SE', PI / 4], ['E', PI / 2], ['NE', 3 * PI / 4], ['N', PI], ['NW', -3 * PI / 4], ['W', -PI / 2], ['SW', -PI / 4]];
 
-  window.WCRig = { rest, make, mix, set, sample, CLIPS, LABEL, C, SKINS, renderer, build, yawFor, DIRS, PW, PH, GX, GY, TAU };
+  window.WCRig = { SIG, rest, make, mix, set, sample, CLIPS, LABEL, C, SKINS, renderer, build, yawFor, DIRS, PW, PH, GX, GY, TAU };
 })();
 /* Weird Cursor embed: a pixel Weird Cat follows the pointer on any page.
    Usage: <script src="weird-cursor.js" data-cat="beanie" data-scale="2" defer></script>

@@ -113,11 +113,11 @@
   const MOVES = [
     ['move', 'Move', 'walk', 0.3], ['left', 'Left click', 'leftPaw', 0.35], ['right', 'Right click', 'rightPaw', 0.35], ['middle', 'Middle click', 'bothPaws', 0.4],
     ['yarn', 'Drag yarn', 'run', 0.1], ['load', 'Load', 'loading', 0.3], ['scroll', 'Scroll', 'roll', 0.2], ['volume', 'Volume', 'meow', 0.45],
-    ['gentle', 'Shake gently', 'purrTurn', 0.5], ['hard', 'Shake hard', 'spinFall', 1.7], ['rest', 'Rest', 'sleep', 0.5], ['switch', 'Switch cat', 'sit', 0.7],
+    ['gentle', 'Shake gently', 'purrTurn', 0.5], ['hard', 'Shake hard', 'spinFall', 1.7], ['rest', 'Rest', 'sleep', 0.5], ['sig', 'Signature move', 'SIG', 0.5], ['switch', 'Switch cat', 'sit', 0.7],
   ];
   function drawMoves() {
     $('moves').innerHTML = MOVES.map(([k, t]) => `<button data-k="${k}"><canvas width="112" height="104"></canvas><span>${t}</span></button>`).join('');
-    $('moves').querySelectorAll('button').forEach((b, i) => { const m = MOVES[i]; thumb(b.querySelector('canvas'), m[2], m[3], 0.6, m[0] === 'switch' ? nextSkin() : st.skin); });
+    $('moves').querySelectorAll('button').forEach((b, i) => { const m = MOVES[i]; thumb(b.querySelector('canvas'), m[2] === 'SIG' ? R.SIG[st.skin] : m[2], m[3], 0.6, m[0] === 'switch' ? nextSkin() : st.skin); });
   }
   drawMoves();
   function flash(k) { const b = $('moves').querySelector(`[data-k="${k}"]`); if (!b) return; b.classList.add('on'); clearTimeout(b._t); b._t = setTimeout(() => b.classList.remove('on'), 800); }
@@ -157,6 +157,7 @@
       hard() { play('spinFall'); blip(160, 0.3, 'sawtooth', 0.07); setTimeout(() => { meowSound(1.35); blip(110, 0.1, 'square', 0.08); burst(c.x, c.y, 8, 'dust'); }, 1050); flash('hard'); },
       rest() { play('lieDown', { then: 'sleep' }); c.napAt = { x: P.x, y: P.y }; c.sleeping = true; flash('rest'); },
       stretch() { play('stretch'); },
+      sig() { if (wakeIfNeeded()) return; play(R.SIG[st.skin]); flash('sig'); if (st.skin === 'stereo') blip(523, 0.1, 'square', 0.05); },
     };
   })();
   const c = game.c; window.__cat = c; window.__game = game;
@@ -220,6 +221,7 @@
     if (e.key === 'Escape') { closeMenu(); return; }
     if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); setVol(st.vol + (e.key === 'ArrowUp' ? 0.1 : -0.1)); game.meow(); }
     else if (e.key === 'm' || e.key === 'M') game.meow();
+    else if (e.key === 's' || e.key === 'S') game.sig();
   });
   let volT;
   function setVol(v) {
@@ -244,6 +246,7 @@
     else if (k === 'gentle') game.gentle();
     else if (k === 'hard') game.hard();
     else if (k === 'rest') game.rest();
+    else if (k === 'sig') game.sig();
     else if (k === 'switch') { setSkin(nextSkin()); flash('switch'); }
   });
   let demoTarget = null;
@@ -451,7 +454,7 @@
     if (!sheetClip) {
       // overview: 2 columns, 4 sample frames per clip, the playing frame gets the yellow marker
       wrap.className = 'grid2';
-      for (const clip of R.CLIPS) {
+      for (const clip of [...R.CLIPS, R.SIG[st.skin]]) {
         const n = R.C[clip].frames, pick = [0, 1, 2, 3].map(k => Math.floor(k * n / 4));
         const card = document.createElement('button'); card.className = 'card'; card.dataset.c = clip;
         card.innerHTML = `<h3>${R.LABEL[clip]}<small>${n} frames</small></h3>`;
@@ -485,7 +488,7 @@
   const M = { clip: 'walk', dir: R.yawFor(-1, 1), t: 0, play: true, speed: 1, bones: false };
   const stage = $('stage'), sg = stage.getContext('2d');
   const big = R.renderer();
-  $('clips').innerHTML = R.CLIPS.map(k => `<button class="chip" data-c="${k}" aria-pressed="${k === M.clip}">${R.LABEL[k]}</button>`).join('');
+  const chips = () => $('clips').innerHTML = [...R.CLIPS, R.SIG[st.skin]].map(k => `<button class="chip" data-c="${k}" aria-pressed="${k === M.clip}">${R.LABEL[k]}</button>`).join('');
   $('clips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; M.clip = b.dataset.c; M.t = 0; $('clips').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
   pad($('mpad'), 6, yaw => { M.dir = yaw; });
   $('pp').addEventListener('click', () => { M.play = !M.play; $('pp').textContent = M.play ? 'Pause' : 'Play'; });
