@@ -51,6 +51,7 @@
       "category": "public.app-category.entertainment",
       "identity": "-",
       "hardenedRuntime": false,
+      "x64ArchFiles": "**/node_modules/uiohook-napi/prebuilds/**",
       "extendInfo": { "LSUIElement": true },
       "artifactName": "Weird-Cursor-${version}-mac.${ext}"
     },
