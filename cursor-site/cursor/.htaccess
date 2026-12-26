@@ -1,3 +1,6 @@
 <IfModule mod_headers.c>
 Header set Access-Control-Allow-Origin "*"
+<FilesMatch "\.(html|js|json)$">
+Header set Cache-Control "no-cache, must-revalidate"
+</FilesMatch>
 </IfModule>
