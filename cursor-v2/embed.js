@@ -27,7 +27,7 @@
   addEventListener('pointermove', e => {
     const t = now(), dt = Math.max(1, t - lastT), vx = (e.clientX - P.x) / dt; lastT = t;
     P.x = e.clientX; P.y = e.clientY;
-    if (!c.seen) { c.seen = true; c.x = P.x; c.y = P.y + 30; }
+    if (!c.seen) { c.seen = true; c.x = P.x - 18 * SC; c.y = P.y + 26 * SC; }
     if (Math.abs(vx) > 1.1) { const s = Math.sign(vx); if (lastSign && s !== lastSign) flips.push(t); lastSign = s; }
     flips = flips.filter(f => t - f < 900);
     if (flips.length >= 6 && c.act !== 'spinFall') { flips = []; play('spinFall'); }
@@ -43,7 +43,10 @@
       if (done) { const n = c.then; c.act = null; c.then = null; if (n) play(n); if (n === 'sleep') c.act = null; }
     }
     if (!c.act && c.clip !== 'sleep') {
-      const dx = P.x - c.x, dy = P.y + 30 - c.y, d = Math.hypot(dx, dy);
+      // the mouse pointer stays visible and leads; the cat stops beside it, on the side it came from
+      if (c.x < P.x - 4) c.side = -1; else if (c.x > P.x + 4) c.side = 1;
+      const tx = P.x + (c.side || -1) * 18 * SC, ty = P.y + 26 * SC;
+      const dx = tx - c.x, dy = ty - c.y, d = Math.hypot(dx, dy);
       if (c.seen && d > 12) {
         const run = d > 160, sp = (run ? 0.42 : 0.15) * Math.min(1, d / 40), mv = Math.min(d, sp * dt);
         c.x += dx / d * mv; c.y += dy / d * mv;
@@ -58,7 +61,7 @@
         if (c.idle > 25000) play('lieDown', 'sleep');
         else { const want = c.idle > 6000 ? 'sit' : 'idle'; if (c.clip !== want) { c.from = c.pose; c.blend = 0; c.clip = want; c.t = 0; } }
       }
-    } else if (c.clip === 'sleep' && Math.hypot(P.x - c.x, P.y + 30 - c.y) > 120) play('wakeUp');
+    } else if (c.clip === 'sleep' && Math.hypot(P.x - c.x, P.y + 26 * SC - c.y) > 140) play('wakeUp');
     let p = R.sample(c.clip, R.C[c.clip].loop ? c.t : Math.min(c.t, R.C[c.clip].dur));
     if (c.blend < 1 && c.from) { c.blend = Math.min(1, c.blend + dt / 200); p = R.mix(c.from, p, c.blend); }
     p.fx.loud = 0.6; c.pose = p;
