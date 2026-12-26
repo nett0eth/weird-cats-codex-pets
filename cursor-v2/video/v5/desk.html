@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>desk</title>
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1280px;height:720px;overflow:hidden;cursor:none;font:14px/1.35 "Segoe UI",system-ui,sans-serif;color:#1a1c22}
+#wall{position:fixed;inset:0;background:radial-gradient(ellipse at 70% 35%,#2a4c7a 0%,#15284a 45%,#0a1428 100%)}
+#wall:after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:24px 24px}
+#logo{position:absolute;right:60px;top:70px;width:260px;opacity:.18}
+.icons{position:absolute;left:18px;top:18px;display:grid;gap:14px}
+.ic{width:86px;text-align:center;color:#fff;font-size:12.5px;text-shadow:0 1px 3px #000;padding:6px 2px;border-radius:4px}
+.ic.sel{background:rgba(120,170,255,.28);outline:1px solid rgba(160,200,255,.6)}
+.ic i{display:block;margin:0 auto 6px;width:46px;height:46px;position:relative}
+.fold{background:linear-gradient(#ffd75e,#f2b632);border-radius:3px 6px 4px 4px;top:6px;height:36px!important}
+.fold:before{content:"";position:absolute;left:0;top:-6px;width:20px;height:8px;background:#f2b632;border-radius:3px 3px 0 0}
+.doc{background:#fff;border-radius:2px;width:38px!important}.doc:after{content:"W";position:absolute;left:-6px;bottom:4px;background:#2b6fd6;color:#fff;font:700 14px/1 sans-serif;padding:4px 5px;border-radius:2px}
+.xls{background:#fff;border-radius:2px;width:38px!important}.xls:after{content:"X";position:absolute;left:-6px;bottom:4px;background:#1f8a4c;color:#fff;font:700 14px/1 sans-serif;padding:4px 6px;border-radius:2px}
+.doc:before,.xls:before{content:"";position:absolute;left:10px;right:6px;top:10px;height:18px;background:repeating-linear-gradient(#c9ccd3 0 2px,transparent 2px 6px)}
+.bin{width:34px!important;background:linear-gradient(90deg,#c9d6e6,#eef3f9,#b8c6d8);border-radius:0 0 6px 6px;top:6px;height:38px!important}.bin:before{content:"";position:absolute;left:-4px;right:-4px;top:-5px;height:5px;background:#9fb0c6;border-radius:2px}
+.win{position:absolute;background:#f6f7f9;border-radius:8px;box-shadow:0 18px 50px rgba(0,0,0,.55);overflow:hidden;border:1px solid rgba(255,255,255,.2)}
+.tb{height:34px;background:#e9ecf1;display:flex;align-items:center;padding:0 12px;font-size:12.5px;color:#333;gap:8px}
+.tb .sp{flex:1}.tb b{width:46px;text-align:center;font-weight:400;color:#555}
+.side{position:absolute;left:0;top:34px;bottom:0;width:170px;background:#eef1f5;padding:10px 8px;font-size:13px}
+.side div{padding:5px 8px;border-radius:4px}.side .on{background:#dbe5f3}
+.list{position:absolute;left:170px;right:0;top:34px;bottom:0;padding:8px 14px;background:#fff}
+.row{display:flex;gap:10px;padding:6px 6px;border-radius:4px;font-size:13px;align-items:center}
+.row span:first-child{width:16px;height:14px;border-radius:2px}
+.row .n{flex:1}.row .d{width:120px;color:#777}.row .s{width:60px;color:#777;text-align:right}
+#web .page{position:absolute;left:0;right:0;top:66px;bottom:0;background:#0c0d0f;overflow:hidden}
+#web .bar{height:32px;background:#f3f4f6;display:flex;align-items:center;padding:0 12px;gap:10px;border-bottom:1px solid #ddd}
+#web .url{flex:1;height:22px;border-radius:11px;background:#fff;border:1px solid #d6d8dc;font-size:12px;padding:2px 12px;color:#444}
+#feed{position:absolute;left:0;right:0;top:0;padding:18px 26px;color:#eee;transition:none}
+.post{background:#16181d;border:1px solid #2a2d33;border-radius:10px;padding:14px;margin-bottom:14px}
+.post h4{font-size:13px;color:#fff}.post p{font-size:12.5px;color:#aab;margin:4px 0 8px}
+.post .img{height:120px;border-radius:8px}
+#task{position:fixed;left:0;right:0;bottom:0;height:48px;background:rgba(20,26,40,.86);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;gap:10px;border-top:1px solid rgba(255,255,255,.1)}
+#task i{width:30px;height:30px;border-radius:6px;display:block}
+#clock{position:absolute;right:16px;top:7px;color:#fff;font-size:12px;text-align:right;line-height:1.35}
+#search{width:200px;height:30px;border-radius:15px;background:rgba(255,255,255,.1);color:#bbb;font-size:12.5px;padding:6px 14px}
+#ptr{position:fixed;left:0;top:0;width:30px;height:45px;z-index:2147483647;pointer-events:none;transform:translate(-100px,-100px)}
+</style></head><body>
+<div id="wall"><img id="logo" src="logo.png"></div>
+<div class="icons">
+  <div class="ic"><i class="fold"></i>Weird Cats</div>
+  <div class="ic" id="q4"><i class="doc"></i>Q4 report final.docx</div>
+  <div class="ic"><i class="xls"></i>Budget.xlsx</div>
+  <div class="ic"><i class="fold"></i>Memes</div>
+  <div class="ic"><i class="bin"></i>Recycle bin</div>
+</div>
+<div class="win" id="files" style="left:150px;top:70px;width:560px;height:330px">
+  <div class="tb">Documents<span class="sp"></span><b>–</b><b>□</b><b>✕</b></div>
+  <div class="side"><div>Home</div><div class="on">Documents</div><div>Downloads</div><div>Pictures</div><div>Music</div><div>Desktop</div></div>
+  <div class="list">
+    <div class="row" style="color:#777"><span></span><span class="n">Name</span><span class="d">Modified</span><span class="s">Size</span></div>
+    <div class="row"><span style="background:#2b6fd6"></span><span class="n">Q4 report final.docx</span><span class="d">Today 8:58 AM</span><span class="s">48 KB</span></div>
+    <div class="row"><span style="background:#2b6fd6"></span><span class="n">Q4 report final v2.docx</span><span class="d">Today 8:59 AM</span><span class="s">48 KB</span></div>
+    <div class="row"><span style="background:#1f8a4c"></span><span class="n">Budget.xlsx</span><span class="d">Yesterday</span><span class="s">112 KB</span></div>
+    <div class="row"><span style="background:#f2b632"></span><span class="n">cat pics (do not open)</span><span class="d">Yesterday</span><span class="s">—</span></div>
+    <div class="row"><span style="background:#e05a5a"></span><span class="n">resume_updated.pdf</span><span class="d">Mon</span><span class="s">210 KB</span></div>
+    <div class="row"><span style="background:#2b6fd6"></span><span class="n">notes.txt</span><span class="d">Mon</span><span class="s">2 KB</span></div>
+  </div>
+</div>
+<div class="win" id="web" style="left:600px;top:150px;width:600px;height:440px">
+  <div class="tb">New tab<span class="sp"></span><b>–</b><b>□</b><b>✕</b></div>
+  <div class="bar"><span>←</span><span>→</span><span>⟳</span><div class="url">weirdcats.xyz</div></div>
+  <div class="page"><div id="feed"></div></div>
+</div>
+<div id="task">
+  <div id="search">Search</div>
+  <i style="background:linear-gradient(135deg,#3d8bff,#1d5fd0)"></i>
+  <i style="background:linear-gradient(135deg,#ffd75e,#f2b632)"></i>
+  <i style="background:linear-gradient(135deg,#4ed28a,#1f8a4c)"></i>
+  <i style="background:linear-gradient(135deg,#ff7a6b,#d6453a)"></i>
+  <i style="background:linear-gradient(135deg,#5fd6ff,#2a9fd0)"></i>
+  <div id="clock">9:01 AM<br>12/26/2026</div>
+</div>
+<svg id="ptr" viewBox="0 0 12 20"><path d="M0.5 0.5 L0.5 16.5 L4.4 12.8 L7 19 L9.6 17.9 L7 11.9 L12 11.9 Z" fill="#fff" stroke="#000" stroke-width="1.1" stroke-linejoin="round"/></svg>
+<script>
+const feed=document.getElementById('feed'),cols=['#3b5bdb','#e8590c','#2f9e44','#c2255c','#1098ad','#f08c00'];
+for(let i=0;i<10;i++)feed.insertAdjacentHTML('beforeend',`<div class="post"><h4>@weirdcats_nft · ${i+1}h</h4><p>${['gm. the cats are awake.','new cursor who dis','they look back.','stay weird.','one more try.','the box was the gift.'][i%6]}</p><div class="img" style="background:linear-gradient(135deg,${cols[i%6]},#111)"></div></div>`);
+let sy=0;addEventListener('wheel',e=>{sy=Math.max(0,Math.min(1400,sy+e.deltaY));feed.style.transform=`translateY(${-sy}px)`},{passive:true});
+const ptr=document.getElementById('ptr');addEventListener('pointermove',e=>{if(ptr.nextSibling)document.body.append(ptr);ptr.style.transform=`translate(${e.clientX}px,${e.clientY}px)`});
+addEventListener('contextmenu',e=>e.preventDefault());
+window.sel=id=>{document.querySelectorAll('.ic').forEach(x=>x.classList.remove('sel'));if(id)document.getElementById(id).classList.add('sel')};
+</script>
+<script src="weird-cursor.js" data-cat="beanie" data-scale="3"></script>
+</body></html>
