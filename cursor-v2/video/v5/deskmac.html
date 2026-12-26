@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>desk mac</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1280px;height:720px;overflow:hidden;cursor:none;font:13px/1.35 -apple-system,"Helvetica Neue","Inter",system-ui,sans-serif;color:#1d1d1f;-webkit-font-smoothing:antialiased}
+#wall{position:fixed;inset:0;background:radial-gradient(ellipse at 20% 110%,#1f8fb0 0%,transparent 55%),radial-gradient(ellipse at 90% -10%,#2f6fd8 0%,transparent 55%),linear-gradient(160deg,#0d2a4f,#0a1630 60%,#06101f)}
+#logo{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:300px;opacity:.13}
+#menu{position:fixed;left:0;right:0;top:0;height:25px;background:rgba(30,40,60,.42);backdrop-filter:blur(20px);color:#fff;display:flex;align-items:center;padding:0 14px;gap:18px;font-size:13px}
+#menu b{font-weight:700}#menu .sp{flex:1}
+.icons{position:absolute;right:16px;top:40px;display:grid;gap:12px;justify-items:center}
+.ic{width:92px;text-align:center;color:#fff;font-size:12px;text-shadow:0 1px 2px rgba(0,0,0,.6);padding:4px 2px}
+.ic span{padding:1px 5px;border-radius:4px}
+.ic.sel i{background-color:rgba(255,255,255,.18);outline:3px solid rgba(255,255,255,.18);border-radius:5px}
+.ic.sel span{background:#2f6fe0}
+.ic i{display:block;margin:0 auto 5px;width:52px;height:52px;position:relative;background-repeat:no-repeat}
+.fold{background:linear-gradient(#7cc4ff,#3d9cf0);border-radius:4px 7px 5px 5px;top:8px;height:40px!important}
+.fold:before{content:"";position:absolute;left:0;top:-6px;width:22px;height:8px;background:#5eb2f7;border-radius:4px 4px 0 0}
+.doc{width:42px!important;background:#fff;border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.doc:before{content:"";position:absolute;left:8px;right:8px;top:10px;height:24px;background:repeating-linear-gradient(#c7cad1 0 2px,transparent 2px 6px)}
+.doc:after{content:"DOCX";position:absolute;left:0;right:0;bottom:4px;font:700 8px/1 sans-serif;color:#2b6fd6;text-align:center}
+.xls:after{content:"XLSX";color:#1f8a4c}
+.pdf:after{content:"PDF";color:#d6453a}
+.win{position:absolute;background:#fff;border-radius:11px;box-shadow:0 22px 60px rgba(0,0,0,.55),0 0 0 .5px rgba(0,0,0,.4);overflow:hidden}
+.tl{display:flex;gap:8px}.tl i{width:12px;height:12px;border-radius:50%;display:block}
+.tl i:nth-child(1){background:#ff5f57}.tl i:nth-child(2){background:#febc2e}.tl i:nth-child(3){background:#28c840}
+#finder .side{position:absolute;left:0;top:0;bottom:0;width:170px;background:#e9e9ee;padding:14px 10px;font-size:12.5px}
+#finder .side h6{font-size:11px;color:#8a8a8e;font-weight:600;margin:16px 6px 5px}
+#finder .side div{padding:4px 8px;border-radius:6px;color:#2c2c2e;display:flex;gap:7px;align-items:center}
+#finder .side div:before{content:"";width:12px;height:10px;border-radius:2px;background:#5a9df0}
+#finder .side .on{background:#d5d5db}
+#finder .main{position:absolute;left:170px;right:0;top:0;bottom:0}
+#finder .bar{height:50px;display:flex;align-items:center;padding:0 16px;gap:14px;font-weight:700;font-size:14px;border-bottom:1px solid #e5e5ea}
+#finder .bar em{font-style:normal;color:#8a8a8e;font-weight:400}
+.row{display:flex;padding:5px 16px;font-size:12.5px;align-items:center;gap:10px}
+.row:nth-child(even){background:#f4f5f7}
+.row .n{flex:1}.row .d{width:130px;color:#86868b}.row .s{width:56px;color:#86868b;text-align:right}
+.row i{width:13px;height:15px;background:#fff;border:1px solid #bbb;border-radius:2px;display:block}
+.row.h{color:#86868b;font-size:11.5px;background:#fff!important;border-bottom:1px solid #e5e5ea}
+#web .bar{height:52px;background:#f2f2f4;display:flex;align-items:center;padding:0 16px;gap:16px;border-bottom:1px solid #dcdce0;color:#6e6e73}
+#web .url{flex:1;max-width:330px;margin:0 auto;height:30px;border-radius:9px;background:#e3e3e8;font-size:13px;padding:6px 12px;color:#333;text-align:center}
+#web .page{position:absolute;left:0;right:0;top:52px;bottom:0;background:#0c0d0f;overflow:hidden}
+#feed{position:absolute;left:0;right:0;top:0;padding:18px 26px;color:#eee}
+.post{background:#16181d;border:1px solid #2a2d33;border-radius:10px;padding:14px;margin-bottom:14px}
+.post h4{font-size:13px;color:#fff}.post p{font-size:12.5px;color:#aab;margin:4px 0 8px}
+.post .img{height:120px;border-radius:8px}
+#dock{position:fixed;left:50%;bottom:6px;transform:translateX(-50%);height:62px;padding:6px 10px;border-radius:18px;background:rgba(255,255,255,.2);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.25);display:flex;gap:9px;align-items:center}
+#dock i{width:48px;height:48px;border-radius:12px;display:block;box-shadow:0 2px 5px rgba(0,0,0,.3)}
+#dock .div{width:1px;height:42px;background:rgba(255,255,255,.35);box-shadow:none;border-radius:0}
+#ptr{position:fixed;left:0;top:0;width:28px;height:42px;z-index:2147483647;pointer-events:none;transform:translate(-100px,-100px)}
+</style></head><body>
+<div id="wall"><img id="logo" src="logo.png"></div>
+<div id="menu"><b>Finder</b><span>File</span><span>Edit</span><span>View</span><span>Go</span><span>Window</span><span>Help</span><span class="sp"></span><span>Fri Dec 26&nbsp;&nbsp;9:01 AM</span></div>
+<div class="icons">
+  <div class="ic" id="q4"><i class="doc"></i><span>Q4 report final.docx</span></div>
+  <div class="ic"><i class="doc xls"></i><span>Budget.xlsx</span></div>
+  <div class="ic"><i class="fold"></i><span>Weird Cats</span></div>
+  <div class="ic"><i class="doc pdf"></i><span>resume_v9.pdf</span></div>
+  <div class="ic"><i class="fold"></i><span>Memes</span></div>
+</div>
+<div class="win" id="finder" style="left:40px;top:58px;width:590px;height:340px">
+  <div class="side"><div class="tl" style="margin:0 0 6px 4px;padding:0;background:none"><i></i><i></i><i></i></div>
+    <h6>Favorites</h6><div>Recents</div><div>Applications</div><div>Desktop</div><div class="on">Documents</div><div>Downloads</div>
+    <h6>Locations</h6><div>Macintosh HD</div></div>
+  <div class="main"><div class="bar"><em>‹ ›</em>Documents</div>
+    <div class="row h"><span style="width:13px"></span><span class="n">Name</span><span class="d">Date Modified</span><span class="s">Size</span></div>
+    <div class="row"><i></i><span class="n">Q4 report final.docx</span><span class="d">Today at 8:58 AM</span><span class="s">48 KB</span></div>
+    <div class="row"><i></i><span class="n">Q4 report final v2.docx</span><span class="d">Today at 8:59 AM</span><span class="s">48 KB</span></div>
+    <div class="row"><i></i><span class="n">Budget.xlsx</span><span class="d">Yesterday</span><span class="s">112 KB</span></div>
+    <div class="row"><i></i><span class="n">cat pics (do not open)</span><span class="d">Yesterday</span><span class="s">--</span></div>
+    <div class="row"><i></i><span class="n">resume_v9.pdf</span><span class="d">Monday</span><span class="s">210 KB</span></div>
+    <div class="row"><i></i><span class="n">notes.txt</span><span class="d">Monday</span><span class="s">2 KB</span></div>
+  </div>
+</div>
+<div class="win" id="web" style="left:440px;top:170px;width:620px;height:440px">
+  <div class="bar"><div class="tl"><i></i><i></i><i></i></div><span>‹ ›</span><div class="url">weirdcats.xyz</div><span>⇧ ＋</span></div>
+  <div class="page"><div id="feed"></div></div>
+</div>
+<div id="dock">
+  <i style="background:linear-gradient(#6fc3ff,#1e7be0)"></i>
+  <i style="background:linear-gradient(#f5f5f7,#c9c9cf)"></i>
+  <i style="background:linear-gradient(#5be38a,#1fa04a)"></i>
+  <i style="background:linear-gradient(#ffd25e,#f0a020)"></i>
+  <i style="background:linear-gradient(#ff7a6b,#d6453a)"></i>
+  <i style="background:linear-gradient(#5fd6ff,#2a9fd0)"></i>
+  <i style="background:#0c0d0f url(logo.png) center/40px no-repeat"></i>
+  <i class="div"></i>
+  <i style="background:linear-gradient(#e8e8ed,#b8b8c0)"></i>
+</div>
+<svg id="ptr" viewBox="0 0 12 18"><path d="M1 1 L1 15 L4.5 11.8 L6.9 17 L9 16.1 L6.7 11 L11.2 11 Z" fill="#000" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg>
+<script>
+const feed=document.getElementById('feed'),cols=['#3b5bdb','#e8590c','#2f9e44','#c2255c','#1098ad','#f08c00'];
+for(let i=0;i<10;i++)feed.insertAdjacentHTML('beforeend',`<div class="post"><h4>@weirdcats_nft · ${i+1}h</h4><p>${['gm. the cats are awake.','new cursor who dis','they look back.','stay weird.','one more try.','the box was the gift.'][i%6]}</p><div class="img" style="background:linear-gradient(135deg,${cols[i%6]},#111)"></div></div>`);
+let sy=0;addEventListener('wheel',e=>{sy=Math.max(0,Math.min(1400,sy+e.deltaY));feed.style.transform=`translateY(${-sy}px)`},{passive:true});
+const ptr=document.getElementById('ptr');addEventListener('pointermove',e=>{if(ptr.nextSibling)document.body.append(ptr);ptr.style.transform=`translate(${e.clientX-2}px,${e.clientY-2}px)`});
+addEventListener('contextmenu',e=>e.preventDefault());
+window.sel=id=>{document.querySelectorAll('.ic').forEach(x=>x.classList.remove('sel'));if(id)document.getElementById(id).classList.add('sel')};
+</script>
+<script src="weird-cursor.js" data-cat="beanie" data-scale="3"></script>
+</body></html>
