@@ -1,0 +1,137 @@
+{
+ "engine": "sheet",
+ "frameW": 100,
+ "frameH": 100,
+ "anchor": [
+  50,
+  92
+ ],
+ "cats": [
+  {
+   "id": "beanie",
+   "name": "Beanie",
+   "sheet": "m-beanie.png",
+   "signature": "hatPull",
+   "parts": [
+    "m-beanie-0.png",
+    "m-beanie-1.png",
+    "m-beanie-2.png",
+    "m-beanie-3.png",
+    "m-beanie-4.png",
+    "m-beanie-5.png",
+    "m-beanie-6.png"
+   ]
+  },
+  {
+   "id": "rusty",
+   "name": "Rusty",
+   "sheet": "m-rusty.png",
+   "signature": "cupKnock",
+   "parts": [
+    "m-rusty-0.png",
+    "m-rusty-1.png",
+    "m-rusty-2.png",
+    "m-rusty-3.png",
+    "m-rusty-4.png",
+    "m-rusty-5.png",
+    "m-rusty-6.png"
+   ]
+  },
+  {
+   "id": "glitch",
+   "name": "Glitch",
+   "sheet": "m-glitch.png",
+   "signature": "glitchTp",
+   "parts": [
+    "m-glitch-0.png",
+    "m-glitch-1.png",
+    "m-glitch-2.png",
+    "m-glitch-3.png",
+    "m-glitch-4.png",
+    "m-glitch-5.png",
+    "m-glitch-6.png"
+   ]
+  }
+ ],
+ "clips": {
+  "idle": {
+   "row": 0,
+   "frames": 8,
+   "fps": 6,
+   "dirs": 8,
+   "loop": true
+  },
+  "walk": {
+   "row": 8,
+   "frames": 8,
+   "fps": 10,
+   "dirs": 8,
+   "loop": true
+  },
+  "run": {
+   "row": 16,
+   "frames": 8,
+   "fps": 14,
+   "dirs": 8,
+   "loop": true
+  },
+  "sit": {
+   "row": 24,
+   "frames": 8,
+   "fps": 5
+  },
+  "lieDown": {
+   "row": 25,
+   "frames": 8,
+   "fps": 6
+  },
+  "sleep": {
+   "row": 26,
+   "frames": 8,
+   "fps": 3,
+   "loop": true
+  },
+  "wakeUp": {
+   "row": 27,
+   "frames": 8,
+   "fps": 7
+  },
+  "leftPaw": {
+   "row": 28,
+   "frames": 8,
+   "fps": 10
+  },
+  "bothPaws": {
+   "row": 29,
+   "frames": 8,
+   "fps": 10
+  },
+  "spinFall": {
+   "row": 30,
+   "frames": 8,
+   "fps": 8
+  },
+  "purrTurn": {
+   "row": 31,
+   "frames": 8,
+   "fps": 7
+  },
+  "meow": {
+   "row": 32,
+   "frames": 8,
+   "fps": 7
+  },
+  "roll": {
+   "row": 33,
+   "frames": 8,
+   "fps": 8
+  },
+  "signature": {
+   "row": 34,
+   "frames": 8,
+   "fps": 7
+  }
+ },
+ "scale": 2,
+ "partRows": 5
+}

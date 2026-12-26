@@ -771,8 +771,10 @@
   const CS = document.currentScript;
   const BASE = (CS && CS.dataset.art) || (CS && CS.src ? new URL('art/', CS.src).href : 'art/');
   const S = { pack: null, img: {} };
+  // phones get a half-size pack: iPhone Safari runs out of image memory with the full sheets of three cats
+  const MOBILE = (window.matchMedia && matchMedia('(pointer: coarse)').matches) || innerWidth < 700;
   const MAP = { loading: 'sit', stretch: 'wakeUp', rightPaw: 'leftPaw' };
-  fetch(BASE + 'pack.json?v=3').then(r => r.json()).then(p => {
+  fetch(BASE + (MOBILE ? 'pack-m.json?v=4' : 'pack.json?v=4')).then(r => r.json()).then(p => {
     S.pack = p;
     // sheets come in parts of a few rows: iPhone Safari shrinks very large images when it decodes them
     for (const c of p.cats) {
@@ -815,7 +817,9 @@
       g.imageSmoothingEnabled = false;
       if (flip) { g.translate(CW, 0); g.scale(-1, 1); }
       const pr = P.partRows && im.length > 1 ? P.partRows : 1e9, part = im[Math.floor(row / pr)] || im[0];
-      g.drawImage(part, f * fw, (row % pr) * fh, fw, fh, Math.round(AXR - ax), Math.round(AYR - ay), fw, fh);
+      const sc = P.scale || 1;
+      g.imageSmoothingEnabled = sc > 1;
+      g.drawImage(part, f * fw, (row % pr) * fh, fw, fh, Math.round(AXR - ax * sc), Math.round(AYR - ay * sc), fw * sc, fh * sc);
       g.setTransform(1, 0, 0, 1, 0, 0);
       if (pose.fx && pose.fx.spinner) {          // non-blocking "loading" spinner above the head
         const t = pose.fx.t || 0, cx = CW / 2, cy = AYR - 150;
