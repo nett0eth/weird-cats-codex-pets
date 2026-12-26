@@ -774,7 +774,11 @@
   const MAP = { loading: 'sit', stretch: 'wakeUp', rightPaw: 'leftPaw' };
   fetch(BASE + 'pack.json').then(r => r.json()).then(p => {
     S.pack = p;
-    for (const c of p.cats) { const im = new Image(); im.onload = () => { S.img[c.id] = im; dispatchEvent(new Event('wcsheets')); }; im.src = BASE + c.sheet; }
+    // sheets come in parts of a few rows: iPhone Safari shrinks very large images when it decodes them
+    for (const c of p.cats) {
+      const files = c.parts || [c.sheet], ims = []; let left = files.length;
+      files.forEach((f, i) => { const im = new Image(); im.onload = () => { ims[i] = im; if (--left === 0) { S.img[c.id] = ims; dispatchEvent(new Event('wcsheets')); } }; im.src = BASE + f; });
+    }
   }).catch(() => {});
 
   const sample0 = R.sample, mix0 = R.mix;
@@ -810,7 +814,8 @@
       g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, CW, CH);
       g.imageSmoothingEnabled = false;
       if (flip) { g.translate(CW, 0); g.scale(-1, 1); }
-      g.drawImage(im, f * fw, row * fh, fw, fh, Math.round(AXR - ax), Math.round(AYR - ay), fw, fh);
+      const pr = P.partRows && im.length > 1 ? P.partRows : 1e9, part = im[Math.floor(row / pr)] || im[0];
+      g.drawImage(part, f * fw, (row % pr) * fh, fw, fh, Math.round(AXR - ax), Math.round(AYR - ay), fw, fh);
       g.setTransform(1, 0, 0, 1, 0, 0);
       if (pose.fx && pose.fx.spinner) {          // non-blocking "loading" spinner above the head
         const t = pose.fx.t || 0, cx = CW / 2, cy = AYR - 150;

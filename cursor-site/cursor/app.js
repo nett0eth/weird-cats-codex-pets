@@ -107,7 +107,7 @@
   const cv = $('cv'), g = cv.getContext('2d');
   let W = 0, H = 0, dpr = 1;
   let SC = 3;
-  function fit() { SC = 2; dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+  function fit() { SC = innerWidth < 600 ? 1.3 : 2; dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
   fit(); addEventListener('resize', fit);
   const rr = R.renderer();
 
@@ -172,6 +172,7 @@
   }
 
   // input
+  if (matchMedia('(pointer: coarse)').matches) $('hint').innerHTML = '<b>Touch the screen</b>Drag your finger and the cat follows. Tap to make it swat, drag the yarn, or leave it alone.';
   const isUI = el => el && el.closest && el.closest('header,#moves,.file,.menu,.win,button,a,input');
   let flips = [], lastSign = 0, peak = 0, downAt = null, lastMoveT = now();
   addEventListener('pointermove', e => {
@@ -197,10 +198,10 @@
     if (view !== 'play') return;
     audio();
     P.x = e.clientX; P.y = e.clientY; P.touch = e.pointerType === 'touch';
-    if (!P.seen) { P.seen = true; c.x = P.x; c.y = P.y + 8; }
+    if (!P.seen) { P.seen = true; c.x = P.x; c.y = P.y + 8; $('hint').style.opacity = 0; }
     if (!e.target.closest('.menu')) closeMenu();
     if (isUI(e.target)) return;
-    if (e.button === 0 && Math.hypot(P.x - yarn.x, P.y - yarn.y) < 26) { yarn.held = true; yarn.touched = now(); flash('yarn'); return; }
+    if (e.button === 0 && Math.hypot(P.x - yarn.x, P.y - yarn.y) < (P.touch ? 44 : 26)) { yarn.held = true; yarn.touched = now(); flash('yarn'); return; }
     downAt = { x: P.x, y: P.y };
     if (e.button === 1) { e.preventDefault(); game.paw('b'); if (Math.hypot(P.x - yarn.x, P.y - yarn.y) < 60) { const a = Math.atan2(yarn.y - c.y, yarn.x - c.x); setTimeout(() => { yarn.vx = Math.cos(a) * 1.6; yarn.vy = Math.sin(a) * 1.6; yarn.touched = now(); }, 300); } }
   });

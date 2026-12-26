@@ -11,19 +11,46 @@
    "id": "beanie",
    "name": "Beanie",
    "sheet": "beanie.png",
-   "signature": "hatPull"
+   "signature": "hatPull",
+   "parts": [
+    "beanie-0.png",
+    "beanie-1.png",
+    "beanie-2.png",
+    "beanie-3.png",
+    "beanie-4.png",
+    "beanie-5.png",
+    "beanie-6.png"
+   ]
   },
   {
    "id": "rusty",
    "name": "Rusty",
    "sheet": "rusty.png",
-   "signature": "cupKnock"
+   "signature": "cupKnock",
+   "parts": [
+    "rusty-0.png",
+    "rusty-1.png",
+    "rusty-2.png",
+    "rusty-3.png",
+    "rusty-4.png",
+    "rusty-5.png",
+    "rusty-6.png"
+   ]
   },
   {
    "id": "glitch",
    "name": "Glitch",
    "sheet": "glitch.png",
-   "signature": "glitchTp"
+   "signature": "glitchTp",
+   "parts": [
+    "glitch-0.png",
+    "glitch-1.png",
+    "glitch-2.png",
+    "glitch-3.png",
+    "glitch-4.png",
+    "glitch-5.png",
+    "glitch-6.png"
+   ]
   }
  ],
  "clips": {
@@ -104,5 +131,6 @@
    "frames": 8,
    "fps": 7
   }
- }
+ },
+ "partRows": 5
 }

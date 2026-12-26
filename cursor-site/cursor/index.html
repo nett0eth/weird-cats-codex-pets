@@ -111,6 +111,20 @@ section.on{display:block}
 #get .app{display:flex;gap:16px;align-items:center;justify-content:space-between;background:#111316;border:2px solid #2b3035;color:#eef3ff;padding:16px 18px;margin-bottom:14px}#get .app p{color:#c9cacd}#get .app .dl{margin:0;min-width:180px}#get .dl.off{color:#8d8f96;text-shadow:none;filter:none;pointer-events:none}#get .dl.off::before{background:#2b3035;animation:none}
 #get .prev{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}#get .prev img{width:120px;height:120px;background:radial-gradient(ellipse at 50% 75%,#2a3a52,#141a24 70%);border:2px solid var(--line)}
 @media(max-width:820px){#get .opts{grid-template-columns:1fr}}
+@media(max-width:600px){
+header{gap:8px;padding:8px 10px}h1{font-size:17px}h1 img{height:28px}
+.cats button{width:40px;height:40px}.icon{height:40px;font-size:11px;padding:0 10px}
+.tabs{margin-left:0;width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+.tabs a{height:34px;padding:0 2px;font-size:13px;justify-content:center;white-space:nowrap}
+.file{display:none}
+#play{touch-action:none}
+#hint{top:44%;width:86vw}#hint b{font-size:18px}
+#moves{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:6px 8px 10px}
+#moves button{height:66px;font-size:10.5px;line-height:1.1;padding:0 2px 5px}
+#moves canvas{width:46px;height:43px;margin-left:-23px;top:2px}
+.page{inset:150px 0 0;padding:10px 12px 40px}
+#get .app{flex-direction:column;align-items:stretch}#get .app .dl{min-width:0}
+}
 @media(prefers-reduced-motion:reduce){#hint,#vol{transition:none}#get .dl::before{animation:none}}
 </style>
 </head>
@@ -173,7 +187,7 @@ section.on{display:block}
 </div></div></section>
 
 <script src="rig.js"></script>
-<script src="sheets.js"></script>
-<script src="app.js?v=2"></script>
+<script src="sheets.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
