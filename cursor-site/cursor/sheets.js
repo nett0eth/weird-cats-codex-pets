@@ -10,7 +10,7 @@
   const BASE = (CS && CS.dataset.art) || (CS && CS.src ? new URL('art/', CS.src).href : 'art/');
   const S = { pack: null, img: {} };
   const MAP = { loading: 'sit', stretch: 'wakeUp', rightPaw: 'leftPaw' };
-  fetch(BASE + 'pack.json').then(r => r.json()).then(p => {
+  fetch(BASE + 'pack.json?v=3').then(r => r.json()).then(p => {
     S.pack = p;
     // sheets come in parts of a few rows: iPhone Safari shrinks very large images when it decodes them
     for (const c of p.cats) {
