@@ -1,0 +1,6 @@
+{"title":"THE WAVE","col":[255,200,90],"dir":"/home/user/repo/legends/anim/wave-astra","out":"/root/work/astra/wave",
+"shots":[
+ {"kf":"kf1a.png","n":36,"cam":[[512,600,1000],[512,620,700]],"fx":"x","ease":"in"},
+ {"kf":"kf2b.png","n":30,"cam":[[600,560,640],[470,500,860]],"fx":"x","shake":10,"flash":3,"burst":[512,700],"ease":"out"},
+ {"kf":"kf3a.png","n":60,"cam":[[512,560,1000],[512,560,800]],"fx":"up","shake":6,"flash":5,"burst":[512,640],"title":18,"ease":"out"}
+]}

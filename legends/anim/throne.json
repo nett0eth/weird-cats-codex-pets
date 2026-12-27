@@ -1,0 +1,6 @@
+{"title":"THE THRONE","col":[255,220,110],"dir":"/home/user/repo/legends/anim/throne-astra","out":"/root/work/astra/throne",
+"shots":[
+ {"kf":"kf1a.png","n":36,"cam":[[512,560,1000],[512,600,640]],"fx":"x","ease":"in"},
+ {"kf":"kf2a.png","n":30,"cam":[[440,620,640],[560,420,760]],"fx":"x","shake":6,"flash":3,"ease":"out"},
+ {"kf":"kf3a.png","n":60,"cam":[[512,560,1000],[512,600,800]],"fx":"down","shake":8,"flash":6,"beam":[512,260,330],"burst":[512,560],"title":18,"ease":"out"}
+]}
