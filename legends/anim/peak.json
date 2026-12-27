@@ -1,0 +1,6 @@
+{"title":"THE PEAK","col":[215,248,255],"dir":"/home/user/repo/legends/anim/peak-astra","out":"/root/work/astra/peak",
+"shots":[
+ {"kf":"kf1a.png","n":36,"cam":[[420,640,700],[470,540,860]],"fx":"down","ease":"in"},
+ {"kf":"kf2a.png","n":30,"cam":[[512,470,420],[512,520,760]],"fx":"down","shake":10,"flash":3,"burst":[512,620],"ease":"out"},
+ {"kf":"kf3a.png","n":60,"cam":[[512,560,1000],[512,560,800]],"fx":"down","shake":6,"flash":5,"burst":[512,500],"title":18,"ease":"out"}
+]}
