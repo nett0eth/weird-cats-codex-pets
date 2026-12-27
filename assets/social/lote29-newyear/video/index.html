@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The longest 10 seconds</title>
+<meta name="claude:search" content="Prévia do vídeo quadrado que anuncia 10 GIFs de Ano Novo em pixel art no GIPHY: um relógio conta de 23:59:50 até a meia-noite, um GIF por segundo, e a virada termina em fogos. Abaixo do vídeo há três opções de texto para o post no X, com tradução e botão de copiar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c0d0f;--ink:#eef0f4;--mute:#9aa3b5;--gold:#ffd250;--navy:#0a122c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:linear-gradient(#0c0d0f,#0a122c 60%,#0c0d0f);color:var(--ink);font:16px/1.55 "Space Grotesk",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1040px;margin:0 auto;padding:24px 16px 64px}
+h1{font:22px/1.4 "Press Start 2P",monospace;margin:8px 0 6px;color:var(--gold)}
+h2{font:14px/1.5 "Press Start 2P",monospace;margin:36px 0 12px}
+p{margin:0 0 10px;color:var(--mute)}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+video{width:100%;aspect-ratio:1;background:#000;border:4px solid var(--gold);display:block}
+ol{padding-left:20px;margin:0}li{margin:0 0 6px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.card{background:#121a33;border:2px solid #24305a;padding:16px}
+.card b{font:12px "Press Start 2P",monospace;color:var(--gold)}
+.card pre{white-space:pre-wrap;font:17px/1.5 "Space Grotesk",sans-serif;color:var(--ink);margin:10px 0}
+.card small{display:block;color:var(--mute);margin-bottom:10px}
+button{font:600 15px "Space Grotesk",sans-serif;background:var(--gold);color:#111;border:0;padding:10px 16px;min-height:44px;cursor:pointer}
+button:focus-visible{outline:3px solid #fff}
+@media(max-width:760px){.top{grid-template-columns:1fr}}
+</style></head><body><main>
+<h1>The longest 10 seconds</h1>
+<p>Vídeo dos 10 GIFs de Ano Novo · quadrado 1080 · 41 s · 8 MB · capa embutida</p>
+<div class="top">
+<video src="weirdcats-longest-10-seconds-v1.mp4" poster="cover.jpg" controls playsinline preload="metadata"></video>
+<div>
+<h2 style="margin-top:0">Roteiro</h2>
+<ol>
+<li>0 s: "2026 HAS 10 SECONDS LEFT." relógio em 23:59:49, tic-tac.</li>
+<li>2,5 s: contagem 10 → 1. Cada número cai com impacto e fogos; o GIF explode da tela. Relógio sobe de 23:59:50 a 23:59:59, pavio queimando embaixo. A batida acelera.</li>
+<li>30 s: silêncio, 00:00:00, estouro. "2027 / HAPPY NEW YEAR", céu de fogos.</li>
+<li>32,5 s: grade com os 10 GIFs, "10 NEW GIFS ON GIPHY / SEARCH: WEIRDCATS".</li>
+<li>37 s: logo, "HAPPY WEIRD YEAR", giphy.com/weirdcats, fade.</li>
+</ol>
+<p style="margin-top:12px">Trilha feita em código (120 BPM): tic-tac, sino que sobe um tom a cada número, virada de caixa nos últimos 2, drop chiptune na meia-noite.</p>
+</div></div>
+
+<h2>Copy (thread: vídeo + copy / link do GIPHY / end of thread)</h2>
+<div class="cards" id="cards"></div>
+<p style="margin-top:14px">2º post: giphy.com/weirdcats · 3º post: end of thread.</p>
+</main>
+<script>
+{
+const C=[
+['A','2026 has 10 seconds left.\nwe used every one of them.\n\n10 new year gifs on giphy. search weirdcats.','2026 tem 10 segundos sobrando. a gente usou todos. 10 GIFs de ano novo no giphy, busque weirdcats.'],
+['B','the longest 10 seconds of 2026.\none gif per second. zero hats.\n\nsearch weirdcats on giphy.','os 10 segundos mais longos de 2026. um gif por segundo. zero chapéus. busque weirdcats no giphy.'],
+['C','new year resolution: be weirder.\nwe started early.\n\n10 new gifs on giphy. search weirdcats.','resolução de ano novo: ser mais estranho. começamos cedo. 10 gifs novos no giphy, busque weirdcats.']];
+const el=document.getElementById('cards');
+C.forEach(([k,t,pt])=>{const d=document.createElement('div');d.className='card';
+const b=document.createElement('b');b.textContent='COPY '+k+' · '+t.length+' caracteres';
+const pre=document.createElement('pre');pre.textContent=t;
+const s=document.createElement('small');s.textContent='PT: '+pt;
+const btn=document.createElement('button');btn.textContent='Copiar';
+btn.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(t);btn.textContent='Copiado'}catch(e){btn.textContent='Selecione e copie'}});
+d.append(b,pre,s,btn);el.append(d)});
+}
+</script></body></html>
