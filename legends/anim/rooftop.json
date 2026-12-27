@@ -1,0 +1,6 @@
+{"title":"THE ROOFTOP","col":[130,215,255],"dir":"/home/user/repo/legends/anim/rooftop-astra","out":"/root/work/astra/rooftop",
+"shots":[
+ {"kf":"kf1a.png","n":36,"cam":[[380,560,700],[560,500,820]],"fx":"rain","ease":"in"},
+ {"kf":"kf2a.png","n":30,"cam":[[512,600,560],[512,560,840]],"fx":"rain","shake":10,"flash":4,"burst":[512,720],"ease":"out"},
+ {"kf":"kf3a.png","n":60,"cam":[[512,540,1000],[512,520,820]],"fx":"rain","shake":6,"flash":5,"title":18,"ease":"out"}
+]}

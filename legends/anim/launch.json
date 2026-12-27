@@ -1,0 +1,6 @@
+{"title":"THE LAUNCH","col":[120,255,170],"dir":"/home/user/repo/legends/anim/launch-astra","out":"/root/work/astra/launch",
+"shots":[
+ {"kf":"kf1a.png","n":36,"cam":[[512,600,900],[512,360,560]],"fx":"up","ease":"in"},
+ {"kf":"kf2a.png","n":30,"cam":[[512,560,900],[512,380,700]],"fx":"down","shake":12,"flash":4,"burst":[512,760],"ease":"out"},
+ {"kf":"kf3a.png","n":60,"cam":[[512,540,1000],[512,540,820]],"fx":"up","shake":6,"flash":5,"burst":[512,520],"title":18,"ease":"out"}
+]}
