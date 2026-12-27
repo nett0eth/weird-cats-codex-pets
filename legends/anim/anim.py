@@ -10,7 +10,9 @@ COL=tuple(cfg['col']); title=cfg['title']; base=cfg['dir']
 def smooth(t): t=min(max(t,0),1); return t*t*(3-2*t)
 def ease(t): t=min(max(t,0),1); return 1-(1-t)**3
 def cap(im,text,unit,top,col):
-    w,k,h=C.caption_masks(text,unit,(W,H),top=top)
+    while True:
+        try: w,k,h=C.caption_masks(text,unit,(W,H),top=top); break
+        except ValueError: unit-=1
     im.paste((0,0,0),(0,0),h); im.paste((0,0,0),(0,0),k); im.paste(col,(0,0),w)
 frames=[]; R=random.Random(3)
 parts=[(R.uniform(0,W),R.uniform(0,H),R.choice([4,6,8]),R.uniform(.5,1.6),R.uniform(0,6.28)) for _ in range(70)]
