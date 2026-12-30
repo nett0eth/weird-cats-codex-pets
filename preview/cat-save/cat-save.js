@@ -111,7 +111,8 @@
   let cur = 0;
   const bar = el('div', 'cs-bar'), bImg = el('button', 'rv-btn', 'Save image'), bGif = el('button', 'rv-btn rv-main', 'Save GIF'), bLink = el('button', 'rv-btn', 'Copy link');
   const msg = el('p', 'cs-msg'); msg.setAttribute('aria-live', 'polite');
-  bar.append(bGif, bImg, bLink);
+  const bMk = el('a', 'rv-btn', 'Open in Makers'); bMk.href = './make/';
+  bar.append(bGif, bImg, bLink, bMk);
   const busy = (btn, on, txt) => { btn.disabled = on; btn.textContent = txt; };
   bImg.addEventListener('click', async () => { const n = cur; busy(bImg, true, 'Saving...');
     try { const t = await token(n); await save(t.png, 'weird-cat-' + n + '.png', 'image'); msg.textContent = ''; }
@@ -132,6 +133,7 @@
     const a = links.querySelector('a[href*="html/"]'), m = a && a.getAttribute('href').match(/html\/(\d+)\.html/);
     if (!m) return;
     const n = +m[1]; if (n !== cur) { cur = n; msg.textContent = ''; }
+    bMk.href = './make/?cat=' + n;
     if (bar.parentNode !== links.parentNode || bar.previousSibling !== links) links.after(bar, msg);
     bar.hidden = false;
   };

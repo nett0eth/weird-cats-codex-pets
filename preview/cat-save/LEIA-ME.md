@@ -10,3 +10,5 @@ Back up index.html first. Purge CDN.
 
 LIVE 2026-12-30 ~16:45 UTC (Netto ok on card). public_html/cat-save.js + index.html line 53 `<script src="./cat-save.js?v=cs1230b" defer></script>`.
 Undo: delete that one line from index.html (no other change was made). Note: the CDN serves images/N.png as WebP to some browsers, so the script redraws it to a real PNG.
+
+12-30 ~17:20 UTC also live: /make/ opens by number (makers.js?v=mk1230, edits made in place on the server), "Open in Makers" button (cat-save v=cs1230c), menu badge "Makers No wallet".
