@@ -72,7 +72,10 @@
     const [strip, png] = await Promise.all([load(s[1]), fetch(ART + 'images/' + n + '.png').then(r => { if (!r.ok) throw 0; return r.blob(); })]);
     const pi = await load(URL.createObjectURL(png)), c = document.createElement('canvas'); c.width = c.height = 1;
     const x = c.getContext('2d'); x.drawImage(pi, 5, 5, 1, 1, 0, 0, 1, 1); const d = x.getImageData(0, 0, 1, 1).data;
-    return (cache[n] = { strip, png, bg: `rgb(${d[0]},${d[1]},${d[2]})` });
+    // the CDN may hand phones a WebP for images/N.png: redraw it so the saved file is always a real PNG
+    const o = document.createElement('canvas'); o.width = pi.naturalWidth; o.height = pi.naturalHeight; o.getContext('2d').drawImage(pi, 0, 0);
+    const out = await new Promise(ok => o.toBlob(ok, 'image/png'));
+    return (cache[n] = { strip, png: out || png, bg: `rgb(${d[0]},${d[1]},${d[2]})` });
   }
   async function makeGif(n) {
     const t = await token(n), fs = t.strip.height, S = fs * SCALE, c = document.createElement('canvas'); c.width = c.height = S;

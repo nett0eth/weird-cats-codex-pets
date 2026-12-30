@@ -5,5 +5,8 @@ Phones: share sheet (Save Image / Save to Photos); fallback = full-size image wi
 Unminted cats stay hidden: everything comes from /reveal/, which gate.php already 404s above totalSupply.
 
 Deploy (needs Netto's ok): upload cat-save.js to public_html/, then in public_html/index.html add right after the reveal-home.js script tag:
-  <script src="./cat-save.js?v=cs1230" defer></script>
+  <script src="./cat-save.js?v=cs1230b" defer></script>
 Back up index.html first. Purge CDN.
+
+LIVE 2026-12-30 ~16:45 UTC (Netto ok on card). public_html/cat-save.js + index.html line 53 `<script src="./cat-save.js?v=cs1230b" defer></script>`.
+Undo: delete that one line from index.html (no other change was made). Note: the CDN serves images/N.png as WebP to some browsers, so the script redraws it to a real PNG.
