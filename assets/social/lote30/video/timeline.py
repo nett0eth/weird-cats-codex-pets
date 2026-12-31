@@ -1,0 +1,9 @@
+B = 0.5
+DROP = 4.0
+SEG = [6, 6, 6, 6, 4, 4, 4, 4, 4, 4]   # beats per GIF
+STARTS = [DROP + sum(SEG[:i]) * B for i in range(10)]
+DUR = [s * B for s in SEG]
+BREAK = STARTS[-1] + DUR[-1]           # 26.0
+BOOM = BREAK + 2.5                     # 28.5 (10 flashes x 0.25)
+END_T = BOOM + 6.0                     # 34.5
+TOTAL = END_T + 6.0                    # 40.5
